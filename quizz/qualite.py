@@ -17,6 +17,8 @@ def duree_prevue(script: dict, cfg_video: dict) -> float:
 
 
 def controler_question(q: dict) -> list[str]:
+    if q.get("type") == "mot_cache":
+        return controler_mot_cache(q)
     pb = []
     qid = q.get("id", "?")
     if len(q["question"]) > MAX_QUESTION:
@@ -30,6 +32,22 @@ def controler_question(q: dict) -> list[str]:
     for c in q["choix"]:
         if len(c) > MAX_CHOIX:
             pb.append(f"{qid} : choix trop long « {c} »")
+    if not q.get("verifie"):
+        pb.append(f"{qid} : réponse non vérifiée")
+    return pb
+
+
+def controler_mot_cache(q: dict) -> list[str]:
+    pb, qid, mot = [], q.get("id", "?"), q.get("mot", "")
+    if not 3 <= len(mot) <= 12 or " " in mot:
+        pb.append(f"{qid} : mot de 3 à 12 lettres sans espace attendu")
+    vis = set(q.get("visibles", []))
+    if not vis or not vis <= set(range(len(mot))) or len(vis) >= len(mot):
+        pb.append(f"{qid} : lettres visibles invalides")
+    if not q.get("emoji"):
+        pb.append(f"{qid} : illustration émoji manquante")
+    if len(q.get("indice", "")) > 40:
+        pb.append(f"{qid} : indice trop long")
     if not q.get("verifie"):
         pb.append(f"{qid} : réponse non vérifiée")
     return pb
@@ -53,7 +71,7 @@ def controler_script(script: dict, cfg: dict, deja_utilisees: set[str]) -> list[
     if not cfg["video"]["duree_min_s"] <= d <= cfg["video"]["duree_max_s"]:
         pb.append(f"durée prévue {d/60:.1f} min hors de la plage 8-12 min")
     # la bonne réponse ne doit pas toujours être au même endroit
-    positions = [q["reponse"] for m in script["manches"] for q in m["questions"]]
+    positions = [q["reponse"] for m in script["manches"] for q in m["questions"] if q.get("type", "qcm") == "qcm"]
     if positions and max(positions.count(i) for i in range(4)) > 0.5 * len(positions):
         pb.append("bonne réponse trop souvent à la même position")
     return pb

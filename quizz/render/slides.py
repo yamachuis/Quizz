@@ -1,25 +1,25 @@
-"""Dessin des écrans du quiz (Pillow). Même code pour le 16:9 et le 9:16."""
+"""Dessin des écrans — identité Wizzigo : fond orange clair -> orange foncé à rayons,
+contours violets, cadres jaunes, police arrondie, illustrations émoji.
+Même code pour le 16:9 (vidéo) et le 9:16 (short)."""
 from __future__ import annotations
 
+import math
 from functools import lru_cache
+from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-POLICE_GRAS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-               "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"]
-BLANC, NOIR, ENCRE = (255, 255, 255), (0, 0, 0), (17, 24, 39)
-VERT, GRIS, JAUNE = (34, 197, 94), (148, 163, 184), (250, 204, 21)
-COULEURS_LETTRES = [(239, 68, 68), (59, 130, 246), (234, 179, 8), (34, 197, 94)]
+RACINE = Path(__file__).resolve().parents[2]
+POLICE = RACINE / "assets" / "polices" / "Baloo2.ttf"  # licence OFL
+SECOURS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 
-
-@lru_cache(maxsize=64)
-def police(taille: int) -> ImageFont.FreeTypeFont:
-    for chemin in POLICE_GRAS:
-        try:
-            return ImageFont.truetype(chemin, taille)
-        except OSError:
-            continue
-    raise RuntimeError("aucune police grasse trouvée")
+BLANC, VIOLET, ENCRE = (255, 255, 255), (76, 29, 112), (45, 18, 72)
+JAUNE, VERT, VERT_FONCE, ROUGE = (255, 205, 40), (34, 170, 70), (21, 128, 61), (225, 40, 60)
+OMBRE, CREME, PALE, TEXTE_PALE = (176, 64, 0), (255, 244, 226), (255, 232, 205), (205, 150, 115)
+LETTRES = [(233, 30, 99), (30, 120, 230), (34, 170, 70), (124, 58, 237)]
+NIVEAUX = {1: VERT, 2: (255, 140, 0), 3: ROUGE}
 
 
 def hex2rgb(h: str) -> tuple[int, int, int]:
@@ -27,24 +27,54 @@ def hex2rgb(h: str) -> tuple[int, int, int]:
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-@lru_cache(maxsize=16)
-def fond(l: int, h: int, c1: str, c2: str) -> Image.Image:
-    a, b = hex2rgb(c1), hex2rgb(c2)
-    img = Image.new("RGB", (l, h))
-    d = ImageDraw.Draw(img)
-    for y in range(h):
-        t = y / (h - 1)
-        d.line([(0, y), (l, y)], fill=tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)))
-    # motif discret de points d'interrogation
-    f = police(max(l, h) // 12)
-    for x, y in [(0.03, 0.5), (0.97, 0.42), (0.03, 0.95), (0.97, 0.97)]:
-        d.text((x * l, y * h), "?", font=f, fill=tuple(min(255, c + 10) for c in a), anchor="mm")
-    return img
+@lru_cache(maxsize=128)
+def police(taille: int, poids: int = 800) -> ImageFont.FreeTypeFont:
+    taille = max(8, int(taille))
+    try:
+        f = ImageFont.truetype(str(POLICE), taille)
+        f.set_variation_by_axes([poids])
+        return f
+    except OSError:
+        return ImageFont.truetype(SECOURS, taille)
 
 
-def ajuster(d: ImageDraw.ImageDraw, texte: str, larg: int, haut: int, max_t: int, min_t: int = 22):
-    """Renvoie (police, lignes) : plus grande taille où le texte tient dans la boîte."""
-    for t in range(max_t, min_t - 1, -2):
+@lru_cache(maxsize=256)
+def emoji(car: str, taille: int) -> Image.Image:
+    car = car.replace("️", "")
+    f = ImageFont.truetype(EMOJI, 109)  # police bitmap : taille fixe, on redimensionne ensuite
+    im = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((100, 100), car, font=f, embedded_color=True, anchor="mm")
+    if im.getbbox():
+        im = im.crop(im.getbbox())
+    r = taille / max(im.size)
+    return im.resize((max(1, int(im.width * r)), max(1, int(im.height * r))), Image.LANCZOS)
+
+
+@lru_cache(maxsize=8)
+def fond(l: int, h: int, clair: str, fonce: str) -> Image.Image:
+    """Dégradé radial orange clair -> orange foncé, avec rayons de soleil."""
+    a, b = np.array(hex2rgb(clair), float), np.array(hex2rgb(fonce), float)
+    y, x = np.mgrid[0:h, 0:l]
+    cx, cy = l / 2, h * 0.55
+    t = np.clip(np.hypot(x - cx, y - cy) / np.hypot(l / 2, h / 2), 0, 1)[..., None]
+    base = a + (b - a) * t
+    rayons = (np.floor(np.arctan2(y - cy, x - cx) / (2 * np.pi / 32)) % 2 == 0)[..., None]
+    base = np.where(rayons, base + (255 - base) * 0.13 * (1 - t), base)
+    return Image.fromarray(base.clip(0, 255).astype(np.uint8))
+
+
+# --- briques de dessin -------------------------------------------------------
+def pilule(d, boite, fill, contour=None, ep=0, rayon=None, ombre=OMBRE, dy=8):
+    x0, y0, x1, y1 = boite
+    r = int(rayon if rayon is not None else (y1 - y0) / 2)
+    if ombre:
+        d.rounded_rectangle((x0, y0 + dy, x1, y1 + dy), radius=r, fill=ombre)
+    d.rounded_rectangle(boite, radius=r, fill=fill, outline=contour, width=ep)
+
+
+def ajuster(d, texte, larg, haut, max_t, min_t=20):
+    lignes = [texte]
+    for t in range(int(max_t), min_t - 1, -2):
         f = police(t)
         lignes, cour = [], ""
         for mot in texte.split():
@@ -56,128 +86,277 @@ def ajuster(d: ImageDraw.ImageDraw, texte: str, larg: int, haut: int, max_t: int
                     lignes.append(cour)
                 cour = mot
         lignes.append(cour)
-        if len(lignes) * t * 1.25 <= haut and all(d.textlength(x, font=f) <= larg for x in lignes):
+        if len(lignes) * t * 1.2 <= haut and all(d.textlength(x, font=f) <= larg for x in lignes):
             return f, lignes
     return police(min_t), lignes
 
 
-def texte_centre(d, texte, boite, max_t, couleur=ENCRE, min_t=22):
+def texte_centre(d, texte, boite, max_t, couleur=ENCRE, contour=None, min_t=20):
     x0, y0, x1, y1 = boite
     f, lignes = ajuster(d, texte, x1 - x0, y1 - y0, max_t, min_t)
-    hl = f.size * 1.25
+    hl = f.size * 1.2
     y = (y0 + y1) / 2 - hl * len(lignes) / 2 + hl / 2
     for ligne in lignes:
-        d.text(((x0 + x1) / 2, y), ligne, font=f, fill=couleur, anchor="mm")
+        if contour:
+            d.text(((x0 + x1) / 2, y), ligne, font=f, fill=couleur, anchor="mm",
+                   stroke_width=max(2, f.size // 10), stroke_fill=contour)
+        else:
+            d.text(((x0 + x1) / 2, y), ligne, font=f, fill=couleur, anchor="mm")
         y += hl
 
 
+def coche(d, cx, cy, r, couleur=BLANC):
+    w = max(4, int(r * 0.22))
+    d.line([(cx - r * 0.5, cy), (cx - r * 0.12, cy + r * 0.4), (cx + r * 0.55, cy - r * 0.42)],
+           fill=couleur, width=w, joint="curve")
+
+
+def couronne(d, cx, cy, l):
+    h = l * 0.6
+    x0, x1, yb, yt = cx - l / 2, cx + l / 2, cy + h / 2, cy - h / 2
+    ep = max(2, int(l / 16))
+    d.polygon([(x0, yb), (x0, yt + h * 0.25), (cx - l / 4, cy + h * 0.05), (cx, yt), (cx + l / 4, cy + h * 0.05),
+               (x1, yt + h * 0.25), (x1, yb)], fill=JAUNE, outline=VIOLET, width=ep)
+    r = l / 11
+    for px, py in [(x0, yt + h * 0.25), (cx, yt), (x1, yt + h * 0.25)]:
+        d.ellipse((px - r, py - r, px + r, py + r), fill=JAUNE, outline=VIOLET, width=max(2, ep // 2))
+
+
+def logo(d, cx, cy, taille, nom="Wizzigo"):
+    """Logo texte : « Wizzi » blanc + « go » jaune, contour violet, couronne."""
+    f = police(taille)
+    a, b = nom[:-2], nom[-2:]
+    la, lb = d.textlength(a, font=f), d.textlength(b, font=f)
+    x = cx - (la + lb) / 2
+    ep = max(3, int(taille / 8))
+    d.text((x, cy), a, font=f, fill=BLANC, stroke_width=ep, stroke_fill=VIOLET, anchor="lm")
+    d.text((x + la, cy), b, font=f, fill=JAUNE, stroke_width=ep, stroke_fill=VIOLET, anchor="lm")
+    couronne(d, cx + (la + lb) * 0.12, cy - taille * 0.72, taille * 0.6)
+
+
+def chrono(d, cx, cy, r, restant, duree, revele):
+    d.rounded_rectangle((cx - r * 0.16, cy - r * 1.22, cx + r * 0.16, cy - r * 0.9), radius=int(r * 0.06),
+                        fill=JAUNE, outline=VIOLET, width=5)
+    d.ellipse((cx - r, cy - r + 8, cx + r, cy + r + 8), fill=OMBRE)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=JAUNE, outline=VIOLET, width=8)
+    ri = r * 0.78
+    d.ellipse((cx - ri, cy - ri, cx + ri, cy + ri), fill=VERT if revele else BLANC, outline=VIOLET, width=5)
+    if revele:
+        coche(d, cx, cy, ri * 0.8)
+        return
+    for k in range(12):
+        a = k * math.pi / 6
+        d.line([(cx + math.cos(a) * ri * 0.82, cy + math.sin(a) * ri * 0.82),
+                (cx + math.cos(a) * ri * 0.94, cy + math.sin(a) * ri * 0.94)], fill=VIOLET, width=4)
+    valeur = duree if restant is None else restant
+    couleur = ROUGE if restant is not None and restant <= 3 else ENCRE
+    d.text((cx, cy - ri * 0.1), str(valeur), font=police(int(ri * 0.9)), fill=couleur, anchor="mm")
+    d.text((cx, cy + ri * 0.5), "secondes", font=police(int(ri * 0.2)), fill=ENCRE, anchor="mm")
+
+
 class Mise:
-    """Positions des éléments selon le format."""
+    """Positions des éléments selon le format (16:9 ou 9:16)."""
 
     def __init__(self, l: int, h: int):
-        self.l, self.h = l, h
-        self.portrait = h > l
-        m = int(l * 0.06)
+        self.l, self.h, self.portrait = l, h, h > l
         if self.portrait:
-            self.entete = (m, 60, l - m, 220)
-            self.barre = (m, 250, l - m, 280)
-            self.carte = (m, 330, l - m, 830)
-            hb, ecart, y = 170, 30, 900
-            self.reponses = [(m, y + i * (hb + ecart), l - m, y + i * (hb + ecart) + hb) for i in range(4)]
-            self.pied = (m, 1720, l - m, 1860)
+            self.logo = (290, 140, 92)
+            self.compteur = (600, 60, 1050, 150)
+            self.niveau = (600, 175, 1050, 255)
+            self.progres = None
+            self.question = (30, 300, 1050, 640)
+            self.image = (30, 700, 580, 1150)
+            self.chrono = (815, 935, 170)
+            self.reponses = (30, 1200, 1050, 1790)
+            self.tuiles = (30, 700, 1050, 1020)
+            self.chrono_mot = (540, 1330, 190)
+            self.pied = (30, 1810, 1050, 1900)
         else:
-            self.entete = (m, 40, l - m, 160)
-            self.barre = (m, 180, l - m, 200)
-            self.carte = (m, 240, l - m, 520)
-            lb, hb, ex, ey, y = (l - 2 * m - 40) // 2, 190, 40, 36, 580
-            self.reponses = [(m + (i % 2) * (lb + ex), y + (i // 2) * (hb + ey),
-                              m + (i % 2) * (lb + ex) + lb, y + (i // 2) * (hb + ey) + hb) for i in range(4)]
+            self.logo = (300, 150, 118)
+            self.niveau = (600, 45, 1060, 135)
+            self.progres = (1110, 50, 1480, 130)
+            self.compteur = (1520, 45, 1870, 135)
+            self.question = (600, 175, 1870, 425)
+            self.image = (60, 480, 680, 1030)
+            self.chrono = (1715, 770, 145)
+            self.reponses = (740, 480, 1560, 1030)
+            self.tuiles = (60, 500, 1860, 760)
+            self.chrono_mot = (960, 915, 120)
             self.pied = None
 
 
-def ecran_question(l, h, couleurs, q: dict, num: int, total: int, niveau: str,
+def entete(d, m: Mise, num, total, niveau, libelles, nom):
+    logo(d, *m.logo, nom=nom)
+    x0, y0, x1, y1 = m.compteur
+    pilule(d, m.compteur, VIOLET, BLANC, 4)
+    texte_centre(d, f"QUESTION {num:02d}/{total:02d}", (x0 + 25, y0 + 4, x1 - 25, y1 - 4),
+                 int((y1 - y0) * 0.55), couleur=JAUNE)
+    if niveau:
+        pilule(d, m.niveau, NIVEAUX[niveau], BLANC, 4)
+        x0, y0, x1, y1 = m.niveau
+        texte_centre(d, f"Niveau : {libelles[niveau - 1].upper()}", (x0 + 20, y0, x1 - 20, y1),
+                     int((y1 - y0) * 0.5), couleur=BLANC)
+    if m.progres and niveau:
+        x0, y0, x1, y1 = m.progres
+        cy, r = (y0 + y1) / 2, (y1 - y0) / 2
+        pts = [x0 + r, (x0 + x1) / 2, x1 - r]
+        d.rounded_rectangle((pts[0], cy - 9, pts[2], cy + 9), radius=9, fill=BLANC, outline=VIOLET, width=3)
+        for i, px in enumerate(pts, start=1):
+            rr = r if i == niveau else r * 0.72
+            fill = NIVEAUX[i] if i <= niveau else PALE
+            d.ellipse((px - rr, cy - rr, px + rr, cy + rr), fill=fill, outline=BLANC, width=5)
+
+
+def carte_image(img, d, boite, car):
+    x0, y0, x1, y1 = boite
+    pilule(d, boite, BLANC, None, 0, rayon=44)
+    d.rounded_rectangle((x0 + 18, y0 + 18, x1 - 18, y1 - 18), radius=30, fill=CREME)
+    e = emoji(car or "❓", int(min(x1 - x0, y1 - y0) * 0.6))
+    img.paste(e, (int((x0 + x1 - e.width) / 2), int((y0 + y1 - e.height) / 2)), e)
+
+
+def reponses(d, zone, choix, bonne, revele):
+    n = len(choix)
+    x0, y0, x1, y1 = zone
+    gap = 26
+    hb = min(175, (y1 - y0 - gap * (n - 1)) / n)
+    y = y0 + ((y1 - y0) - (n * hb + (n - 1) * gap)) / 2
+    for i, c in enumerate(choix):
+        ok = i == bonne
+        if revele:
+            fill, contour, txt = (VERT, BLANC, BLANC) if ok else (PALE, (235, 200, 165), TEXTE_PALE)
+        else:
+            fill, contour, txt = BLANC, JAUNE, ENCRE
+        pilule(d, (x0, y, x1, y + hb), fill, contour, 8)
+        rr = hb * 0.34
+        lx, ly = x0 + 22 + rr, y + hb / 2
+        cl = LETTRES[i] if (not revele or ok) else (230, 195, 165)
+        d.ellipse((lx - rr, ly - rr, lx + rr, ly + rr), fill=cl, outline=BLANC, width=5)
+        d.text((lx, ly), "ABCD"[i], font=police(int(rr * 1.25)), fill=BLANC, anchor="mm")
+        texte_centre(d, c, (lx + rr + 20, y + 12, x1 - 30, y + hb - 12), int(hb * 0.46), couleur=txt)
+        y += hb + gap
+
+
+def tuiles(d, zone, mot, visibles, revele):
+    lettres = list(mot)
+    n = len(lettres)
+    x0, y0, x1, y1 = zone
+    gap = max(10, int((x1 - x0) * 0.012))
+    t = min(y1 - y0, (x1 - x0 - gap * (n - 1)) / n, 240)
+    x = x0 + ((x1 - x0) - (n * t + (n - 1) * gap)) / 2
+    y = y0 + ((y1 - y0) - t) / 2
+    for i, c in enumerate(lettres):
+        visible = i in visibles
+        fill = (220, 252, 231) if revele and not visible else BLANC
+        pilule(d, (x, y, x + t, y + t), fill, None, 0, rayon=t * 0.16, dy=max(4, int(t * 0.06)))
+        if visible or revele:
+            d.text((x + t / 2, y + t / 2), c, font=police(int(t * 0.62)),
+                   fill=ENCRE if visible else VERT_FONCE, anchor="mm")
+        else:
+            d.rectangle((x + t * 0.22, y + t * 0.7, x + t * 0.78, y + t * 0.8), fill=ENCRE)
+        x += t + gap
+
+
+# --- écrans ------------------------------------------------------------------
+def ecran_question(l, h, ident: dict, q: dict, num: int, total: int, niveau: int | None,
                    restant: int | None, duree: int, revele: bool, pied: str | None = None) -> Image.Image:
-    img = fond(l, h, *couleurs).copy()
+    img = fond(l, h, ident["clair"], ident["fonce"]).copy()
     d = ImageDraw.Draw(img)
     m = Mise(l, h)
-    x0, y0, x1, y1 = m.entete
-    fe = police(int((y1 - y0) * 0.42))
-    d.text((x0, (y0 + y1) / 2), f"QUESTION {num}/{total}", font=fe, fill=BLANC, anchor="lm")
-    if not m.portrait:
-        d.text(((x0 + x1) / 2, (y0 + y1) / 2), niveau.upper(), font=fe, fill=JAUNE, anchor="mm")
-    # chronomètre
-    r = int((y1 - y0) * 0.5)
-    cx, cy = x1 - r, (y0 + y1) / 2
-    couleur_chrono = VERT if revele else (239, 68, 68) if restant is not None and restant <= 3 else BLANC
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=couleur_chrono, outline=ENCRE, width=6)
-    symbole = "✔" if revele else (str(restant) if restant is not None else "?")
-    d.text((cx, cy), symbole, font=police(int(r * 1.1)), fill=ENCRE, anchor="mm")
-    # barre de temps
-    bx0, by0, bx1, by1 = m.barre
-    d.rounded_rectangle(m.barre, radius=(by1 - by0) // 2, fill=(255, 255, 255, 60), outline=BLANC, width=2)
-    frac = 1.0 if restant is None else max(0.0, restant / duree)
-    if revele:
-        frac = 0.0
-    if frac > 0:
-        d.rounded_rectangle((bx0, by0, bx0 + (bx1 - bx0) * frac, by1), radius=(by1 - by0) // 2, fill=JAUNE)
-    # carte question
-    d.rounded_rectangle(m.carte, radius=36, fill=BLANC, outline=ENCRE, width=6)
-    cx0, cy0, cx1, cy1 = m.carte
-    pad = 40
+    entete(d, m, num, total, niveau, ident["libelles"], ident["nom"])
+    pilule(d, m.question, BLANC, VIOLET, 9, rayon=60 if m.portrait else None)
+    x0, y0, x1, y1 = m.question
+    pad = 60
+    enonce = q["indice"] if q.get("type") == "mot_cache" else q["question"]
     if revele and q.get("explication"):
-        hq = (cy1 - cy0) * 0.55
-        texte_centre(d, q["question"], (cx0 + pad, cy0 + pad // 2, cx1 - pad, cy0 + hq), 56)
-        texte_centre(d, "✔ " + q["explication"], (cx0 + pad, cy0 + hq, cx1 - pad, cy1 - pad // 2), 40,
-                     couleur=(21, 128, 61))
+        coupe = y0 + (y1 - y0) * 0.55
+        texte_centre(d, enonce, (x0 + pad, y0 + 15, x1 - pad, coupe), 60)
+        texte_centre(d, q["explication"], (x0 + pad, coupe, x1 - pad, y1 - 20), 40, couleur=VERT_FONCE)
     else:
-        texte_centre(d, q["question"], (cx0 + pad, cy0 + pad, cx1 - pad, cy1 - pad), 72)
-    # réponses
-    for i, (boite, choix) in enumerate(zip(m.reponses, q["choix"])):
-        bonne = i == q["reponse"]
+        texte_centre(d, enonce, (x0 + pad, y0 + 20, x1 - pad, y1 - 20), 80 if q.get("type") == "mot_cache" else 70)
+
+    if q.get("type") == "mot_cache":
+        tuiles(d, m.tuiles, q["mot"], set(q["visibles"]), revele)
+        cx, cy, r = m.chrono_mot
         if revele:
-            fill = VERT if bonne else (226, 232, 240)
-            txt = BLANC if bonne else GRIS
+            e = emoji(q.get("emoji") or "❓", int(r * 2.1))
+            img.paste(e, (int(cx - e.width / 2), int(cy - e.height / 2)), e)
         else:
-            fill, txt = BLANC, ENCRE
-        d.rounded_rectangle(boite, radius=30, fill=fill, outline=ENCRE, width=6)
-        bx0, by0, bx1, by1 = boite
-        rr = int((by1 - by0) * 0.32)
-        lx, ly = bx0 + 30 + rr, (by0 + by1) / 2
-        d.ellipse((lx - rr, ly - rr, lx + rr, ly + rr),
-                  fill=COULEURS_LETTRES[i] if not revele or bonne else GRIS, outline=ENCRE, width=4)
-        d.text((lx, ly), "ABCD"[i], font=police(int(rr * 1.1)), fill=BLANC, anchor="mm")
-        texte_centre(d, choix, (lx + rr + 20, by0 + 15, bx1 - 30, by1 - 15), 64, couleur=txt)
+            chrono(d, cx, cy, r, restant, duree, revele)
+    else:
+        carte_image(img, d, m.image, q.get("emoji"))
+        reponses(d, m.reponses, q["choix"], q["reponse"], revele)
+        chrono(d, *m.chrono, restant, duree, revele)
     if m.pied and pied:
-        texte_centre(d, pied, m.pied, 52, couleur=BLANC)
+        texte_centre(d, pied, m.pied, 54, couleur=BLANC, contour=VIOLET)
     return img
 
 
-def ecran_titre(l, h, couleurs, grand: str, petit: str, bandeau: str | None = None) -> Image.Image:
-    img = fond(l, h, *couleurs).copy()
+def ecran_titre(l, h, ident: dict, grand: str, petit: str, bandeau: str | None = None,
+                couleur_bandeau: str | None = None) -> Image.Image:
+    img = fond(l, h, ident["clair"], ident["fonce"]).copy()
     d = ImageDraw.Draw(img)
-    m = int(l * 0.08)
+    logo(d, l / 2, h * 0.17, int(h * 0.13), ident["nom"])
     if bandeau:
-        fb = police(int(min(l, h) * 0.05))
+        fb = police(int(h * 0.045))
         tl = d.textlength(bandeau, font=fb)
-        y = int(h * 0.2)
-        d.rounded_rectangle(((l - tl) / 2 - 30, y - fb.size, (l + tl) / 2 + 30, y + fb.size),
-                            radius=fb.size, fill=JAUNE, outline=ENCRE, width=5)
-        d.text((l / 2, y), bandeau, font=fb, fill=ENCRE, anchor="mm")
-    d.rounded_rectangle((m, h * 0.3, l - m, h * 0.68), radius=40, fill=BLANC, outline=ENCRE, width=8)
-    texte_centre(d, grand, (m + 40, h * 0.3 + 30, l - m - 40, h * 0.68 - 30), int(min(l, h) * 0.11))
-    texte_centre(d, petit, (m, h * 0.72, l - m, h * 0.9), int(min(l, h) * 0.055), couleur=BLANC)
+        y = h * 0.33
+        pilule(d, (l / 2 - tl / 2 - 40, y - fb.size * 0.9, l / 2 + tl / 2 + 40, y + fb.size * 0.9),
+               hex2rgb(couleur_bandeau) if couleur_bandeau else VIOLET, BLANC, 5)
+        d.text((l / 2, y), bandeau, font=fb, fill=BLANC, anchor="mm")
+    m = int(l * 0.1)
+    pilule(d, (m, h * 0.42, l - m, h * 0.72), BLANC, VIOLET, 10, rayon=60)
+    texte_centre(d, grand, (m + 60, h * 0.42 + 25, l - m - 60, h * 0.72 - 25), int(h * 0.1))
+    texte_centre(d, petit, (m, h * 0.77, l - m, h * 0.93), int(h * 0.055), couleur=BLANC, contour=VIOLET)
     return img
 
 
-def miniature(couleurs, titre: str, categorie: str) -> Image.Image:
+def miniature(ident: dict, accroche: list[str], q_vedette: dict, emojis: list[str]) -> Image.Image:
+    """Miniature 1280×720 : bandeau rouge, fond orange, élément central lisible."""
     l, h = 1280, 720
-    img = fond(l, h, *couleurs).copy()
+    img = fond(l, h, ident["clair"], ident["fonce"]).copy()
     d = ImageDraw.Draw(img)
-    d.ellipse((860, 140, 1240, 520), fill=JAUNE, outline=ENCRE, width=10)
-    d.text((1050, 330), "?", font=police(300), fill=ENCRE, anchor="mm")
-    d.rounded_rectangle((40, 40, 820, 130), radius=30, fill=BLANC, outline=ENCRE, width=6)
-    texte_centre(d, categorie.upper(), (60, 45, 800, 125), 50)
-    texte_centre(d, titre, (40, 170, 820, 600), 84, couleur=BLANC)
-    d.rounded_rectangle((40, 620, 560, 700), radius=24, fill=(239, 68, 68), outline=ENCRE, width=6)
-    d.text((300, 660), "30 QUESTIONS", font=police(48), fill=BLANC, anchor="mm")
+    d.rectangle((0, 0, l, 160), fill=(230, 30, 40))
+    d.rectangle((0, 150, l, 165), fill=(170, 15, 25))
+    blanc, jaune = (" ".join(accroche[:-1]) + " ") if len(accroche) > 1 else "", accroche[-1]
+    for t in range(130, 40, -4):
+        f = police(t)
+        if d.textlength(blanc + jaune, font=f) <= l - 60:
+            break
+    x = (l - d.textlength(blanc + jaune, font=f)) / 2
+    ep = max(3, t // 14)
+    d.text((x, 80), blanc, font=f, fill=BLANC, anchor="lm", stroke_width=ep, stroke_fill=(120, 10, 20))
+    d.text((x + d.textlength(blanc, font=f), 80), jaune, font=f, fill=(255, 235, 0), anchor="lm",
+           stroke_width=ep, stroke_fill=(120, 10, 20))
+    if q_vedette.get("type") == "mot_cache":
+        tuiles(d, (40, 240, l - 40, 470), q_vedette["mot"], set(q_vedette["visibles"]), False)
+        cachees = [i for i in range(len(q_vedette["mot"])) if i not in q_vedette["visibles"]]
+        n = len(q_vedette["mot"])
+        cible = 40 + (l - 80) * (cachees[0] + 0.5) / n if cachees else l / 2
+        fleche(d, (cible - 230, 650), (cible, 500))
+    else:
+        t = 230
+        xs = [l / 2 - 1.15 * t - t / 2, l / 2 - t / 2, l / 2 + 1.15 * t - t / 2]
+        for x0, car in zip(xs, (emojis + ["❓"] * 3)[:3]):
+            pilule(d, (x0, 250, x0 + t, 250 + t), BLANC, VIOLET, 6, rayon=40)
+            e = emoji(car, int(t * 0.68))
+            img.paste(e, (int(x0 + (t - e.width) / 2), int(250 + (t - e.height) / 2)), e)
+        pilule(d, (l / 2 - 250, 545, l / 2 + 250, 640), (230, 30, 40), BLANC, 6)
+        d.text((l / 2, 592), "30 QUESTIONS", font=police(58), fill=BLANC, anchor="mm")
+    logo(d, l - 170, h - 50, 52, ident["nom"])
     return img
+
+
+def fleche(d, depart, arrivee):
+    (xa, ya), (xb, yb) = depart, arrivee
+    ctrl = (xb - 20, ya)
+    pts = [((1 - t) ** 2 * xa + 2 * (1 - t) * t * ctrl[0] + t ** 2 * xb,
+            (1 - t) ** 2 * ya + 2 * (1 - t) * t * ctrl[1] + t ** 2 * yb) for t in [i / 20 for i in range(18)]]
+    d.line(pts, fill=BLANC, width=46, joint="curve")
+    d.line(pts, fill=(230, 30, 40), width=32, joint="curve")
+    tx, ty = pts[-1]
+    ang = math.atan2(yb - ty, xb - tx)
+    pointe = [(xb + math.cos(ang) * 20, yb + math.sin(ang) * 20),
+              (tx + math.cos(ang + 2.2) * 50, ty + math.sin(ang + 2.2) * 50),
+              (tx + math.cos(ang - 2.2) * 50, ty + math.sin(ang - 2.2) * 50)]
+    d.polygon(pointe, fill=(230, 30, 40), outline=BLANC, width=6)

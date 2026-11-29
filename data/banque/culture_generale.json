@@ -16,7 +16,9 @@
    ],
    "reponse": 1,
    "explication": "Canberra a été choisie comme compromis entre Sydney et Melbourne.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🦘"
   },
   {
    "id": "cg-0002",
@@ -31,7 +33,9 @@
    ],
    "reponse": 1,
    "explication": "Les araignées sont des arachnides : elles ont 8 pattes.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🕷"
   },
   {
    "id": "cg-0003",
@@ -46,7 +50,9 @@
    ],
    "reponse": 2,
    "explication": "L'oxyde de fer de son sol donne à Mars sa couleur rouge.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🔴"
   },
   {
    "id": "cg-0004",
@@ -61,7 +67,9 @@
    ],
    "reponse": 3,
    "explication": "Le Pacifique couvre environ un tiers de la surface de la Terre.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🌊"
   },
   {
    "id": "cg-0005",
@@ -76,7 +84,9 @@
    ],
    "reponse": 1,
    "explication": "Hexa vient du grec et signifie six.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🐝"
   },
   {
    "id": "cg-0006",
@@ -91,7 +101,9 @@
    ],
    "reponse": 2,
    "explication": "Bleu + jaune = vert.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🎨"
   },
   {
    "id": "cg-0007",
@@ -106,7 +118,9 @@
    ],
    "reponse": 2,
    "explication": "Un éléphant d'Afrique mâle peut dépasser 6 tonnes.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "⚖"
   },
   {
    "id": "cg-0008",
@@ -121,7 +135,9 @@
    ],
    "reponse": 1,
    "explication": "Neil Armstrong a posé le pied sur la Lune le 21 juillet 1969 (heure de Paris).",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🌕"
   },
   {
    "id": "cg-0009",
@@ -136,7 +152,9 @@
    ],
    "reponse": 2,
    "explication": "Le 29 février ajoute un jour tous les quatre ans environ.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "📅"
   },
   {
    "id": "cg-0010",
@@ -151,7 +169,9 @@
    ],
    "reponse": 0,
    "explication": "Deux atomes d'hydrogène et un atome d'oxygène.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "💧"
   },
   {
    "id": "cg-0011",
@@ -166,7 +186,9 @@
    ],
    "reponse": 1,
    "explication": "Le Brésil est une ancienne colonie portugaise.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "💬"
   },
   {
    "id": "cg-0012",
@@ -181,7 +203,9 @@
    ],
    "reponse": 1,
    "explication": "La péninsule italienne ressemble à une botte.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "👢"
   },
   {
    "id": "cg-0013",
@@ -196,7 +220,9 @@
    ],
    "reponse": 2,
    "explication": "Dix joueurs de champ et un gardien.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "⚽"
   },
   {
    "id": "cg-0014",
@@ -211,7 +237,9 @@
    ],
    "reponse": 2,
    "explication": "Léonard de Vinci l'a peinte au début du XVIe siècle.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🖼"
   },
   {
    "id": "cg-0015",
@@ -226,7 +254,9 @@
    ],
    "reponse": 3,
    "explication": "La Loire mesure environ 1 000 km.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🏞"
   },
   {
    "id": "cg-0016",
@@ -241,7 +271,9 @@
    ],
    "reponse": 1,
    "explication": "Un bébé en a davantage : certains os se soudent en grandissant.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🦴"
   },
   {
    "id": "cg-0017",
@@ -256,7 +288,9 @@
    ],
    "reponse": 1,
    "explication": "Le mercure fond à environ −39 °C.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "⚗"
   },
   {
    "id": "cg-0018",
@@ -271,7 +305,9 @@
    ],
    "reponse": 1,
    "explication": "Elle domine Rio depuis le mont Corcovado.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "⛰"
   },
   {
    "id": "cg-0019",
@@ -286,7 +322,9 @@
    ],
    "reponse": 1,
    "explication": "Le Vatican fait moins d'un demi-kilomètre carré.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "⛪"
   },
   {
    "id": "cg-0020",
@@ -301,7 +339,9 @@
    ],
    "reponse": 2,
    "explication": "Elles absorbent du CO2 et rejettent de l'oxygène.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🌱"
   },
   {
    "id": "cg-0021",
@@ -316,7 +356,9 @@
    ],
    "reponse": 2,
    "explication": "Le yuan est chinois, le won coréen.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🗾"
   },
   {
    "id": "cg-0022",
@@ -331,7 +373,9 @@
    ],
    "reponse": 1,
    "explication": "Victor Hugo l'a publié en 1862.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "📖"
   },
   {
    "id": "cg-0023",
@@ -346,7 +390,9 @@
    ],
    "reponse": 2,
    "explication": "La peau couvre environ 2 m² chez un adulte.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🧍"
   },
   {
    "id": "cg-0024",
@@ -361,7 +407,9 @@
    ],
    "reponse": 1,
    "explication": "Environ 8 minutes et 20 secondes.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "☀"
   },
   {
    "id": "cg-0025",
@@ -376,7 +424,9 @@
    ],
    "reponse": 2,
    "explication": "Ottawa est la capitale, Toronto la plus grande ville.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🍁"
   },
   {
    "id": "cg-0026",
@@ -391,7 +441,9 @@
    ],
    "reponse": 1,
    "explication": "Selon l'ONU, l'Inde a dépassé la Chine en 2023.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "👥"
   },
   {
    "id": "cg-0027",
@@ -406,7 +458,9 @@
    ],
    "reponse": 2,
    "explication": "Deux cœurs pour les branchies, un pour le reste du corps.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🐙"
   },
   {
    "id": "cg-0028",
@@ -421,7 +475,9 @@
    ],
    "reponse": 1,
    "explication": "Le Kilimandjaro, en Tanzanie, culmine à 5 895 m.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🏔"
   },
   {
    "id": "cg-0029",
@@ -436,7 +492,9 @@
    ],
    "reponse": 1,
    "explication": "Le 9 novembre 1989.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🧱"
   },
   {
    "id": "cg-0030",
@@ -451,7 +509,9 @@
    ],
    "reponse": 1,
    "explication": "Fe vient du latin ferrum.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🧪"
   },
   {
    "id": "cg-0031",
@@ -466,7 +526,9 @@
    ],
    "reponse": 2,
    "explication": "La licorne figure sur les armoiries écossaises.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🏰"
   },
   {
    "id": "cg-0032",
@@ -481,7 +543,9 @@
    ],
    "reponse": 2,
    "explication": "52 touches blanches et 36 noires.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🎹"
   },
   {
    "id": "cg-0033",
@@ -496,7 +560,9 @@
    ],
    "reponse": 1,
    "explication": "Vénus met environ 243 jours terrestres à faire un tour.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🪐"
   },
   {
    "id": "cg-0034",
@@ -511,7 +577,9 @@
    ],
    "reponse": 2,
    "explication": "Le Sahara couvre environ 9 millions de km².",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🐪"
   },
   {
    "id": "cg-0035",
@@ -526,7 +594,9 @@
    ],
    "reponse": 2,
    "explication": "Antonio Vivaldi, vers 1720.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🎻"
   },
   {
    "id": "cg-0036",
@@ -541,7 +611,9 @@
    ],
    "reponse": 1,
    "explication": "Environ 340 m/s à 15 °C.",
-   "verifie": true
+   "verifie": true,
+   "type": "qcm",
+   "emoji": "🔊"
   }
  ]
 }

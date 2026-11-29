@@ -17,6 +17,8 @@ from .base import Agent
 
 def melanger_choix(q: dict, rng: random.Random) -> dict:
     """Mélange les choix pour varier la position de la bonne réponse."""
+    if q.get("type", "qcm") != "qcm":
+        return dict(q)
     ordre = list(range(len(q["choix"])))
     rng.shuffle(ordre)
     nouveau = dict(q)

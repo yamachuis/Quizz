@@ -36,8 +36,13 @@ Le circuit complet a aussi été vérifié : l'orchestrateur a planifié 14 jour
 30/11 jusqu'à « programmé », et bloqué proprement les 13 autres avec la raison exacte (banque vide ou
 épuisée), avec une alerte de stock.
 
-Aperçus : [question](apercu/question.png) · [révélation](apercu/revelation.png) ·
-[short](apercu/short.png) · [miniature](apercu/miniature.png) · [short complet](apercu/exemple_short.mp4)
+Aperçus (style Wizzigo, voir [identité](identite.md)) : [question](apercu/question.png) ·
+[révélation](apercu/revelation.png) · [devine le mot](apercu/devine_le_mot.png) · [short](apercu/short.png) ·
+[miniature](apercu/miniature.png) · [miniature devine le mot](apercu/miniature_devine_le_mot.png) ·
+[short complet](apercu/exemple_short.mp4)
+
+Mise à jour après passage au style Wizzigo (police arrondie, émojis, fond à rayons) : 1 épisode de chaque
+format rendu en ≈ 2 min 05, conforme. Le nouvel habillage ne change pas la cadence.
 
 ## 2. Le volume de questions (point bloquant n° 1)
 - 30 questions × 7 jours = **210 questions neuves par semaine**, ≈ 11 000 par an, sans répétition.

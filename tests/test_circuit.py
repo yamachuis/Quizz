@@ -66,12 +66,20 @@ def test_orchestrateur_planifie_et_bloque_proprement(store):
     assert orch.planifier(date(2026, 11, 30), 14) == []  # idempotent
     rapport = orch.executer(jusqu_a="script_valide")
     ok = [l for l in rapport if l.startswith("OK")]
-    assert ok == ["OK      2026-11-30-culture_generale -> script_valide"]
+    assert ok == ["OK      2026-11-30-culture_generale -> script_valide",
+                  "OK      2026-12-02-enigmes_visuelles -> script_valide"]
     # 2e lundi : les 36 questions de démo ne suffisent plus (anti-répétition)
     assert any("2026-12-07-culture_generale" in l and "banque insuffisante" in l for l in rapport)
     assert any("2026-12-01-films_dessins_animes" in l and "aucune question" in l for l in rapport)
     etat = orch.etat(date(2026, 11, 30))
     assert "ALERTE" in etat
+
+
+def test_mot_cache_valide(store):
+    s = assembler("ep-4", store.banque(["enigmes_visuelles"]), set(), store.config)
+    assert qualite.controler_script(s, store.config, set()) == []
+    q = dict(s["manches"][0]["questions"][0], visibles=list(range(20)))
+    assert qualite.controler_question(q)
 
 
 def test_rendu_short(store, tmp_path):

@@ -1,0 +1,573 @@
+{
+ "categorie": "enigmes_visuelles",
+ "version": 1,
+ "note": "Format « Devine le mot » : lettres à trous, illustration émoji révélée à la fin.",
+ "questions": [
+  {
+   "id": "dm-0001",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "BANANE",
+   "visibles": [
+    0,
+    2,
+    4
+   ],
+   "emoji": "🍌",
+   "explication": "C'était Banane !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0002",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "POMME",
+   "visibles": [
+    0,
+    2
+   ],
+   "emoji": "🍎",
+   "explication": "C'était Pomme !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0003",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "CERISE",
+   "visibles": [
+    0,
+    2,
+    4
+   ],
+   "emoji": "🍒",
+   "explication": "C'était Cerise !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0004",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "CITRON",
+   "visibles": [
+    0,
+    2,
+    4
+   ],
+   "emoji": "🍋",
+   "explication": "C'était Citron !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0005",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "LAPIN",
+   "visibles": [
+    0,
+    2
+   ],
+   "emoji": "🐰",
+   "explication": "C'était Lapin !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0006",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "TIGRE",
+   "visibles": [
+    0,
+    2
+   ],
+   "emoji": "🐯",
+   "explication": "C'était Tigre !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0007",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "ZÈBRE",
+   "visibles": [
+    0,
+    2
+   ],
+   "emoji": "🦓",
+   "explication": "C'était Zèbre !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0008",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "CHEVAL",
+   "visibles": [
+    0,
+    2,
+    4
+   ],
+   "emoji": "🐴",
+   "explication": "C'était Cheval !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0009",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine l'aliment",
+   "mot": "TOMATE",
+   "visibles": [
+    0,
+    2,
+    4
+   ],
+   "emoji": "🍅",
+   "explication": "C'était Tomate !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0010",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine le légume",
+   "mot": "CAROTTE",
+   "visibles": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "emoji": "🥕",
+   "explication": "C'était Carotte !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0011",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine l'aliment",
+   "mot": "FROMAGE",
+   "visibles": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "emoji": "🧀",
+   "explication": "C'était Fromage !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0012",
+   "categorie": "enigmes_visuelles",
+   "niveau": 1,
+   "type": "mot_cache",
+   "indice": "Devine le plat",
+   "mot": "PIZZA",
+   "visibles": [
+    0,
+    2
+   ],
+   "emoji": "🍕",
+   "explication": "C'était Pizza !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0013",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "FRAISE",
+   "visibles": [
+    0,
+    3
+   ],
+   "emoji": "🍓",
+   "explication": "C'était Fraise !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0014",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "ANANAS",
+   "visibles": [
+    0,
+    3
+   ],
+   "emoji": "🍍",
+   "explication": "C'était Ananas !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0015",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "KIWI",
+   "visibles": [
+    0,
+    2
+   ],
+   "emoji": "🥝",
+   "explication": "C'était Kiwi !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0016",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "PASTÈQUE",
+   "visibles": [
+    0,
+    2,
+    5
+   ],
+   "emoji": "🍉",
+   "explication": "C'était Pastèque !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0017",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "GIRAFE",
+   "visibles": [
+    0,
+    3
+   ],
+   "emoji": "🦒",
+   "explication": "C'était Girafe !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0018",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "DAUPHIN",
+   "visibles": [
+    0,
+    2,
+    4
+   ],
+   "emoji": "🐬",
+   "explication": "C'était Dauphin !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0019",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "KANGOUROU",
+   "visibles": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "emoji": "🦘",
+   "explication": "C'était Kangourou !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0020",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "PAPILLON",
+   "visibles": [
+    0,
+    2,
+    5
+   ],
+   "emoji": "🦋",
+   "explication": "C'était Papillon !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0021",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine le légume",
+   "mot": "BROCOLI",
+   "visibles": [
+    0,
+    2,
+    4
+   ],
+   "emoji": "🥦",
+   "explication": "C'était Brocoli !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0022",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine l'aliment",
+   "mot": "CROISSANT",
+   "visibles": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "emoji": "🥐",
+   "explication": "C'était Croissant !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0023",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine l'objet",
+   "mot": "PARAPLUIE",
+   "visibles": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "emoji": "☂",
+   "explication": "C'était Parapluie !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0024",
+   "categorie": "enigmes_visuelles",
+   "niveau": 2,
+   "type": "mot_cache",
+   "indice": "Devine l'élément de la nature",
+   "mot": "VOLCAN",
+   "visibles": [
+    0,
+    3
+   ],
+   "emoji": "🌋",
+   "explication": "C'était Volcan !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0025",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "MYRTILLE",
+   "visibles": [
+    0,
+    4
+   ],
+   "emoji": "🫐",
+   "explication": "C'était Myrtille !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0026",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "AVOCAT",
+   "visibles": [
+    0,
+    3
+   ],
+   "emoji": "🥑",
+   "explication": "C'était Avocat !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0027",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine le fruit",
+   "mot": "MANGUE",
+   "visibles": [
+    0,
+    3
+   ],
+   "emoji": "🥭",
+   "explication": "C'était Mangue !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0028",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "CROCODILE",
+   "visibles": [
+    0,
+    3,
+    6
+   ],
+   "emoji": "🐊",
+   "explication": "C'était Crocodile !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0029",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "HIPPOPOTAME",
+   "visibles": [
+    0,
+    3,
+    7
+   ],
+   "emoji": "🦛",
+   "explication": "C'était Hippopotame !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0030",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine l'animal",
+   "mot": "ESCARGOT",
+   "visibles": [
+    0,
+    4
+   ],
+   "emoji": "🐌",
+   "explication": "C'était Escargot !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0031",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine l'aliment",
+   "mot": "CHAMPIGNON",
+   "visibles": [
+    0,
+    3,
+    6
+   ],
+   "emoji": "🍄",
+   "explication": "C'était Champignon !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0032",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine le véhicule",
+   "mot": "HÉLICOPTÈRE",
+   "visibles": [
+    0,
+    3,
+    7
+   ],
+   "emoji": "🚁",
+   "explication": "C'était Hélicoptère !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0033",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine l'objet",
+   "mot": "TÉLESCOPE",
+   "visibles": [
+    0,
+    3,
+    6
+   ],
+   "emoji": "🔭",
+   "explication": "C'était Télescope !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0034",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine l'objet",
+   "mot": "ORDINATEUR",
+   "visibles": [
+    0,
+    3,
+    6
+   ],
+   "emoji": "💻",
+   "explication": "C'était Ordinateur !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0035",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine l'objet",
+   "mot": "PARACHUTE",
+   "visibles": [
+    0,
+    3,
+    6
+   ],
+   "emoji": "🪂",
+   "explication": "C'était Parachute !",
+   "verifie": true
+  },
+  {
+   "id": "dm-0036",
+   "categorie": "enigmes_visuelles",
+   "niveau": 3,
+   "type": "mot_cache",
+   "indice": "Devine l'objet",
+   "mot": "BOUSSOLE",
+   "visibles": [
+    0,
+    4
+   ],
+   "emoji": "🧭",
+   "explication": "C'était Boussole !",
+   "verifie": true
+  }
+ ]
+}

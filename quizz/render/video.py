@@ -41,36 +41,41 @@ class Montage:
         return sortie
 
 
-def _questions(mt: Montage, l, h, couleurs, questions, cfg_q, numero0, total, niveau, pied=None):
+def identite(cfg: dict) -> dict:
+    return {"nom": cfg["chaine"]["nom"], "clair": cfg["identite"]["orange_clair"],
+            "fonce": cfg["identite"]["orange_fonce"], "libelles": cfg["video"]["libelles_niveaux"]}
+
+
+def _questions(mt: Montage, l, h, ident, questions, cfg_q, numero0, total, pied=None):
     duree = cfg_q["compte_a_rebours_s"]
     for k, q in enumerate(questions):
-        num = numero0 + k
-        mt.plan(slides.ecran_question(l, h, couleurs, q, num, total, niveau, None, duree, False, pied),
+        num, niv = numero0 + k, q.get("niveau")
+        mt.plan(slides.ecran_question(l, h, ident, q, num, total, niv, None, duree, False, pied),
                 cfg_q["lecture_s"])
         for restant in range(duree, 0, -1):
-            mt.plan(slides.ecran_question(l, h, couleurs, q, num, total, niveau, restant, duree, False, pied),
+            mt.plan(slides.ecran_question(l, h, ident, q, num, total, niv, restant, duree, False, pied),
                     1, son="tic_fort" if restant <= 3 else "tic")
-        mt.plan(slides.ecran_question(l, h, couleurs, q, num, total, niveau, 0, duree, True, pied),
+        mt.plan(slides.ecran_question(l, h, ident, q, num, total, niv, 0, duree, True, pied),
                 cfg_q["revelation_s"], son="gong")
 
 
 def rendre_video(ep: Episode, cfg: dict, dossier: Path) -> Path:
     v = cfg["video"]
     l, h = v["largeur"], v["hauteur"]
-    couleurs = tuple(cfg["categories"][ep.categorie]["couleurs"])
+    ident = identite(cfg)
+    cat = cfg["categories"][ep.categorie]
     mt = Montage(dossier / "plans_video")
     total = sum(len(m["questions"]) for m in ep.script["manches"])
-    mt.plan(slides.ecran_titre(l, h, couleurs, ep.titre, f"{total} questions · 3 niveaux · Compte tes points !",
-                               cfg["categories"][ep.categorie]["libelle"].upper()), v["intro_s"], son="intro")
+    mt.plan(slides.ecran_titre(l, h, ident, ep.titre, f"{total} questions · 3 niveaux · Compte tes points !",
+                               cat["libelle"].upper(), cat["badge"]), v["intro_s"], son="intro")
     n = 1
     for manche in ep.script["manches"]:
-        niveau = f"Niveau {manche['niveau']} · {manche['libelle']}"
-        mt.plan(slides.ecran_titre(l, h, couleurs, f"NIVEAU {manche['niveau']}",
+        mt.plan(slides.ecran_titre(l, h, ident, f"NIVEAU {manche['niveau']}",
                                    f"{manche['libelle']} — {len(manche['questions'])} questions"),
                 v["transition_s"], son="intro")
-        _questions(mt, l, h, couleurs, manche["questions"], v, n, total, niveau)
+        _questions(mt, l, h, ident, manche["questions"], v, n, total)
         n += len(manche["questions"])
-    mt.plan(slides.ecran_titre(l, h, couleurs, "Combien de bonnes réponses ?",
+    mt.plan(slides.ecran_titre(l, h, ident, "Combien de bonnes réponses ?",
                                "Écris ton score en commentaire et abonne-toi pour le quiz de demain !"),
             v["outro_s"], son="gong")
     sortie = mt.exporter(dossier / "video.mp4")
@@ -81,9 +86,8 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path) -> Path:
 def rendre_short(ep: Episode, cfg: dict, dossier: Path) -> Path:
     s = cfg["short"]
     l, h = s["largeur"], s["hauteur"]
-    couleurs = tuple(cfg["categories"][ep.categorie]["couleurs"])
     mt = Montage(dossier / "plans_short")
-    _questions(mt, l, h, couleurs, ep.script["short"], s, 1, len(ep.script["short"]), "",
+    _questions(mt, l, h, identite(cfg), ep.script["short"], s, 1, len(ep.script["short"]),
                pied="Le quiz complet est sur la chaîne !")
     sortie = mt.exporter(dossier / "short.mp4")
     shutil.rmtree(mt.dossier)
@@ -92,7 +96,8 @@ def rendre_short(ep: Episode, cfg: dict, dossier: Path) -> Path:
 
 def rendre_episode(ep: Episode, cfg: dict, dossier: Path) -> dict[str, Path]:
     dossier.mkdir(parents=True, exist_ok=True)
-    couleurs = tuple(cfg["categories"][ep.categorie]["couleurs"])
     mini = dossier / "miniature.png"
-    slides.miniature(couleurs, ep.titre, cfg["categories"][ep.categorie]["libelle"]).save(mini)
+    vedette = ep.script["short"][0]
+    emojis = [q["emoji"] for q in ep.script["short"] if q.get("emoji")]
+    slides.miniature(identite(cfg), cfg["categories"][ep.categorie]["miniature"], vedette, emojis).save(mini)
     return {"video": rendre_video(ep, cfg, dossier), "short": rendre_short(ep, cfg, dossier), "miniature": mini}
