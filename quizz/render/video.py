@@ -66,31 +66,39 @@ def _questions(mt: Montage, l, h, ident, questions, cfg_q, numero0, total, pied=
                 cfg_q["revelation_s"], son="gong")
 
 
-def rendre_video(ep: Episode, cfg: dict, dossier: Path) -> Path:
-    v = cfg["video"]
+def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = None) -> Path:
+    """Vidéo longue 16:9. options (quiz personnalisés) : ouverture, abonnement, sous_titre,
+    conclusion_titre, conclusion_texte, compte_a_rebours_s."""
+    o = options or {}
+    v = dict(cfg["video"])
+    if o.get("compte_a_rebours_s"):
+        v["compte_a_rebours_s"] = int(o["compte_a_rebours_s"])
     l, h = v["largeur"], v["hauteur"]
     ident = identite(cfg)
-    cat = cfg["categories"][ep.categorie]
+    cat = cfg["categories"].get(ep.categorie, {"libelle": "", "badge": None})
     mt = Montage(dossier / "plans_video")
     total = sum(len(m["questions"]) for m in ep.script["manches"])
-    if v.get("anim_logo_s"):
+    if o.get("ouverture", True) and v.get("anim_logo_s"):
         images, sons = anim.ouverture(l, h, ident, v["anim_logo_s"], 30)
         mt.sequence(images, 30, sons)
-    mt.plan(slides.ecran_titre(l, h, ident, ep.titre, f"{total} questions · 3 niveaux · Compte tes points !",
-                               cat["libelle"].upper(), cat["badge"], "gauche"), v["intro_s"], son="whoosh")
-    if v.get("abonnement_s"):
+    sous_titre = o.get("sous_titre") or f"{total} questions · 3 niveaux · Compte tes points !"
+    mt.plan(slides.ecran_titre(l, h, ident, ep.titre, sous_titre, cat["libelle"].upper() or None,
+                               cat["badge"], "gauche"), v["intro_s"], son="whoosh")
+    if o.get("abonnement", True) and v.get("abonnement_s"):
         images, sons = anim.abonnement(l, h, ident, v["abonnement_s"], 15)
         mt.sequence(images, 15, sons)
     n = 1
     for manche in ep.script["manches"]:
-        mt.plan(slides.ecran_titre(l, h, ident, f"NIVEAU {manche['niveau']}",
-                                   f"{manche['libelle']} — {len(manche['questions'])} questions",
-                                   cote_mascotte="droite"),
-                v["transition_s"], son="intro")
+        if len(ep.script["manches"]) > 1:
+            mt.plan(slides.ecran_titre(l, h, ident, f"NIVEAU {manche['niveau']}",
+                                       f"{manche['libelle']} — {len(manche['questions'])} questions",
+                                       cote_mascotte="droite"),
+                    v["transition_s"], son="intro")
         _questions(mt, l, h, ident, manche["questions"], v, n, total)
         n += len(manche["questions"])
-    mt.plan(slides.ecran_titre(l, h, ident, "Combien de bonnes réponses ?",
-                               "Écris ton score en commentaire et abonne-toi pour le quiz de demain !",
+    mt.plan(slides.ecran_titre(l, h, ident, o.get("conclusion_titre", "Combien de bonnes réponses ?"),
+                               o.get("conclusion_texte",
+                                     "Écris ton score en commentaire et abonne-toi pour le prochain quiz !"),
                                cote_mascotte="gauche"),
             v["outro_s"], son="gong")
     sortie = mt.exporter(dossier / "video.mp4")
@@ -98,21 +106,29 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path) -> Path:
     return sortie
 
 
-def rendre_short(ep: Episode, cfg: dict, dossier: Path) -> Path:
+def rendre_short(ep: Episode, cfg: dict, dossier: Path, k: int = 0) -> Path:
+    """Short 9:16 numéro k : accroche, 5 questions, fin avec invitation à s'abonner (> 1 min)."""
     s = cfg["short"]
     l, h = s["largeur"], s["hauteur"]
-    mt = Montage(dossier / "plans_short")
-    _questions(mt, l, h, identite(cfg), ep.script["short"], s, 1, len(ep.script["short"]),
-               pied="Le quiz complet est sur la chaîne !")
-    sortie = mt.exporter(dossier / "short.mp4")
+    ident = identite(cfg)
+    questions = ep.script["shorts"][k]
+    mt = Montage(dossier / f"plans_short_{k + 1}")
+    mt.plan(slides.ecran_titre_vertical(l, h, ident, f"Trouveras-tu les {len(questions)} réponses ?",
+                                        "Du plus facile au plus difficile !"), s["accroche_s"], son="whoosh")
+    _questions(mt, l, h, ident, questions, s, 1, len(questions), pied="Le quiz complet est sur la chaîne !")
+    mt.plan(slides.ecran_titre_vertical(l, h, ident, f"Combien sur {len(questions)} ?",
+                                        f"Abonne-toi à {ident['nom']} pour un quiz chaque jour !"),
+            s["fin_s"], son="gong")
+    sortie = mt.exporter(dossier / f"short_{k + 1}.mp4")
     shutil.rmtree(mt.dossier)
     return sortie
 
 
-def rendre_episode(ep: Episode, cfg: dict, dossier: Path) -> dict[str, Path]:
+def rendre_episode(ep: Episode, cfg: dict, dossier: Path) -> dict:
     dossier.mkdir(parents=True, exist_ok=True)
     mini = dossier / "miniature.png"
-    vedette = ep.script["short"][0]
-    emojis = [q["emoji"] for q in ep.script["short"] if q.get("emoji")]
+    vedette = ep.script["shorts"][0][0] if ep.script.get("shorts") else ep.script["manches"][0]["questions"][0]
+    emojis = [q["emoji"] for q in ep.script["manches"][0]["questions"] if q.get("emoji")][:3]
     slides.miniature(identite(cfg), cfg["categories"][ep.categorie]["miniature"], vedette, emojis).save(mini)
-    return {"video": rendre_video(ep, cfg, dossier), "short": rendre_short(ep, cfg, dossier), "miniature": mini}
+    shorts = [rendre_short(ep, cfg, dossier, k) for k in range(len(ep.script.get("shorts", [])))]
+    return {"video": rendre_video(ep, cfg, dossier), "shorts": shorts, "miniature": mini}

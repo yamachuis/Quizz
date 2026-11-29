@@ -183,3 +183,24 @@ peux consacrer aux lives.
 
 Plusieurs sources sont des blogs d'outils marketing : leurs chiffres sont des ordres de grandeur, pas des
 données officielles.
+
+---
+
+## Décisions de l'investisseur (29/11/2026, après le débat)
+1. **Budget : 80 € par mois.**
+2. **2 vidéos longues par semaine** (et non 3) : la voix ElevenLabs consomme beaucoup de crédits.
+   Elles sortent le **mercredi** et le **dimanche**, et les catégories tournent d'une vidéo à l'autre.
+   Chaque vidéo longue donne **4 shorts de 5 questions** (61 à 75 secondes, donc éligibles au programme
+   TikTok) : un short par jour, plus un en réserve.
+3. **Offre « quiz vidéo personnalisé » lancée** à 25 € : voir `docs/offre_quiz_personnalise.md`.
+4. **Lives TikTok** : l'investisseur veut plus d'informations plus tard. À préparer par Scout.
+
+## Budget mensuel recalculé (80 €)
+| Poste | Coût indicatif | Commentaire |
+|---|---|---|
+| Claude | ≈ 18 à 22 € | production et agents |
+| ElevenLabs Creator | ≈ 22 $ (≈ 20 €) | ≈ 100 000 caractères : couvre la voix de 2 vidéos longues par semaine (≈ 50 000 caractères par mois) et des 30 shorts (≈ 18 000) |
+| Réserve | ≈ 38 € | pas de 3e abonnement pour l'instant ; réserve possible pour tester une petite publicité de l'offre personnalisée, si les premières ventes montrent que l'offre plaît |
+
+Avec 2 vidéos longues par semaine, le forfait Starter (30 000 caractères) serait trop juste : le co-investisseur
+recommande Creator. La voix n'est pas encore branchée dans le moteur de rendu : c'est la prochaine étape technique.

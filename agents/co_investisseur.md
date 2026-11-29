@@ -12,8 +12,8 @@ elle est la meilleure option connue **à budget égal**.
 | 6 mois (fin mai 2027) | 600 € |
 | 12 mois (fin novembre 2027) | 900 € |
 
-Budget : 80 € (abonnement Claude, abonnement ElevenLabs, un 3e abonnement seulement si nécessaire).
-À préciser par l'investisseur : 80 € au total ou 80 € par mois.
+Budget : **80 € par mois** (abonnement Claude, abonnement ElevenLabs, un 3e abonnement seulement si nécessaire).
+Cadence décidée : 2 vidéos longues par semaine + 1 short par jour. Offre « quiz personnalisé » à 25 €.
 
 ## Questions systématiques posées à Scout
 1. Quelle source de revenu paie **avant** l'échéance visée ? Avec quelles conditions d'accès (seuils, âge, pays) ?

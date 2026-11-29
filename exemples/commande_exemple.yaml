@@ -1,0 +1,34 @@
+# Exemple de commande de quiz personnalisé (personne fictive).
+# Copier ce fichier dans commandes/ (dossier non versionné, données des clients) puis :
+#   python -m quizz perso commandes/ma_commande.yaml
+titre: "Le grand quiz des 40 ans de Sophie"
+sous_titre: "Qui connaît le mieux Sophie ?"
+compte_a_rebours_s: 10        # secondes pour répondre
+# conclusion_titre: "Joyeux anniversaire Sophie !"
+# conclusion_texte: "Avec tout notre amour"
+questions:
+  - question: "Quel est le gâteau préféré de Sophie ?"
+    choix: ["Fraisier", "Forêt-noire", "Tarte au citron", "Millefeuille"]
+    reponse: "Tarte au citron"
+    image: photos/gateau.jpg
+    explication: "Elle en commande une à chaque anniversaire !"
+  - question: "Dans quelle ville Sophie a-t-elle fait son premier voyage à l'étranger ?"
+    choix: ["Londres", "Paris", "Rome", "Barcelone"]
+    reponse: "Rome"
+    image: photos/voyage.jpg
+  - question: "Quel était le premier métier rêvé de Sophie ?"
+    choix: ["Vétérinaire", "Pilote", "Chanteuse", "Pâtissière"]
+    reponse: "Vétérinaire"
+    emoji: "🐶"
+  - question: "Combien de frères et sœurs a Sophie ?"
+    choix: ["0", "1", "2", "3"]
+    reponse: "2"
+    emoji: "👪"
+  - question: "Quelle est la chanson que Sophie chante sous la douche ?"
+    choix: ["Une chanson de Céline Dion", "Une chanson de Stromae"]
+    reponse: "Une chanson de Stromae"
+    emoji: "🎤"
+  - question: "Quel animal Sophie a-t-elle eu enfant ?"
+    choix: ["Un chat", "Un lapin", "Un poisson rouge"]
+    reponse: "Un lapin"
+    emoji: "🐰"

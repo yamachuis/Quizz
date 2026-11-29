@@ -114,3 +114,10 @@ l'envoi ensuite, plateforme par plateforme, quand les autorisations sont obtenue
 3. Voix off : oui ou non (impact sur le coût et la fidélisation).
 4. Où tourne la production au quotidien.
 5. Déclaration « conçu pour les enfants » : oui ou non.
+
+
+## Mise à jour du 29/11/2026 — nouvelle cadence
+Décision de l'investisseur : 2 vidéos longues par semaine (mercredi et dimanche) et 1 short par jour.
+Chaque épisode produit désormais 1 vidéo de 10 min et **4 shorts de 62 s** (5 questions, accroche et fin,
+donc plus d'une minute pour TikTok). Mesure : **5 min 30 de rendu par épisode, soit ≈ 11 min par semaine**,
+tout conforme. Un quiz personnalisé de 6 questions avec photos se fabrique en ≈ 1 min 40.

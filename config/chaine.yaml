@@ -2,6 +2,7 @@
 chaine:
   nom: "Cool Quiz"        # choisi le 29/11/2026 (premier mot blanc, dernier mot jaune)
   slogan: "Le quiz pour toute la famille !"
+  contact: ""             # à remplir : lien de commande des quiz personnalisés (affiché en fin de vidéo)
   langue: fr              # à confirmer : fr ou en
   fuseau: Europe/Paris
 
@@ -15,8 +16,13 @@ publication:
   heure_video: "17:00"    # vidéo principale YouTube, chaque jour
   heure_short: "12:00"    # déclinaison courte (Shorts / TikTok / Reels)
 
+# Budget et cadence décidés le 29/11/2026 : 80 €/mois, 2 vidéos longues par semaine (crédits ElevenLabs),
+# un short par jour tiré des vidéos longues.
+budget:
+  mensuel_eur: 80
+
 stock:
-  minimum: 7              # en dessous : alerte rouge
+  minimum: 7              # jours de publication couverts : en dessous, alerte
   cible: 14               # l'orchestrateur planifie jusqu'à J+14
 
 # Structure d'une vidéo principale (≈ 10 min)
@@ -36,25 +42,28 @@ video:
   duree_min_s: 480        # 8 min
   duree_max_s: 720        # 12 min
 
-# Déclinaison courte verticale
+# Déclinaisons courtes verticales : plusieurs par vidéo longue, de plus d'1 minute (TikTok Creator Rewards)
 short:
   largeur: 1080
   hauteur: 1920
-  questions: 3
+  par_episode: 4          # 2 vidéos longues x 4 shorts = 8 shorts pour 7 jours (1 en réserve)
+  questions: 5
+  repartition_niveaux: [2, 2, 1]   # facile, moyen, difficile
+  accroche_s: 3
   lecture_s: 3
   compte_a_rebours_s: 5
   revelation_s: 3
-  duree_max_s: 60
+  fin_s: 4
+  duree_min_s: 61
+  duree_max_s: 75
 
-# Programmation de départ (l'agent 5 proposera des ajustements)
+# Vidéos longues : 2 par semaine, les catégories tournent d'une vidéo à l'autre.
+# Shorts : 1 par jour, tirés de la dernière vidéo longue.
 calendrier:
-  lundi: culture_generale
-  mardi: films_dessins_animes
-  mercredi: enigmes_visuelles
-  jeudi: musique
-  vendredi: intrus_emojis
-  samedi: continents
-  dimanche: familial_mixte
+  jours_video: [mercredi, dimanche]
+  reference: "2026-11-30"   # point de départ de la rotation
+  rotation: [culture_generale, enigmes_visuelles, films_dessins_animes, continents,
+             intrus_emojis, musique, familial_mixte]
 
 # Couleur du badge de chaque catégorie (le fond reste toujours orange) et texte de la miniature
 categories:

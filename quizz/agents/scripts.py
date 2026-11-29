@@ -37,10 +37,21 @@ def assembler(ep_id: str, banque: list[dict], interdites: set[str], cfg: dict) -
             raise EchecEtape(f"banque insuffisante niveau {niveau} : {len(dispo)}/{nb} questions neuves")
         choisies = [melanger_choix(q, rng) for q in rng.sample(dispo, nb)]
         manches.append({"niveau": niveau, "libelle": libelle, "questions": choisies})
-    # le short reprend une question de chaque manche (teaser de la vidéo longue)
-    nb_short = cfg["short"]["questions"]
-    short = [manches[i % len(manches)]["questions"][i // len(manches)] for i in range(nb_short)]
-    return {"manches": manches, "short": short}
+    return {"manches": manches, "shorts": decouper_shorts(manches, cfg["short"])}
+
+
+def decouper_shorts(manches: list[dict], cfg_short: dict) -> list[list[dict]]:
+    """Plusieurs shorts par épisode, sans question commune, du plus facile au plus difficile."""
+    repartition = cfg_short["repartition_niveaux"]
+    shorts = []
+    for k in range(cfg_short["par_episode"]):
+        short = []
+        for manche, nb in zip(manches, repartition):
+            debut = k * nb
+            short.extend(manche["questions"][debut:debut + nb])
+        if len(short) == sum(repartition):
+            shorts.append(short)
+    return shorts
 
 
 class AgentScripts(Agent):

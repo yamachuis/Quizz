@@ -36,17 +36,19 @@ def banc_essai(store: Store, nb: int, categorie: str) -> None:
         duree_rendu = time.monotonic() - t0
         v, s = cfg["video"], cfg["short"]
         pb += qualite.controler_media(fichiers["video"], v["largeur"], v["hauteur"], v["duree_min_s"], v["duree_max_s"])
-        pb += qualite.controler_media(fichiers["short"], s["largeur"], s["hauteur"], 10, s["duree_max_s"])
+        for f in fichiers["shorts"]:
+            pb += qualite.controler_media(f, s["largeur"], s["hauteur"], s["duree_min_s"], s["duree_max_s"])
         dv = float(qualite.sonder(fichiers["video"])["format"]["duration"])
-        ds = float(qualite.sonder(fichiers["short"])["format"]["duration"])
-        taille = (fichiers["video"].stat().st_size + fichiers["short"].stat().st_size) / 1e6
+        ds = [float(qualite.sonder(f)["format"]["duration"]) for f in fichiers["shorts"]]
+        taille = sum(f.stat().st_size for f in [fichiers["video"], *fichiers["shorts"]]) / 1e6
         resultats.append((ep.id, dv, ds, duree_rendu, taille, pb))
-        print(f"{ep.id}  vidéo {dv/60:5.2f} min  short {ds:4.0f} s  rendu {duree_rendu:5.1f} s  "
-              f"{taille:6.1f} Mo  {'CONFORME' if not pb else 'NON CONFORME : ' + '; '.join(pb)}", flush=True)
+        print(f"{ep.id}  vidéo {dv/60:5.2f} min  {len(ds)} shorts de {min(ds):.0f} à {max(ds):.0f} s  "
+              f"rendu {duree_rendu:5.1f} s  {taille:6.1f} Mo  "
+              f"{'CONFORME' if not pb else 'NON CONFORME : ' + '; '.join(pb)}", flush=True)
     total = time.monotonic() - debut_total
     conformes = sum(1 for r in resultats if not r[5])
     print(f"\n{nb} épisodes en {total/60:.1f} min ({total/nb:.0f} s/épisode), {conformes}/{nb} conformes.")
-    print(f"Extrapolation : 7 épisodes/semaine ≈ {7 * total / nb / 60:.1f} min de calcul sur cette machine.")
+    print(f"Extrapolation : 2 épisodes/semaine (2 vidéos + 8 shorts) ≈ {2 * total / nb / 60:.1f} min de calcul.")
 
 
 def main() -> None:
@@ -62,6 +64,8 @@ def main() -> None:
     ps = sub.add_parser("etat", help="stock, calendrier et autonomie de la banque")
     ps.add_argument("--jour", type=date.fromisoformat, default=date.today())
     sub.add_parser("rapport", help="analyse des statistiques (agent 5)")
+    pq = sub.add_parser("perso", help="fabrique un quiz vidéo personnalisé à partir d'une commande YAML")
+    pq.add_argument("commande", type=Path)
     pb = sub.add_parser("banc-essai", help="test de cadence : N épisodes fabriqués d'affilée")
     pb.add_argument("--episodes", type=int, default=7)
     pb.add_argument("--categorie", default="culture_generale")
@@ -78,6 +82,13 @@ def main() -> None:
         print(orch.etat(a.jour))
     elif a.cmd == "rapport":
         print(AgentCroissance().rapport(store))
+    elif a.cmd == "perso":
+        from .perso import fabriquer
+        video, pb_perso = fabriquer(a.commande, store.config, store.sortie / "perso")
+        if video is None:
+            print("Commande à corriger :\n- " + "\n- ".join(pb_perso))
+        else:
+            print(f"Vidéo prête : {video}\n" + "\n".join(pb_perso))
     elif a.cmd == "banc-essai":
         banc_essai(store, a.episodes, a.categorie)
 

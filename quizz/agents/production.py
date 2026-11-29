@@ -1,4 +1,4 @@
-"""Agent 3 — Production : vidéo principale 16:9, short 9:16 et miniature."""
+"""Agent 3 — Production : vidéo principale 16:9, shorts 9:16 et miniature."""
 from __future__ import annotations
 
 import time
@@ -19,6 +19,7 @@ class AgentProduction(Agent):
             fichiers = rendre_episode(ep, store.config, store.sortie / ep.id)
         except Exception as exc:  # ffmpeg, police, disque...
             raise EchecEtape(f"rendu impossible : {exc}") from exc
-        ep.fichiers = {k: str(v) for k, v in fichiers.items()}
-        ep.log(self.nom, "vidéo, short et miniature rendus",
+        ep.fichiers = {"video": str(fichiers["video"]), "miniature": str(fichiers["miniature"]),
+                       "shorts": [str(p) for p in fichiers["shorts"]]}
+        ep.log(self.nom, f"vidéo, {len(fichiers['shorts'])} shorts et miniature rendus",
                duree_rendu_s=round(time.monotonic() - debut, 1))

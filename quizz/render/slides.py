@@ -239,9 +239,27 @@ def entete(d, m: Mise, num, total, niveau, libelles, nom):
             d.ellipse((px - rr, cy - rr, px + rr, cy + rr), fill=fill, outline=BLANC, width=5)
 
 
-def carte_image(img, d, boite, car):
+@lru_cache(maxsize=32)
+def photo(chemin: str, larg: int, haut: int) -> Image.Image:
+    """Photo recadrée pour remplir la carte (quiz personnalisés)."""
+    im = Image.open(chemin).convert("RGB")
+    r = max(larg / im.width, haut / im.height)
+    im = im.resize((max(1, int(im.width * r)), max(1, int(im.height * r))), Image.LANCZOS)
+    x, y = (im.width - larg) // 2, (im.height - haut) // 2
+    im = im.crop((x, y, x + larg, y + haut))
+    masque = Image.new("L", (larg, haut), 0)
+    ImageDraw.Draw(masque).rounded_rectangle((0, 0, larg, haut), radius=30, fill=255)
+    im.putalpha(masque)
+    return im
+
+
+def carte_image(img, d, boite, car, chemin_photo=None):
     x0, y0, x1, y1 = boite
     pilule(d, boite, BLANC, None, 0, rayon=44)
+    if chemin_photo:
+        p = photo(str(chemin_photo), int(x1 - x0 - 36), int(y1 - y0 - 36))
+        img.paste(p, (int(x0 + 18), int(y0 + 18)), p)
+        return
     d.rounded_rectangle((x0 + 18, y0 + 18, x1 - 18, y1 - 18), radius=30, fill=CREME)
     e = emoji(car or "❓", int(min(x1 - x0, y1 - y0) * 0.6))
     img.paste(e, (int((x0 + x1 - e.width) / 2), int((y0 + y1 - e.height) / 2)), e)
@@ -316,7 +334,7 @@ def ecran_question(l, h, ident: dict, q: dict, num: int, total: int, niveau: int
         else:
             chrono(d, cx, cy, r, restant, duree, revele)
     else:
-        carte_image(img, d, m.image, q.get("emoji"))
+        carte_image(img, d, m.image, q.get("emoji"), q.get("image"))
         reponses(d, m.reponses, q["choix"], q["reponse"], revele)
         chrono(d, *m.chrono, restant, duree, revele)
     if m.pied and pied:
@@ -354,6 +372,18 @@ def ecran_titre(l, h, ident: dict, grand: str, petit: str, bandeau: str | None =
     texte_centre(d, grand, (x0 + 50, h * 0.42 + 25, x1 - 50, h * 0.72 - 25), int(h * 0.1))
     texte_centre(d, petit.replace(" !", "\u00a0!").replace(" ?", "\u00a0?"), (x0, h * 0.77, x1, h * 0.93),
                  int(h * 0.05), couleur=BLANC, contour=VIOLET)
+    return img
+
+
+def ecran_titre_vertical(l, h, ident: dict, grand: str, petit: str) -> Image.Image:
+    """Accroche et fin des shorts (9:16) : logo, message, mascotte en bas."""
+    img = fond(l, h, ident["clair"], ident["fonce"]).copy()
+    d = ImageDraw.Draw(img)
+    logo(d, l / 2, h * 0.11, int(h * 0.075), ident["nom"], larg_max=l * 0.85)
+    pilule(d, (l * 0.06, h * 0.2, l * 0.94, h * 0.46), BLANC, VIOLET, 10, rayon=60)
+    texte_centre(d, grand, (l * 0.06 + 50, h * 0.2 + 30, l * 0.94 - 50, h * 0.46 - 30), int(h * 0.06))
+    texte_centre(d, petit, (l * 0.06, h * 0.48, l * 0.94, h * 0.58), int(h * 0.035), couleur=BLANC, contour=VIOLET)
+    poser_mascotte(img, int(h * 0.4), l / 2 - (mascotte(int(h * 0.4)).width / 2 if mascotte(10) else 0), h * 0.98)
     return img
 
 

@@ -22,9 +22,12 @@ def store(tmp_path):
 
 
 def test_calendrier(store):
-    assert categorie_du_jour(store.config, date(2026, 11, 30)) == "culture_generale"  # lundi
-    assert categorie_du_jour(store.config, date(2026, 12, 5)) == "continents"         # samedi
-    assert categorie_du_jour(store.config, date(2026, 12, 6)) == "familial_mixte"     # dimanche
+    from quizz.calendrier import dates_shorts
+    assert categorie_du_jour(store.config, date(2026, 11, 30)) is None                 # lundi : pas de vidéo longue
+    assert categorie_du_jour(store.config, date(2026, 12, 2)) == "culture_generale"    # mercredi
+    assert categorie_du_jour(store.config, date(2026, 12, 6)) == "enigmes_visuelles"   # dimanche
+    assert len(dates_shorts(store.config, date(2026, 12, 2))) == 4                     # mer -> sam
+    assert len(dates_shorts(store.config, date(2026, 12, 6))) == 3                     # dim -> mar
 
 
 def test_assemblage_sans_doublon_et_valide(store):
@@ -32,7 +35,9 @@ def test_assemblage_sans_doublon_et_valide(store):
     ids = [q["id"] for m in s["manches"] for q in m["questions"]]
     assert len(ids) == len(set(ids)) == 30
     assert qualite.controler_script(s, store.config, set()) == []
-    assert len(s["short"]) == 3
+    assert len(s["shorts"]) == 4 and all(len(x) == 5 for x in s["shorts"])
+    ids_shorts = [q["id"] for x in s["shorts"] for q in x]
+    assert len(ids_shorts) == len(set(ids_shorts))
     # le mélange des choix conserve la bonne réponse
     origine = {q["id"]: q for q in store.banque()}
     for m in s["manches"]:
@@ -62,15 +67,14 @@ def test_controles_qualite_detectent_les_erreurs(store):
 def test_orchestrateur_planifie_et_bloque_proprement(store):
     orch = Orchestrateur(store)
     eps = orch.planifier(date(2026, 11, 30), 14)
-    assert len(eps) == 14
+    assert [e.id for e in eps] == ["2026-12-02-culture_generale", "2026-12-06-enigmes_visuelles",
+                                   "2026-12-09-films_dessins_animes", "2026-12-13-continents"]
     assert orch.planifier(date(2026, 11, 30), 14) == []  # idempotent
     rapport = orch.executer(jusqu_a="script_valide")
     ok = [l for l in rapport if l.startswith("OK")]
-    assert ok == ["OK      2026-11-30-culture_generale -> script_valide",
-                  "OK      2026-12-02-enigmes_visuelles -> script_valide"]
-    # 2e lundi : les 36 questions de démo ne suffisent plus (anti-répétition)
-    assert any("2026-12-07-culture_generale" in l and "banque insuffisante" in l for l in rapport)
-    assert any("2026-12-01-films_dessins_animes" in l and "aucune question" in l for l in rapport)
+    assert ok == ["OK      2026-12-02-culture_generale -> script_valide",
+                  "OK      2026-12-06-enigmes_visuelles -> script_valide"]
+    assert any("2026-12-09-films_dessins_animes" in l and "aucune question" in l for l in rapport)
     etat = orch.etat(date(2026, 11, 30))
     assert "ALERTE" in etat
 
@@ -85,6 +89,19 @@ def test_mot_cache_valide(store):
 def test_rendu_short(store, tmp_path):
     ep = Episode(id="t", date="2026-11-30", categorie="culture_generale", titre="Test")
     ep.script = assembler("t", store.banque(["culture_generale"]), set(), store.config)
-    sortie = rendre_short(ep, store.config, tmp_path / "rendu")
+    sortie = rendre_short(ep, store.config, tmp_path / "rendu", 0)
     s = store.config["short"]
-    assert qualite.controler_media(sortie, s["largeur"], s["hauteur"], 10, s["duree_max_s"]) == []
+    assert qualite.controler_media(sortie, s["largeur"], s["hauteur"], s["duree_min_s"], s["duree_max_s"]) == []
+
+
+def test_commande_perso(store, tmp_path):
+    from quizz.perso import charger_commande, construire_episode
+    cmd, pb = charger_commande(RACINE / "exemples" / "commande_exemple.yaml")
+    assert pb == []
+    ep = construire_episode(cmd, RACINE / "exemples")
+    q = ep.script["manches"][0]["questions"][0]
+    assert q["choix"][q["reponse"]] == "Tarte au citron" and Path(q["image"]).exists()
+    mauvaise = tmp_path / "c.yaml"
+    mauvaise.write_text("titre: T\nquestions:\n  - question: Q\n    choix: [A, B]\n    reponse: C\n")
+    _, pb = charger_commande(mauvaise)
+    assert any("pas dans les choix" in x for x in pb) and any("questions" in x for x in pb)

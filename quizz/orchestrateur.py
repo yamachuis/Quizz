@@ -7,7 +7,7 @@ from pathlib import Path
 
 from . import qualite
 from .agents import AgentProduction, AgentPublication, AgentRecherche, AgentScripts
-from .calendrier import categorie_du_jour, categories_sources, dates_a_couvrir
+from .calendrier import categorie_du_jour, categories_sources, dates_a_couvrir, dates_shorts
 from .models import PRETS, STATUTS, EchecEtape, Episode
 from .store import Store
 
@@ -30,6 +30,8 @@ class Orchestrateur:
             if jour.isoformat() in existants:
                 continue
             cat = categorie_du_jour(self.cfg, jour)
+            if cat is None:  # pas de vidéo longue ce jour-là (les shorts viennent de la vidéo précédente)
+                continue
             ep = Episode(id=f"{jour.isoformat()}-{cat}", date=jour.isoformat(), categorie=cat)
             ep.log("orchestrateur", "épisode planifié")
             self.store.sauver(ep)
@@ -81,11 +83,16 @@ class Orchestrateur:
 
     # --- surveillance -----------------------------------------------------
     def etat(self, aujourdhui: date) -> str:
-        eps = [e for e in self.store.episodes() if e.date >= aujourdhui.isoformat()]
-        par_date = {e.date: e for e in eps}
+        tous = self.store.episodes()
+        eps = [e for e in tous if e.date >= aujourdhui.isoformat()]
+        # chaque jour est couvert par le short de l'épisode qui le précède (vidéo longue du mercredi ou du dimanche)
+        responsable = {}
+        for e in tous:
+            for jour in dates_shorts(self.cfg, date.fromisoformat(e.date)):
+                responsable[jour] = e
         couverts = 0
         for jour in dates_a_couvrir(aujourdhui, 365):
-            e = par_date.get(jour.isoformat())
+            e = responsable.get(jour)
             if not e or e.statut not in PRETS:
                 break
             couverts += 1
@@ -118,8 +125,11 @@ class Orchestrateur:
         v, s = self.cfg["video"], self.cfg["short"]
         pb = qualite.controler_media(Path(ep.fichiers.get("video", "")), v["largeur"], v["hauteur"],
                                      v["duree_min_s"], v["duree_max_s"])
-        pb += qualite.controler_media(Path(ep.fichiers.get("short", "")), s["largeur"], s["hauteur"],
-                                      10, s["duree_max_s"])
+        shorts = ep.fichiers.get("shorts", [])
+        if len(shorts) < s["par_episode"]:
+            pb.append(f"{len(shorts)} short(s) au lieu de {s['par_episode']}")
+        for chemin in shorts:
+            pb += qualite.controler_media(Path(chemin), s["largeur"], s["hauteur"], s["duree_min_s"], s["duree_max_s"])
         if not Path(ep.fichiers.get("miniature", "")).exists():
             pb.append("miniature absente")
         return pb

@@ -7,8 +7,10 @@ viendra ensuite (voir docs/faisabilite.md : contraintes d'accès aux API).
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 
+from ..calendrier import dates_shorts
 from ..models import EchecEtape, Episode
 from ..store import Store
 from .base import Agent
@@ -35,12 +37,7 @@ class AgentPublication(Agent):
                 "publication": f"{ep.date}T{cfg['publication']['heure_video']}", "fuseau": fuseau,
                 "public_enfants": False,  # à décider : voir docs (COPPA / "conçu pour les enfants")
             },
-            "shorts": {
-                "fichier": ep.fichiers.get("short"),
-                "plateformes": ["youtube_shorts", "tiktok", "facebook_reels"],
-                "publication": f"{ep.date}T{cfg['publication']['heure_short']}", "fuseau": fuseau,
-                "legende": f"Tu as trouvé les 3 ? La vidéo complète est sur la chaîne ! #quiz #{ep.categorie}",
-            },
+            "shorts": self._shorts(ep, cfg, fuseau),
         }
         if not manifeste["youtube_video"]["fichier"]:
             raise EchecEtape("aucun fichier vidéo à publier")
@@ -49,6 +46,22 @@ class AgentPublication(Agent):
         chemin.write_text(json.dumps(manifeste, ensure_ascii=False, indent=1))
         ep.publication = {"manifeste": str(chemin), "envoye": False}
         ep.log(self.nom, "manifeste de publication prêt (envoi API non branché)")
+
+    @staticmethod
+    def _shorts(ep: Episode, cfg: dict, fuseau: str) -> list[dict]:
+        """Un short par jour jusqu'à la vidéo longue suivante ; les shorts en trop restent en réserve."""
+        jours = dates_shorts(cfg, date.fromisoformat(ep.date))
+        sortie = []
+        for k, chemin in enumerate(ep.fichiers.get("shorts", [])):
+            jour = jours[k].isoformat() if k < len(jours) else None
+            sortie.append({
+                "fichier": chemin,
+                "plateformes": ["youtube_shorts", "tiktok", "facebook_reels"],
+                "publication": f"{jour}T{cfg['publication']['heure_short']}" if jour else "réserve",
+                "fuseau": fuseau,
+                "legende": "Tu as trouvé les 5 ? Le quiz complet est sur la chaîne ! #quiz #quizfr #culturegenerale",
+            })
+        return sortie
 
     @staticmethod
     def _chapitres(ep: Episode, cfg: dict) -> str:

@@ -1,4 +1,4 @@
-"""Calendrier éditorial : quelle catégorie pour quelle date."""
+"""Calendrier éditorial : jours des vidéos longues, rotation des catégories, shorts quotidiens."""
 from __future__ import annotations
 
 from datetime import date, timedelta
@@ -6,8 +6,33 @@ from datetime import date, timedelta
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
 
-def categorie_du_jour(config: dict, jour: date) -> str:
-    return config["calendrier"][JOURS[jour.weekday()]]
+def est_jour_video(config: dict, jour: date) -> bool:
+    return JOURS[jour.weekday()] in config["calendrier"]["jours_video"]
+
+
+def categorie_du_jour(config: dict, jour: date) -> str | None:
+    """Catégorie de la vidéo longue de ce jour, ou None si ce n'est pas un jour de vidéo longue."""
+    if not est_jour_video(config, jour):
+        return None
+    cal = config["calendrier"]
+    ref = date.fromisoformat(cal["reference"])
+    debut, fin = sorted((ref, jour))
+    n = sum(1 for i in range((fin - debut).days) if est_jour_video(config, debut + timedelta(days=i)))
+    rang = n if jour >= ref else -n
+    return cal["rotation"][rang % len(cal["rotation"])]
+
+
+def prochain_jour_video(config: dict, apres: date) -> date:
+    jour = apres + timedelta(days=1)
+    while not est_jour_video(config, jour):
+        jour += timedelta(days=1)
+    return jour
+
+
+def dates_shorts(config: dict, jour_video: date) -> list[date]:
+    """Jours de publication des shorts d'un épisode : de son jour de sortie jusqu'à la vidéo suivante."""
+    fin = prochain_jour_video(config, jour_video)
+    return [jour_video + timedelta(days=i) for i in range((fin - jour_video).days)]
 
 
 def dates_a_couvrir(depuis: date, nb_jours: int) -> list[date]:
