@@ -1,0 +1,57 @@
+# Configuration de la chaîne de quiz — modifiable sans toucher au code.
+chaine:
+  nom: "QUIZZ"            # nom provisoire, à remplacer par le nom définitif
+  langue: fr              # à confirmer : fr ou en
+  fuseau: Europe/Paris
+
+publication:
+  heure_video: "17:00"    # vidéo principale YouTube, chaque jour
+  heure_short: "12:00"    # déclinaison courte (Shorts / TikTok / Reels)
+
+stock:
+  minimum: 7              # en dessous : alerte rouge
+  cible: 14               # l'orchestrateur planifie jusqu'à J+14
+
+# Structure d'une vidéo principale (≈ 10 min)
+video:
+  largeur: 1920
+  hauteur: 1080
+  questions_par_niveau: [10, 10, 10]   # Facile, Moyen, Difficile
+  libelles_niveaux: ["Facile", "Moyen", "Difficile"]
+  intro_s: 8
+  transition_s: 4
+  lecture_s: 5            # temps de lecture / voix off
+  compte_a_rebours_s: 10
+  revelation_s: 4
+  outro_s: 10
+  duree_min_s: 480        # 8 min
+  duree_max_s: 720        # 12 min
+
+# Déclinaison courte verticale
+short:
+  largeur: 1080
+  hauteur: 1920
+  questions: 3
+  lecture_s: 3
+  compte_a_rebours_s: 5
+  revelation_s: 3
+  duree_max_s: 60
+
+# Programmation de départ (l'agent 5 proposera des ajustements)
+calendrier:
+  lundi: culture_generale
+  mardi: films_dessins_animes
+  mercredi: enigmes_visuelles
+  jeudi: musique
+  vendredi: intrus_emojis
+  samedi: continents
+  dimanche: familial_mixte
+
+categories:
+  culture_generale:     {libelle: "Culture générale",            couleurs: ["#2563EB", "#1E3A8A"]}
+  films_dessins_animes: {libelle: "Films & dessins animés",      couleurs: ["#DB2777", "#831843"]}
+  enigmes_visuelles:    {libelle: "Énigmes & défis visuels",     couleurs: ["#7C3AED", "#3B0764"]}
+  musique:              {libelle: "Musique & chansons",          couleurs: ["#EA580C", "#7C2D12"]}
+  intrus_emojis:        {libelle: "Trouve l'intrus & émojis",    couleurs: ["#16A34A", "#14532D"]}
+  continents:           {libelle: "Continents & cultures du monde", couleurs: ["#0891B2", "#164E63"]}
+  familial_mixte:       {libelle: "Grand quiz familial",         couleurs: ["#E11D48", "#4C0519"], mixte: true}

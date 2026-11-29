@@ -1,0 +1,547 @@
+{
+ "categorie": "culture_generale",
+ "version": 1,
+ "note": "Banque de démonstration rédigée et vérifiée à la main pour le test de faisabilité.",
+ "questions": [
+  {
+   "id": "cg-0001",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Quelle est la capitale de l'Australie ?",
+   "choix": [
+    "Sydney",
+    "Canberra",
+    "Melbourne",
+    "Perth"
+   ],
+   "reponse": 1,
+   "explication": "Canberra a été choisie comme compromis entre Sydney et Melbourne.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0002",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Combien de pattes a une araignée ?",
+   "choix": [
+    "6",
+    "8",
+    "10",
+    "12"
+   ],
+   "reponse": 1,
+   "explication": "Les araignées sont des arachnides : elles ont 8 pattes.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0003",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Quelle planète est surnommée la planète rouge ?",
+   "choix": [
+    "Vénus",
+    "Jupiter",
+    "Mars",
+    "Saturne"
+   ],
+   "reponse": 2,
+   "explication": "L'oxyde de fer de son sol donne à Mars sa couleur rouge.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0004",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Quel est le plus grand océan du monde ?",
+   "choix": [
+    "Atlantique",
+    "Indien",
+    "Arctique",
+    "Pacifique"
+   ],
+   "reponse": 3,
+   "explication": "Le Pacifique couvre environ un tiers de la surface de la Terre.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0005",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Combien de côtés a un hexagone ?",
+   "choix": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "reponse": 1,
+   "explication": "Hexa vient du grec et signifie six.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0006",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Quelle couleur obtient-on en mélangeant de la peinture bleue et jaune ?",
+   "choix": [
+    "Violet",
+    "Orange",
+    "Vert",
+    "Marron"
+   ],
+   "reponse": 2,
+   "explication": "Bleu + jaune = vert.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0007",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Quel est l'animal terrestre le plus lourd ?",
+   "choix": [
+    "Rhinocéros",
+    "Hippopotame",
+    "Éléphant d'Afrique",
+    "Girafe"
+   ],
+   "reponse": 2,
+   "explication": "Un éléphant d'Afrique mâle peut dépasser 6 tonnes.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0008",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?",
+   "choix": [
+    "1965",
+    "1969",
+    "1972",
+    "1975"
+   ],
+   "reponse": 1,
+   "explication": "Neil Armstrong a posé le pied sur la Lune le 21 juillet 1969 (heure de Paris).",
+   "verifie": true
+  },
+  {
+   "id": "cg-0009",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Combien de jours compte une année bissextile ?",
+   "choix": [
+    "364",
+    "365",
+    "366",
+    "367"
+   ],
+   "reponse": 2,
+   "explication": "Le 29 février ajoute un jour tous les quatre ans environ.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0010",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Quelle est la formule chimique de l'eau ?",
+   "choix": [
+    "H2O",
+    "CO2",
+    "O2",
+    "NaCl"
+   ],
+   "reponse": 0,
+   "explication": "Deux atomes d'hydrogène et un atome d'oxygène.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0011",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Quelle langue parle-t-on principalement au Brésil ?",
+   "choix": [
+    "Espagnol",
+    "Portugais",
+    "Français",
+    "Anglais"
+   ],
+   "reponse": 1,
+   "explication": "Le Brésil est une ancienne colonie portugaise.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0012",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Quel pays a la forme d'une botte ?",
+   "choix": [
+    "Grèce",
+    "Italie",
+    "Espagne",
+    "Portugal"
+   ],
+   "reponse": 1,
+   "explication": "La péninsule italienne ressemble à une botte.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0013",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "question": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?",
+   "choix": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "reponse": 2,
+   "explication": "Dix joueurs de champ et un gardien.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0014",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Qui a peint La Joconde ?",
+   "choix": [
+    "Michel-Ange",
+    "Raphaël",
+    "Léonard de Vinci",
+    "Botticelli"
+   ],
+   "reponse": 2,
+   "explication": "Léonard de Vinci l'a peinte au début du XVIe siècle.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0015",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Quel est le plus long fleuve de France ?",
+   "choix": [
+    "La Seine",
+    "Le Rhône",
+    "La Garonne",
+    "La Loire"
+   ],
+   "reponse": 3,
+   "explication": "La Loire mesure environ 1 000 km.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0016",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Combien d'os compte le squelette d'un adulte ?",
+   "choix": [
+    "186",
+    "206",
+    "226",
+    "246"
+   ],
+   "reponse": 1,
+   "explication": "Un bébé en a davantage : certains os se soudent en grandissant.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0017",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Quel métal est liquide à température ambiante ?",
+   "choix": [
+    "Plomb",
+    "Mercure",
+    "Étain",
+    "Zinc"
+   ],
+   "reponse": 1,
+   "explication": "Le mercure fond à environ −39 °C.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0018",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Dans quelle ville se trouve la statue du Christ Rédempteur ?",
+   "choix": [
+    "São Paulo",
+    "Rio de Janeiro",
+    "Brasília",
+    "Salvador"
+   ],
+   "reponse": 1,
+   "explication": "Elle domine Rio depuis le mont Corcovado.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0019",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Quel est le plus petit pays du monde ?",
+   "choix": [
+    "Monaco",
+    "Le Vatican",
+    "Saint-Marin",
+    "Liechtenstein"
+   ],
+   "reponse": 1,
+   "explication": "Le Vatican fait moins d'un demi-kilomètre carré.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0020",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+   "choix": [
+    "Oxygène",
+    "Azote",
+    "Dioxyde de carbone",
+    "Hélium"
+   ],
+   "reponse": 2,
+   "explication": "Elles absorbent du CO2 et rejettent de l'oxygène.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0021",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Quelle est la monnaie du Japon ?",
+   "choix": [
+    "Le yuan",
+    "Le won",
+    "Le yen",
+    "La roupie"
+   ],
+   "reponse": 2,
+   "explication": "Le yuan est chinois, le won coréen.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0022",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Qui a écrit « Les Misérables » ?",
+   "choix": [
+    "Émile Zola",
+    "Victor Hugo",
+    "Honoré de Balzac",
+    "Alexandre Dumas"
+   ],
+   "reponse": 1,
+   "explication": "Victor Hugo l'a publié en 1862.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0023",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Quel est le plus grand organe du corps humain ?",
+   "choix": [
+    "Le foie",
+    "Le cerveau",
+    "La peau",
+    "Les poumons"
+   ],
+   "reponse": 2,
+   "explication": "La peau couvre environ 2 m² chez un adulte.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0024",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Combien de temps met la lumière du Soleil pour atteindre la Terre ?",
+   "choix": [
+    "8 secondes",
+    "8 minutes",
+    "8 heures",
+    "8 jours"
+   ],
+   "reponse": 1,
+   "explication": "Environ 8 minutes et 20 secondes.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0025",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "question": "Quelle est la capitale du Canada ?",
+   "choix": [
+    "Toronto",
+    "Montréal",
+    "Ottawa",
+    "Vancouver"
+   ],
+   "reponse": 2,
+   "explication": "Ottawa est la capitale, Toronto la plus grande ville.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0026",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Quel pays est le plus peuplé du monde depuis 2023 ?",
+   "choix": [
+    "Chine",
+    "Inde",
+    "États-Unis",
+    "Indonésie"
+   ],
+   "reponse": 1,
+   "explication": "Selon l'ONU, l'Inde a dépassé la Chine en 2023.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0027",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Combien de cœurs a une pieuvre ?",
+   "choix": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "reponse": 2,
+   "explication": "Deux cœurs pour les branchies, un pour le reste du corps.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0028",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Quel est le point culminant de l'Afrique ?",
+   "choix": [
+    "Mont Kenya",
+    "Kilimandjaro",
+    "Mont Stanley",
+    "Ras Dashen"
+   ],
+   "reponse": 1,
+   "explication": "Le Kilimandjaro, en Tanzanie, culmine à 5 895 m.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0029",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "En quelle année est tombé le mur de Berlin ?",
+   "choix": [
+    "1987",
+    "1989",
+    "1991",
+    "1993"
+   ],
+   "reponse": 1,
+   "explication": "Le 9 novembre 1989.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0030",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Quel élément chimique a pour symbole « Fe » ?",
+   "choix": [
+    "Le fluor",
+    "Le fer",
+    "Le fermium",
+    "Le francium"
+   ],
+   "reponse": 1,
+   "explication": "Fe vient du latin ferrum.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0031",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Quel est l'animal national de l'Écosse ?",
+   "choix": [
+    "Le lion",
+    "Le cerf",
+    "La licorne",
+    "L'aigle"
+   ],
+   "reponse": 2,
+   "explication": "La licorne figure sur les armoiries écossaises.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0032",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Combien de touches compte un piano standard ?",
+   "choix": [
+    "76",
+    "82",
+    "88",
+    "96"
+   ],
+   "reponse": 2,
+   "explication": "52 touches blanches et 36 noires.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0033",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Quelle planète met le plus de temps à tourner sur elle-même ?",
+   "choix": [
+    "Mercure",
+    "Vénus",
+    "Mars",
+    "Neptune"
+   ],
+   "reponse": 1,
+   "explication": "Vénus met environ 243 jours terrestres à faire un tour.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0034",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Quel est le plus grand désert chaud du monde ?",
+   "choix": [
+    "Gobi",
+    "Kalahari",
+    "Sahara",
+    "Désert d'Arabie"
+   ],
+   "reponse": 2,
+   "explication": "Le Sahara couvre environ 9 millions de km².",
+   "verifie": true
+  },
+  {
+   "id": "cg-0035",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Qui a composé « Les Quatre Saisons » ?",
+   "choix": [
+    "Bach",
+    "Mozart",
+    "Vivaldi",
+    "Beethoven"
+   ],
+   "reponse": 2,
+   "explication": "Antonio Vivaldi, vers 1720.",
+   "verifie": true
+  },
+  {
+   "id": "cg-0036",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "question": "Quelle est la vitesse approximative du son dans l'air ?",
+   "choix": [
+    "34 m/s",
+    "340 m/s",
+    "3 400 m/s",
+    "34 000 m/s"
+   ],
+   "reponse": 1,
+   "explication": "Environ 340 m/s à 15 °C.",
+   "verifie": true
+  }
+ ]
+}
