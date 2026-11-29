@@ -7,6 +7,8 @@ jour** sur YouTube, avec ses déclinaisons courtes (Shorts, TikTok, Reels).
 - [Architecture : orchestrateur et circuit](docs/architecture.md)
 - [Faisabilité : test de cadence et risques](docs/faisabilite.md)
 - [Identité visuelle](docs/identite.md)
+- [Débat co-investisseur × Scout (rentabilité)](docs/investissement/2026-11-29_debat_format.md)
+- Rôles des agents : [co-investisseur](agents/co_investisseur.md), [Scout](agents/scout.md)
 
 ## Démarrage
 ```bash
