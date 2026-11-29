@@ -14,6 +14,7 @@ RACINE = Path(__file__).resolve().parents[2]
 POLICE = RACINE / "assets" / "polices" / "Baloo2.ttf"  # licence OFL
 SECOURS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+MASCOTTE = RACINE / "assets" / "mascotte" / "wizzigo.png"
 
 BLANC, VIOLET, ENCRE = (255, 255, 255), (76, 29, 112), (45, 18, 72)
 JAUNE, VERT, VERT_FONCE, ROUGE = (255, 205, 40), (34, 170, 70), (21, 128, 61), (225, 40, 60)
@@ -48,6 +49,24 @@ def emoji(car: str, taille: int) -> Image.Image:
         im = im.crop(im.getbbox())
     r = taille / max(im.size)
     return im.resize((max(1, int(im.width * r)), max(1, int(im.height * r))), Image.LANCZOS)
+
+
+@lru_cache(maxsize=16)
+def mascotte(hauteur: int) -> Image.Image | None:
+    if not MASCOTTE.exists():
+        return None
+    im = Image.open(MASCOTTE).convert("RGBA")
+    r = hauteur / im.height
+    return im.resize((int(im.width * r), int(hauteur)), Image.LANCZOS)
+
+
+def poser_mascotte(img: Image.Image, hauteur: int, x: float, bas: float) -> int:
+    """Pose la mascotte (x = bord gauche, bas = ligne des pieds). Renvoie sa largeur."""
+    m = mascotte(int(hauteur))
+    if m is None:
+        return 0
+    img.paste(m, (int(x), int(bas - m.height)), m)
+    return m.width
 
 
 @lru_cache(maxsize=8)
@@ -293,21 +312,35 @@ def ecran_question(l, h, ident: dict, q: dict, num: int, total: int, niveau: int
 
 
 def ecran_titre(l, h, ident: dict, grand: str, petit: str, bandeau: str | None = None,
-                couleur_bandeau: str | None = None) -> Image.Image:
+                couleur_bandeau: str | None = None, cote_mascotte: str | None = None) -> Image.Image:
+    """Écran d'intro, de transition ou de conclusion. cote_mascotte : "gauche", "droite" ou None."""
     img = fond(l, h, ident["clair"], ident["fonce"]).copy()
     d = ImageDraw.Draw(img)
-    logo(d, l / 2, h * 0.17, int(h * 0.13), ident["nom"])
+    x_min, x_max = 0, l
+    if cote_mascotte and mascotte(10) is not None:
+        hm = int(h * 0.86)
+        larg = mascotte(hm).width
+        if cote_mascotte == "gauche":
+            poser_mascotte(img, hm, l * 0.02, h * 0.97)
+            x_min = l * 0.02 + larg * 0.92
+        else:
+            poser_mascotte(img, hm, l * 0.98 - larg, h * 0.97)
+            x_max = l * 0.98 - larg * 0.92
+    cx = (x_min + x_max) / 2
+    logo(d, cx, h * 0.17, int(h * 0.13), ident["nom"])
     if bandeau:
         fb = police(int(h * 0.045))
         tl = d.textlength(bandeau, font=fb)
         y = h * 0.33
-        pilule(d, (l / 2 - tl / 2 - 40, y - fb.size * 0.9, l / 2 + tl / 2 + 40, y + fb.size * 0.9),
+        pilule(d, (cx - tl / 2 - 40, y - fb.size * 0.9, cx + tl / 2 + 40, y + fb.size * 0.9),
                hex2rgb(couleur_bandeau) if couleur_bandeau else VIOLET, BLANC, 5)
-        d.text((l / 2, y), bandeau, font=fb, fill=BLANC, anchor="mm")
-    m = int(l * 0.1)
-    pilule(d, (m, h * 0.42, l - m, h * 0.72), BLANC, VIOLET, 10, rayon=60)
-    texte_centre(d, grand, (m + 60, h * 0.42 + 25, l - m - 60, h * 0.72 - 25), int(h * 0.1))
-    texte_centre(d, petit, (m, h * 0.77, l - m, h * 0.93), int(h * 0.055), couleur=BLANC, contour=VIOLET)
+        d.text((cx, y), bandeau, font=fb, fill=BLANC, anchor="mm")
+    marge = l * 0.05 if cote_mascotte else l * 0.1
+    x0, x1 = x_min + marge, x_max - marge
+    pilule(d, (x0, h * 0.42, x1, h * 0.72), BLANC, VIOLET, 10, rayon=60)
+    texte_centre(d, grand, (x0 + 50, h * 0.42 + 25, x1 - 50, h * 0.72 - 25), int(h * 0.1))
+    texte_centre(d, petit.replace(" !", "\u00a0!").replace(" ?", "\u00a0?"), (x0, h * 0.77, x1, h * 0.93),
+                 int(h * 0.05), couleur=BLANC, contour=VIOLET)
     return img
 
 
@@ -328,22 +361,32 @@ def miniature(ident: dict, accroche: list[str], q_vedette: dict, emojis: list[st
     d.text((x, 80), blanc, font=f, fill=BLANC, anchor="lm", stroke_width=ep, stroke_fill=(120, 10, 20))
     d.text((x + d.textlength(blanc, font=f), 80), jaune, font=f, fill=(255, 235, 0), anchor="lm",
            stroke_width=ep, stroke_fill=(120, 10, 20))
+    a_mascotte = mascotte(10) is not None
     if q_vedette.get("type") == "mot_cache":
-        tuiles(d, (40, 240, l - 40, 470), q_vedette["mot"], set(q_vedette["visibles"]), False)
+        zone = (40, 215, l - 40, 435)
+        tuiles(d, zone, q_vedette["mot"], set(q_vedette["visibles"]), False)
         cachees = [i for i in range(len(q_vedette["mot"])) if i not in q_vedette["visibles"]]
         n = len(q_vedette["mot"])
-        cible = 40 + (l - 80) * (cachees[0] + 0.5) / n if cachees else l / 2
-        fleche(d, (cible - 230, 650), (cible, 500))
+        gap = max(10, int((zone[2] - zone[0]) * 0.012))
+        t = min(zone[3] - zone[1], (zone[2] - zone[0] - gap * (n - 1)) / n, 240)
+        x_debut = zone[0] + ((zone[2] - zone[0]) - (n * t + (n - 1) * gap)) / 2
+        cible = x_debut + (cachees[0] if cachees else 0) * (t + gap) + t / 2
+        fleche(d, (cible - 230, 670), (cible, 470))
     else:
         t = 230
-        xs = [l / 2 - 1.15 * t - t / 2, l / 2 - t / 2, l / 2 + 1.15 * t - t / 2]
+        c0 = l / 2 - (90 if a_mascotte else 0)
+        xs = [c0 - 1.15 * t - t / 2, c0 - t / 2, c0 + 1.15 * t - t / 2]
         for x0, car in zip(xs, (emojis + ["❓"] * 3)[:3]):
             pilule(d, (x0, 250, x0 + t, 250 + t), BLANC, VIOLET, 6, rayon=40)
             e = emoji(car, int(t * 0.68))
             img.paste(e, (int(x0 + (t - e.width) / 2), int(250 + (t - e.height) / 2)), e)
-        pilule(d, (l / 2 - 250, 545, l / 2 + 250, 640), (230, 30, 40), BLANC, 6)
-        d.text((l / 2, 592), "30 QUESTIONS", font=police(58), fill=BLANC, anchor="mm")
-    logo(d, l - 170, h - 50, 52, ident["nom"])
+        pilule(d, (c0 - 250, 545, c0 + 250, 640), (230, 30, 40), BLANC, 6)
+        d.text((c0, 592), "30 QUESTIONS", font=police(58), fill=BLANC, anchor="mm")
+    if a_mascotte:
+        hm = 285 if q_vedette.get("type") == "mot_cache" else 520
+        poser_mascotte(img, hm, l - mascotte(hm).width - 15, h - 5)
+    else:
+        logo(d, l - 170, h - 50, 52, ident["nom"])
     return img
 
 

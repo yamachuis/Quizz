@@ -67,16 +67,18 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path) -> Path:
     mt = Montage(dossier / "plans_video")
     total = sum(len(m["questions"]) for m in ep.script["manches"])
     mt.plan(slides.ecran_titre(l, h, ident, ep.titre, f"{total} questions · 3 niveaux · Compte tes points !",
-                               cat["libelle"].upper(), cat["badge"]), v["intro_s"], son="intro")
+                               cat["libelle"].upper(), cat["badge"], "gauche"), v["intro_s"], son="intro")
     n = 1
     for manche in ep.script["manches"]:
         mt.plan(slides.ecran_titre(l, h, ident, f"NIVEAU {manche['niveau']}",
-                                   f"{manche['libelle']} — {len(manche['questions'])} questions"),
+                                   f"{manche['libelle']} — {len(manche['questions'])} questions",
+                                   cote_mascotte="droite"),
                 v["transition_s"], son="intro")
         _questions(mt, l, h, ident, manche["questions"], v, n, total)
         n += len(manche["questions"])
     mt.plan(slides.ecran_titre(l, h, ident, "Combien de bonnes réponses ?",
-                               "Écris ton score en commentaire et abonne-toi pour le quiz de demain !"),
+                               "Écris ton score en commentaire et abonne-toi pour le quiz de demain !",
+                               cote_mascotte="gauche"),
             v["outro_s"], son="gong")
     sortie = mt.exporter(dossier / "video.mp4")
     shutil.rmtree(mt.dossier)
