@@ -1,6 +1,6 @@
 # Configuration de la chaîne de quiz — modifiable sans toucher au code.
 chaine:
-  nom: "Wizzigo"          # proposition (29/11/2026), à confirmer
+  nom: "Cool Quiz"        # choisi le 29/11/2026 (premier mot blanc, dernier mot jaune)
   slogan: "Le quiz pour toute la famille !"
   langue: fr              # à confirmer : fr ou en
   fuseau: Europe/Paris
@@ -25,7 +25,9 @@ video:
   hauteur: 1080
   questions_par_niveau: [10, 10, 10]   # Facile, Moyen, Difficile
   libelles_niveaux: ["Facile", "Moyen", "Difficile"]
-  intro_s: 8
+  anim_logo_s: 4          # animation d'ouverture : COOL [mascotte] QUIZ
+  intro_s: 7              # titre de l'épisode
+  abonnement_s: 5         # invitation à s'abonner, juste avant le niveau 1
   transition_s: 4
   lecture_s: 5            # temps de lecture / voix off
   compte_a_rebours_s: 10

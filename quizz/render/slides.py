@@ -141,10 +141,23 @@ def couronne(d, cx, cy, l):
         d.ellipse((px - r, py - r, px + r, py + r), fill=JAUNE, outline=VIOLET, width=max(2, ep // 2))
 
 
-def logo(d, cx, cy, taille, nom="Wizzigo"):
-    """Logo texte : « Wizzi » blanc + « go » jaune, contour violet, couronne."""
+def decouper_nom(nom: str) -> tuple[str, str]:
+    """« Cool Quiz » -> (« Cool », « Quiz ») ; sans espace : les 2 dernières lettres à part."""
+    if " " in nom.strip():
+        a, b = nom.strip().rsplit(" ", 1)
+        return a, b
+    return nom[:-2], nom[-2:]
+
+
+def logo(d, cx, cy, taille, nom="Cool Quiz", larg_max=None):
+    """Logo texte : premier mot blanc + dernier mot jaune, contour violet, couronne."""
+    a, b = decouper_nom(nom)
+    a = a + " " if " " in nom.strip() else a
     f = police(taille)
-    a, b = nom[:-2], nom[-2:]
+    if larg_max:
+        while taille > 20 and d.textlength(a + b, font=f) > larg_max:
+            taille -= 4
+            f = police(taille)
     la, lb = d.textlength(a, font=f), d.textlength(b, font=f)
     x = cx - (la + lb) / 2
     ep = max(3, int(taille / 8))
@@ -205,7 +218,7 @@ class Mise:
 
 
 def entete(d, m: Mise, num, total, niveau, libelles, nom):
-    logo(d, *m.logo, nom=nom)
+    logo(d, *m.logo, nom=nom, larg_max=480 if not m.portrait else 470)
     x0, y0, x1, y1 = m.compteur
     pilule(d, m.compteur, VIOLET, BLANC, 4)
     texte_centre(d, f"QUESTION {num:02d}/{total:02d}", (x0 + 25, y0 + 4, x1 - 25, y1 - 4),

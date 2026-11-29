@@ -12,7 +12,8 @@ MAX_CHOIX = 30
 def duree_prevue(script: dict, cfg_video: dict) -> float:
     nb = sum(len(m["questions"]) for m in script["manches"])
     par_q = cfg_video["lecture_s"] + cfg_video["compte_a_rebours_s"] + cfg_video["revelation_s"]
-    return (cfg_video["intro_s"] + len(script["manches"]) * cfg_video["transition_s"]
+    ouverture = cfg_video.get("anim_logo_s", 0) + cfg_video["intro_s"] + cfg_video.get("abonnement_s", 0)
+    return (ouverture + len(script["manches"]) * cfg_video["transition_s"]
             + nb * par_q + cfg_video["outro_s"])
 
 

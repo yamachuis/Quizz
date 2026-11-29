@@ -53,7 +53,7 @@ class AgentPublication(Agent):
     @staticmethod
     def _chapitres(ep: Episode, cfg: dict) -> str:
         v = cfg["video"]
-        t = v["intro_s"]
+        t = v.get("anim_logo_s", 0) + v["intro_s"] + v.get("abonnement_s", 0)
         lignes = []
         par_q = v["lecture_s"] + v["compte_a_rebours_s"] + v["revelation_s"]
         for m in ep.script["manches"]:

@@ -1,4 +1,4 @@
-# Wizzigo (nom provisoire) — chaîne de quiz généraliste et familiale
+# Cool Quiz — chaîne de quiz généraliste et familiale
 
 Orchestrateur et circuit de production automatisé pour publier **1 vidéo de quiz de 8 à 12 minutes par
 jour** sur YouTube, avec ses déclinaisons courtes (Shorts, TikTok, Reels).

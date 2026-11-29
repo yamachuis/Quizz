@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 from ..models import Episode
-from . import slides
+from . import anim, slides
 from .audio import ecrire_piste
 
 
@@ -26,6 +26,13 @@ class Montage:
         self.plans.append((chemin, duree))
         self.t += duree
 
+    def sequence(self, images, fps: int, sons) -> None:
+        """Ajoute une animation image par image et ses sons (instants relatifs)."""
+        for t, nom in sons:
+            self.sons.append((self.t + t, nom))
+        for img in images:
+            self.plan(img, 1 / fps)
+
     def exporter(self, sortie: Path) -> Path:
         liste = self.dossier / "plans.txt"
         lignes = [f"file '{p.resolve()}'\nduration {d}" for p, d in self.plans]
@@ -42,7 +49,7 @@ class Montage:
 
 
 def identite(cfg: dict) -> dict:
-    return {"nom": cfg["chaine"]["nom"], "clair": cfg["identite"]["orange_clair"],
+    return {"nom": cfg["chaine"]["nom"], "slogan": cfg["chaine"].get("slogan", ""), "clair": cfg["identite"]["orange_clair"],
             "fonce": cfg["identite"]["orange_fonce"], "libelles": cfg["video"]["libelles_niveaux"]}
 
 
@@ -66,8 +73,14 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path) -> Path:
     cat = cfg["categories"][ep.categorie]
     mt = Montage(dossier / "plans_video")
     total = sum(len(m["questions"]) for m in ep.script["manches"])
+    if v.get("anim_logo_s"):
+        images, sons = anim.ouverture(l, h, ident, v["anim_logo_s"], 30)
+        mt.sequence(images, 30, sons)
     mt.plan(slides.ecran_titre(l, h, ident, ep.titre, f"{total} questions · 3 niveaux · Compte tes points !",
-                               cat["libelle"].upper(), cat["badge"], "gauche"), v["intro_s"], son="intro")
+                               cat["libelle"].upper(), cat["badge"], "gauche"), v["intro_s"], son="whoosh")
+    if v.get("abonnement_s"):
+        images, sons = anim.abonnement(l, h, ident, v["abonnement_s"], 15)
+        mt.sequence(images, 15, sons)
     n = 1
     for manche in ep.script["manches"]:
         mt.plan(slides.ecran_titre(l, h, ident, f"NIVEAU {manche['niveau']}",

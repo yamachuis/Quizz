@@ -44,6 +44,10 @@ Aperçus (style Wizzigo, voir [identité](identite.md)) : [question](apercu/ques
 Mise à jour après passage au style Wizzigo (police arrondie, émojis, fond à rayons) : 1 épisode de chaque
 format rendu en ≈ 2 min 05, conforme. Le nouvel habillage ne change pas la cadence.
 
+Mise à jour avec l'ouverture animée « COOL [mascotte] QUIZ » et l'invitation à s'abonner : 1 épisode rendu
+en 3 min 30 (vidéo de 10 min 08, conforme), soit ≈ 25 min de calcul pour 7 épisodes. Toujours sans risque
+pour la cadence.
+
 ## 2. Le volume de questions (point bloquant n° 1)
 - 30 questions × 7 jours = **210 questions neuves par semaine**, ≈ 11 000 par an, sans répétition.
 - Une seule erreur de réponse dans une vidéo se voit immédiatement dans les commentaires et abîme la
