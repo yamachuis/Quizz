@@ -186,6 +186,107 @@ def ouverture(l: int, h: int, ident: dict, duree: float, fps: int = 30):
     return images, sons
 
 
+# --- intro courte (5 s) : bienvenue -> abonne-toi -> accroche -> on y va ! -----------
+def fleche_bas(d: ImageDraw.ImageDraw, cx: float, cy: float, taille: float) -> None:
+    """Flèche rouge vers le bas (vers le bouton d'abonnement sous la vidéo)."""
+    w, hh = taille * 0.42, taille
+    pts = [(cx - w * 0.45, cy - hh / 2), (cx + w * 0.45, cy - hh / 2), (cx + w * 0.45, cy + hh * 0.05),
+           (cx + w, cy + hh * 0.05), (cx, cy + hh / 2), (cx - w, cy + hh * 0.05), (cx - w * 0.45, cy + hh * 0.05)]
+    d.polygon(pts, fill=(230, 30, 40), outline=S.BLANC, width=max(4, int(taille * 0.06)))
+
+
+def couper_accroche(texte: str) -> tuple[str, str]:
+    """« Connais-tu bien la géographie ? » -> (« Connais-tu bien », « la géographie ? »)."""
+    mots = texte.split()
+    for i, m in enumerate(mots):
+        if m.lower() in ("bien", "trouver", "deviner", "sera"):
+            return " ".join(mots[: i + 1]), " ".join(mots[i + 1:])
+    milieu = max(1, len(mots) // 2)
+    return " ".join(mots[:milieu]), " ".join(mots[milieu:])
+
+
+def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0, fps: int = 30):
+    """Intro de 5 s demandée par l'investisseur :
+    « Bienvenue sur Cool Quiz » / « N'oublie pas de t'abonner… pour de nouveaux quiz fun ! » /
+    « Connais-tu bien la géographie ? » / « On y va ! »."""
+    e = duree / 5.0  # étire ou resserre toutes les étapes si la durée change
+    tA, tB, tC, tGo = 0.0, 1.7 * e, 3.3 * e, 4.2 * e
+    a, b = S.decouper_nom(ident["nom"])
+    taille = int(h * 0.22)
+    hm = int(h * 0.56)
+    ca, cb = calque_mot(a.upper(), taille, S.BLANC), calque_mot(b.upper(), taille, S.JAUNE)
+    masc = S.mascotte(hm)
+    mw = masc.width if masc else 0
+    ecart = int(l * 0.012)
+    total = ca.width + ecart + mw + ecart + cb.width
+    x0 = (l - total) / 2
+    cy = h * 0.58
+    cxa, cxm, cxb = x0 + ca.width / 2, x0 + ca.width + ecart + mw / 2, x0 + total - cb.width / 2
+    bienvenue = calque_mot("BIENVENUE SUR", int(h * 0.1), S.BLANC)
+    oublie = calque_mot("N'OUBLIE PAS DE", int(h * 0.075), S.BLANC)
+    abonner = calque_mot("T'ABONNER !", int(h * 0.13), S.JAUNE)
+    fun = calque_mot("pour de nouveaux quiz fun !", int(h * 0.065), S.BLANC)
+    debut_acc, fin_acc = couper_accroche(accroche)
+    acc1 = calque_mot(debut_acc, int(h * 0.12), S.BLANC)
+    acc2 = calque_mot(fin_acc, int(h * 0.16), S.JAUNE)
+    go = calque_mot("ON Y VA !", int(h * 0.26), S.JAUNE)
+    masc_b = S.mascotte(int(h * 0.8))
+    zone_b = l * 0.36
+    cx_b = (zone_b + l * 0.97) / 2
+    images = []
+    for i in range(int(round(duree * fps))):
+        t = i / fps
+        img = fond_tournant(l, h, ident, angle=t * 16)
+        d = ImageDraw.Draw(img)
+        if t < tB:  # A. Bienvenue sur COOL [mascotte] QUIZ
+            p = rebond(phase(t, 0.15 * e, 0.45 * e), k=2.2)
+            coller_centre(img, ca, -ca.width / 2 + (cxa + ca.width / 2) * p, cy)
+            coller_centre(img, cb, l + cb.width / 2 + (cxb - l - cb.width / 2) * p, cy)
+            if masc and t >= 0.45 * e:
+                pm = rebond(phase(t, 0.45 * e, 0.75 * e), k=3.0)
+                etincelles(d, cxm, cy - hm * 0.05, hm * 0.55, phase(t, 0.7 * e, 0.9 * e))
+                coller_centre(img, masc, cxm, cy + math.sin(t * 6) * h * 0.01, pm, math.sin(t * 10) * 6)
+            coller_centre(img, bienvenue, l / 2, h * 0.12, 2.0 - 1.0 * rebond(phase(t, 0, 0.2 * e)))
+        elif t < tC:  # B. N'oublie pas de t'abonner (bouton + flèche vers le bas)
+            u = t - tB
+            if masc_b:
+                p = rebond(phase(u, 0, 0.25 * e))
+                img.alpha_composite(masc_b, (int(-masc_b.width + (l * 0.03 + masc_b.width) * p),
+                                             int(h * 0.98 - masc_b.height + math.sin(t * 5) * h * 0.01)))
+            coller_centre(img, oublie, cx_b, h * 0.14, 2.0 - 1.0 * rebond(phase(u, 0, 0.18 * e)))
+            coller_centre(img, abonner, cx_b, h * 0.3, 2.2 - 1.2 * rebond(phase(u, 0.15 * e, 0.35 * e))
+                          if u >= 0.15 * e else 0)
+            clic = 1.25 * e
+            abonne = u >= clic
+            pulsation = 1 + 0.05 * math.sin(t * 12) if not abonne else 1.0
+            coller_centre(img, calque_bouton(abonne), cx_b, h * 0.52,
+                          rebond(phase(u, 0.3 * e, 0.55 * e)) * pulsation * (0.92 if clic <= u < clic + 0.1 else 1))
+            if u >= 0.45 * e:
+                fleche_bas(d, cx_b, h * 0.74 + abs(math.sin(t * 9)) * h * 0.03, h * 0.16 * rebond(phase(u, 0.45 * e, 0.65 * e)))
+            if u >= 0.6 * e:
+                coller_centre(img, fun, cx_b, h * 0.9, rebond(phase(u, 0.6 * e, 0.85 * e)))
+        else:  # C. Connais-tu bien la géographie ? puis ON Y VA !
+            u = t - tC
+            if t < tGo:
+                coller_centre(img, acc1, l / 2, h * 0.36, 2.0 - 1.0 * rebond(phase(u, 0, 0.2 * e)))
+                if u >= 0.2 * e:
+                    coller_centre(img, acc2, l / 2, h * 0.56, 2.3 - 1.3 * rebond(phase(u, 0.2 * e, 0.42 * e)))
+            else:
+                g = t - tGo
+                rayon = h * (0.2 + g * 1.6)
+                d.ellipse((l / 2 - rayon, h / 2 - rayon, l / 2 + rayon, h / 2 + rayon), outline=S.JAUNE,
+                          width=max(2, int(20 * (1 - min(g / 0.6, 1)))))
+                coller_centre(img, go, l / 2, h * 0.47, rebond(phase(g, 0, 0.22 * e), k=2.6))
+            if masc:
+                coller_centre(img, S.mascotte(int(h * 0.38)), l * 0.88, h * 0.78 - abs(math.sin(t * 7)) * h * 0.04,
+                              rebond(phase(u, 0, 0.3 * e)))
+        impacts = [0.45 * e, 0.75 * e, tB, tB + 0.35 * e, tC, tC + 0.42 * e, tGo]
+        images.append(camera(img, *impact(t, impacts, 0.9)).convert("RGB"))
+    sons = [(0.0, "whoosh"), (0.44 * e, "pop"), (0.72 * e, "pop"), (tB, "whoosh"), (tB + 0.33 * e, "pop"),
+            (tB + 1.25 * e, "clic"), (tB + 1.3 * e, "cloche"), (tC, "whoosh"), (tC + 0.4 * e, "pop"), (tGo, "gong")]
+    return images, sons
+
+
 # --- teaser : « Peux-tu trouver les 30 réponses ? » + aperçu des 3 niveaux --------
 def _carte_teaser(q: dict, libelle: str, couleur: tuple, taille: int) -> Image.Image:
     im = Image.new("RGBA", (taille + 20, int(taille * 1.25) + 30), (0, 0, 0, 0))

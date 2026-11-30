@@ -9,7 +9,7 @@ MAX_QUESTION = 110   # caractères : au-delà, le texte devient trop petit à l'
 MAX_CHOIX = 30
 
 
-CLES_OUVERTURE = ("anim_logo_s", "teaser_s", "intro_s", "abonnement_s", "compte_s")
+CLES_OUVERTURE = ("intro_s",)
 
 
 def duree_ouverture(cfg_video: dict) -> float:

@@ -31,12 +31,9 @@ video:
   hauteur: 1080
   questions_par_niveau: [10, 10, 10]   # Facile, Moyen, Difficile
   libelles_niveaux: ["Facile", "Moyen", "Difficile"]
-  # Ouverture dynamique (≈ 14 s, musique rythmée) :
-  anim_logo_s: 2.5        # COOL [mascotte] QUIZ qui claquent à l'écran
-  teaser_s: 3             # « Peux-tu trouver les 30 réponses ? » + aperçu des 3 niveaux
-  intro_s: 2.5            # titre de l'épisode, animé
-  abonnement_s: 4         # invitation à s'abonner, juste avant le quiz
-  compte_s: 2.4           # 3, 2, 1… C'EST PARTI !
+  # Intro courte (5 s, musique rythmée) demandée le 30/11/2026 :
+  # « Bienvenue sur Cool Quiz » -> « N'oublie pas de t'abonner… » -> accroche du thème -> « On y va ! »
+  intro_s: 5
   musique_intro: ""       # facultatif : chemin d'une musique libre de droits (sinon boucle synthétisée)
   transition_s: 4
   lecture_s: 5            # temps de lecture / voix off
@@ -71,10 +68,10 @@ calendrier:
 
 # Couleur du badge de chaque catégorie (le fond reste toujours orange) et texte de la miniature
 categories:
-  culture_generale:     {libelle: "Culture générale",               badge: "#1E78E6", miniature: ["QUIZ CULTURE", "GÉNÉRALE"]}
-  films_dessins_animes: {libelle: "Films & dessins animés",         badge: "#E91E63", miniature: ["QUIZ", "FILMS"]}
-  enigmes_visuelles:    {libelle: "Énigmes & défis visuels",        badge: "#7C3AED", miniature: ["DEVINE LE", "MOT"]}
-  musique:              {libelle: "Musique & chansons",             badge: "#E11D48", miniature: ["QUIZ", "MUSIQUE"]}
-  intrus_emojis:        {libelle: "Trouve l'intrus & émojis",       badge: "#16A34A", miniature: ["TROUVE", "L'INTRUS"]}
-  continents:           {libelle: "Continents & cultures du monde", badge: "#0891B2", miniature: ["TOUR DU", "MONDE"]}
-  familial_mixte:       {libelle: "Grand quiz familial",            badge: "#9333EA", miniature: ["QUIZ", "FAMILLE"], mixte: true}
+  culture_generale:     {libelle: "Culture générale", accroche: "Connais-tu bien la culture générale ?",               badge: "#1E78E6", miniature: ["QUIZ CULTURE", "GÉNÉRALE"]}
+  films_dessins_animes: {libelle: "Films & dessins animés", accroche: "Connais-tu bien les dessins animés ?",         badge: "#E91E63", miniature: ["QUIZ", "FILMS"]}
+  enigmes_visuelles:    {libelle: "Énigmes & défis visuels", accroche: "Sauras-tu deviner tous les mots ?",        badge: "#7C3AED", miniature: ["DEVINE LE", "MOT"]}
+  musique:              {libelle: "Musique & chansons", accroche: "Connais-tu bien la musique ?",             badge: "#E11D48", miniature: ["QUIZ", "MUSIQUE"]}
+  intrus_emojis:        {libelle: "Trouve l'intrus & émojis", accroche: "Sauras-tu trouver l'intrus ?",       badge: "#16A34A", miniature: ["TROUVE", "L'INTRUS"]}
+  continents:           {libelle: "Continents & cultures du monde", accroche: "Connais-tu bien la géographie ?", badge: "#0891B2", miniature: ["TOUR DU", "MONDE"]}
+  familial_mixte:       {libelle: "Grand quiz familial", accroche: "Qui sera le champion de la famille ?",            badge: "#9333EA", miniature: ["QUIZ", "FAMILLE"], mixte: true}

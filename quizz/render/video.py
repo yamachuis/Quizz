@@ -82,17 +82,14 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
     mt = Montage(dossier / "plans_video")
     total = sum(len(m["questions"]) for m in ep.script["manches"])
     debut = mt.t
-    if o.get("ouverture", True) and v.get("anim_logo_s"):
-        mt.sequence(*anim.ouverture(l, h, ident, v["anim_logo_s"], 30))
-    if o.get("teaser", True) and v.get("teaser_s"):
-        mt.sequence(*anim.teaser(l, h, ident, ep.script, v["teaser_s"], 30))
-    sous_titre = o.get("sous_titre") or f"{total} questions · 3 niveaux · Compte tes points !"
-    mt.sequence(*anim.titre_anime(l, h, ident, ep.titre, sous_titre, cat["libelle"].upper() or None,
-                                  cat["badge"], v["intro_s"], 30))
-    if o.get("abonnement", True) and v.get("abonnement_s"):
-        mt.sequence(*anim.abonnement(l, h, ident, v["abonnement_s"], 15), fps=15)
-    if o.get("compte", True) and v.get("compte_s"):
-        mt.sequence(*anim.compte_a_rebours(l, h, ident, v["compte_s"], 30))
+    if o.get("style") == "perso":  # quiz personnalisés : logo, titre animé, compte à rebours
+        mt.sequence(*anim.ouverture(l, h, ident, 2.5, 30))
+        sous_titre = o.get("sous_titre") or f"{total} questions · Compte tes points !"
+        mt.sequence(*anim.titre_anime(l, h, ident, ep.titre, sous_titre, None, None, 2.5, 30))
+        mt.sequence(*anim.compte_a_rebours(l, h, ident, 2.4, 30))
+    else:  # chaîne : intro courte de 5 s
+        accroche = o.get("accroche") or cat.get("accroche") or f"Prêt pour le quiz {cat['libelle']} ?"
+        mt.sequence(*anim.intro_courte(l, h, ident, accroche, v.get("intro_s", 5), 30))
     musique = charger_musique(v.get("musique_intro", ""), mt.t - debut)
     mt.sons.append((debut, musique if musique is not None else musique_rythmee(mt.t - debut)))
     n = 1

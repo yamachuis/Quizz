@@ -25,12 +25,18 @@ Mascotte : le personnage de la proposition initiale (porte encore un « W » sur
 
 À venir : poses supplémentaires de la mascotte (surprise, réflexion, victoire), animations, musique de fond.
 
-## Ouverture de chaque vidéo (≈ 16 s)
-1. **Animation du logo (4 s)** : « COOL » arrive de la gauche, « QUIZ » de la droite, la mascotte surgit
-   entre les deux avec des étincelles, puis le slogan monte du bas. Fond à rayons qui tournent.
-2. **Titre de l'épisode (7 s)** avec la mascotte.
-3. **Invitation à s'abonner (5 s)**, juste avant le niveau 1 : « Avant de commencer… Abonne-toi à Cool Quiz ! »,
-   bouton « S'ABONNER » qui pulse, une main clique, le bouton passe à « ABONNÉ », la cloche sonne,
-   « Active la cloche pour ne rater aucun quiz ! », puis « C'est parti ! ».
+## Intro de chaque vidéo (5 s, demandée le 30/11/2026)
+Texte voulu : « Bienvenue sur Cool Quiz ! N'oublie pas de t'abonner en bas de cette vidéo pour de nouveaux
+quiz fun. Connais-tu bien la géographie ? On y va ! »
 
-Aperçu : [ouverture.mp4](apercu/ouverture.mp4)
+Lu à voix haute, ce texte dure ≈ 8 à 9 s : pour tenir en 5 s, il est affiché en texte animé, en trois temps.
+1. **Bienvenue sur COOL [mascotte] QUIZ** (≈ 1,7 s) : les mots claquent depuis les côtés, la mascotte surgit.
+2. **N'oublie pas de t'abonner !** (≈ 1,6 s) : bouton « S'ABONNER » qui pulse puis passe à « ABONNÉ »,
+   flèche vers le bas (le bouton d'abonnement est sous la vidéo), « pour de nouveaux quiz fun ! ».
+3. **Accroche du thème puis ON Y VA !** (≈ 1,7 s) : la phrase change selon la catégorie (champ `accroche`
+   de `config/chaine.yaml`, ex. « Connais-tu bien la géographie ? »).
+
+Effets : zoom, secousse et flash à chaque impact, fond à rayons qui tourne, boucle musicale rythmée
+synthétisée (ou une musique libre de droits fournie via `musique_intro`). Aucune voix ElevenLabs utilisée.
+
+Aperçu : [intro_5s.mp4](apercu/intro_5s.mp4)
