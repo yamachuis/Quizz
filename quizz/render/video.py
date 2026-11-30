@@ -7,7 +7,8 @@ from pathlib import Path
 
 from ..models import Episode
 from . import anim, slides
-from .audio import charger_musique, ecrire_piste, musique_rythmee
+from .audio import charger_musique, ecrire_piste
+from .musique import musique
 from .fond_anime import boucle
 
 CACHE_FONDS = Path(__file__).resolve().parents[2] / "out" / "cache" / "fonds"
@@ -108,8 +109,9 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
     else:  # chaîne : intro courte de 5 s
         accroche = o.get("accroche") or cat.get("accroche") or f"Prêt pour le quiz {cat['libelle']} ?"
         mt.sequence(*anim.intro_courte(l, h, ident, accroche, v.get("intro_s", 5), 30))
-    musique = charger_musique(v.get("musique_intro", ""), mt.t - debut)
-    mt.sons.append((debut, musique if musique is not None else musique_rythmee(mt.t - debut)))
+    musique_fichier = charger_musique(v.get("musique_intro", ""), mt.t - debut)
+    mt.sons.append((debut, musique_fichier if musique_fichier is not None
+                    else musique(v.get("style_musique", "pop"), mt.t - debut)))
     n = 1
     for manche in ep.script["manches"]:
         if len(ep.script["manches"]) > 1:
@@ -138,11 +140,11 @@ def rendre_short(ep: Episode, cfg: dict, dossier: Path, k: int = 0) -> Path:
     questions = ep.script["shorts"][k]
     mt = Montage(dossier / f"plans_short_{k + 1}")
     mt.sequence(*anim.accroche_short(l, h, ident, len(questions), s["accroche_s"], 30))
-    mt.sons.append((0.0, musique_rythmee(s["accroche_s"], volume=0.28)))
     _questions(mt, l, h, ident, questions, s, 1, len(questions), pied="Le quiz complet est sur la chaîne !")
     mt.plan(slides.ecran_titre_vertical(l, h, ident, "Ton prochain défi t'attend sur la chaîne !",
                                         f"Abonne-toi à {ident['nom']} !"),
             s["fin_s"], son="gong")
+    mt.sons.append((0.0, musique(cfg["video"].get("style_musique", "pop"), mt.t, s.get("volume_musique", 0.16))))
     sortie = mt.exporter(dossier / f"short_{k + 1}.mp4", fond_de(ident, l, h))
     shutil.rmtree(mt.dossier)
     return sortie

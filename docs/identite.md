@@ -51,7 +51,10 @@ mascotte sur le côté. Mode d'emploi YouTube (écran de fin cliquable et filigr
 
 ## Évolution du 30/11/2026 (références fournies : écrans de type « grande chaîne de quiz »)
 - **Plus de mascotte** : la **couronne qui tourne** sert d'emblème entre COOL et QUIZ.
-- **Fond animé** : rayons qui tournent et motif de tuiles « A / ? » qui défile ; **couleur selon la catégorie**
+- **Fond animé** (version 2, après retour de l'investisseur) : 4 styles qui alternent toutes les 5 s avec un flash —
+  rayons rapides, rayures diagonales, cercles qui s'agrandissent, formes qui rebondissent et tremblent — et
+  4 couleurs qui alternent (la couleur de la catégorie et trois variantes). Motif de lettres flottantes supprimé ;
+  **couleur de départ selon la catégorie**
   (culture générale bleu, énigmes rouge, films rose, continents turquoise, intrus vert, musique violet, famille orange).
 - **Sous-titres** dans l'intro (texte de la voix off) et **logo vertical « COOL QUIZ »** sur les côtés des questions.
 - **Écran de fin** : seulement **2 carrés** pour les prochaines vidéos (éléments « Vidéo » de YouTube), logo sur le côté ;
@@ -60,3 +63,9 @@ mascotte sur le côté. Mode d'emploi YouTube (écran de fin cliquable et filigr
   en attente de l'accord de l'investisseur sur les crédits.
 
 Échantillons : [mini-vidéo](apercu/echantillon_video.mp4) · [short « Devine le mot »](apercu/echantillon_short.mp4)
+
+## Musique (30/11/2026)
+4 musiques synthétisées par le programme (libres de droits), au choix dans `config/chaine.yaml` (`style_musique`) :
+pop énergique, électro / house, trap / hip-hop, jeu vidéo 8-bit. Démonstration : [musiques_au_choix.mp4](apercu/musiques_au_choix.mp4).
+La musique joue pendant tout le short (volume réglable) et pendant l'intro des vidéos longues.
+Pour une qualité « studio », une vraie musique libre de droits peut être utilisée (`musique_intro`).

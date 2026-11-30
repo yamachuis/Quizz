@@ -37,7 +37,8 @@ video:
   # Intro courte (5 s, musique rythmée) demandée le 30/11/2026 :
   # « Bienvenue sur Cool Quiz » -> « N'oublie pas de t'abonner… » -> accroche du thème -> « On y va ! »
   intro_s: 5
-  musique_intro: ""       # facultatif : chemin d'une musique libre de droits (sinon boucle synthétisée)
+  musique_intro: ""       # facultatif : chemin d'une musique libre de droits (sinon musique synthétisée)
+  style_musique: pop      # pop, electro, trap ou chiptune (voir quizz/render/musique.py)
   transition_s: 4
   lecture_s: 5            # temps de lecture / voix off
   compte_a_rebours_s: 10
@@ -58,6 +59,7 @@ short:
   compte_a_rebours_s: 5
   revelation_s: 3
   fin_s: 4
+  volume_musique: 0.16    # musique pendant tout le short, sous les sons du jeu
   duree_min_s: 61
   duree_max_s: 75
 
