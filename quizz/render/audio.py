@@ -36,10 +36,75 @@ SONS = {
 }
 
 
-def ecrire_piste(evenements: list[tuple[float, str]], duree: float, chemin: Path) -> None:
+def _grosse_caisse():
+    t = np.arange(int(TAUX * 0.28)) / TAUX
+    freq = 45 + 110 * np.exp(-t * 30)
+    return np.sin(2 * np.pi * np.cumsum(freq) / TAUX) * np.exp(-t * 11)
+
+
+def _bruit(duree, lissage, decroissance, graine):
+    n = int(TAUX * duree)
+    b = np.random.default_rng(graine).standard_normal(n)
+    if lissage > 1:
+        b = b - np.convolve(b, np.ones(lissage) / lissage, mode="same")  # garde les aigus
+    return b * np.exp(-np.arange(n) / TAUX * decroissance)
+
+
+def _basse(freq, duree):
+    t = np.arange(int(TAUX * duree)) / TAUX
+    onde = sum(np.sin(2 * np.pi * freq * k * t) / k for k in (1, 2, 3, 4))
+    return onde * np.exp(-t * 7) * 0.5
+
+
+def musique_rythmee(duree: float, bpm: int = 128, volume: float = 0.32) -> np.ndarray:
+    """Boucle énergique synthétisée (libre de droits par construction) : grosse caisse sur chaque temps,
+    claps sur les temps 2 et 4, charleston à contretemps, basse en croches sur do - sol - la - fa."""
+    piste = np.zeros(int(TAUX * duree) + TAUX)
+    temps = 60 / bpm
+    kick, clap = _grosse_caisse() * 0.9, _bruit(0.18, 6, 18, 3) * 0.35
+    charley = _bruit(0.05, 3, 70, 5) * 0.18
+    accords = [65.41, 98.00, 110.00, 87.31]  # do, sol, la, fa (graves)
+
+    def poser(son, t):
+        i = int(t * TAUX)
+        if i < len(piste):
+            piste[i:i + len(son)] += son[: len(piste) - i]
+
+    n_temps = int(duree / temps) + 1
+    for k in range(n_temps):
+        t = k * temps
+        poser(kick, t)
+        if k % 2 == 1:
+            poser(clap, t)
+        poser(charley, t + temps / 2)
+        racine = accords[(k // 4) % 4]
+        poser(_basse(racine, temps / 2 * 0.95), t)
+        poser(_basse(racine * (2 if k % 2 else 1.5), temps / 2 * 0.95), t + temps / 2)
+    piste = piste[: int(TAUX * duree)]
+    fondu = int(TAUX * min(0.6, duree / 4))
+    piste[-fondu:] *= np.linspace(1, 0, fondu)
+    return np.tanh(piste * 1.2) * volume
+
+
+def charger_musique(chemin: str, duree: float, volume: float = 0.35) -> np.ndarray | None:
+    """Charge une vraie musique libre de droits (mp3, wav…) si elle est fournie."""
+    import subprocess
+    if not chemin or not Path(chemin).exists():
+        return None
+    brut = subprocess.run(["ffmpeg", "-v", "error", "-i", str(chemin), "-t", f"{duree:.2f}", "-ac", "1",
+                           "-ar", str(TAUX), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    piste = np.frombuffer(brut, dtype="<i2").astype(float) / 32768
+    fondu = int(TAUX * 0.6)
+    if len(piste) > fondu:
+        piste[-fondu:] *= np.linspace(1, 0, fondu)
+    return piste * volume
+
+
+def ecrire_piste(evenements: list[tuple[float, object]], duree: float, chemin: Path) -> None:
+    """evenements : (instant, nom d'un son de SONS ou tableau numpy déjà synthétisé)."""
     piste = np.zeros(int(TAUX * duree) + TAUX)
     for t, nom in evenements:
-        s = SONS[nom]
+        s = SONS[nom] if isinstance(nom, str) else nom
         i = int(t * TAUX)
         piste[i:i + len(s)] += s[: len(piste) - i]
     piste = np.clip(piste, -1, 1)

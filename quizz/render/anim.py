@@ -97,6 +97,34 @@ def coller_centre(img: Image.Image, calque: Image.Image, cx: float, cy: float, e
     img.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
 
 
+def camera(img: Image.Image, zoom: float = 1.0, dx: float = 0.0, dy: float = 0.0, flash: float = 0.0) -> Image.Image:
+    """Effets de caméra : zoom « punch », secousse et flash blanc."""
+    l, h = img.size
+    if zoom > 1.001 or abs(dx) > 0.5 or abs(dy) > 0.5:
+        z = max(zoom, 1.0 + (abs(dx) + abs(dy)) * 2 / min(l, h))
+        grand = img.resize((int(l * z), int(h * z)), Image.BILINEAR)
+        x0 = (grand.width - l) / 2 + dx
+        y0 = (grand.height - h) / 2 + dy
+        img = grand.crop((int(x0), int(y0), int(x0) + l, int(y0) + h))
+    if flash > 0.01:
+        img = Image.blend(img, Image.new(img.mode, img.size, (255, 255, 255, 255)[: len(img.mode)]), min(flash, 1.0) * 0.8)
+    return img
+
+
+def impact(t: float, instants, force: float = 1.0):
+    """Zoom, secousse et flash qui suivent un impact puis s'amortissent en ≈ 0,3 s."""
+    zoom, dx, dy, flash = 1.0, 0.0, 0.0, 0.0
+    for t0 in instants:
+        e = t - t0
+        if 0 <= e < 0.35:
+            a = (1 - e / 0.35) ** 2 * force
+            zoom = max(zoom, 1 + 0.06 * a)
+            dx += math.sin(e * 90) * 14 * a
+            dy += math.cos(e * 70) * 10 * a
+            flash = max(flash, a * 0.5 if e < 0.12 else 0)
+    return zoom, dx, dy, flash
+
+
 def etincelles(d: ImageDraw.ImageDraw, cx, cy, rayon, progres):
     """Petits traits jaunes qui jaillissent autour d'un point (style des références)."""
     if progres <= 0:
@@ -113,6 +141,7 @@ def etincelles(d: ImageDraw.ImageDraw, cx, cy, rayon, progres):
 
 # --- ouverture : COOL [mascotte] QUIZ ----------------------------------------
 def ouverture(l: int, h: int, ident: dict, duree: float, fps: int = 30):
+    """« COOL » et « QUIZ » claquent depuis les côtés, la mascotte surgit entre les deux, le slogan monte."""
     a, b = S.decouper_nom(ident["nom"])
     taille = int(h * 0.24)
     hm = int(h * 0.62)
@@ -128,33 +157,177 @@ def ouverture(l: int, h: int, ident: dict, duree: float, fps: int = 30):
     x0 = (l - total) / 2
     cy = h * 0.44
     cxa, cxm, cxb = x0 + ca.width / 2, x0 + ca.width + ecart + mw / 2, x0 + total - cb.width / 2
+    t_mots, t_masc, t_slogan = 0.35, 0.75, 1.3
 
     images = []
     for i in range(int(round(duree * fps))):
         t = i / fps
-        img = fond_tournant(l, h, ident, angle=t * 6)
+        img = fond_tournant(l, h, ident, angle=t * 14)
         d = ImageDraw.Draw(img)
-        p = rebond(phase(t, 0.1, 0.7))
+        p = rebond(phase(t, 0.0, t_mots), k=2.2)
         coller_centre(img, ca, -ca.width / 2 + (cxa + ca.width / 2) * p, cy)
         coller_centre(img, cb, l + cb.width / 2 + (cxb - l - cb.width / 2) * p, cy)
-        if masc and t >= 0.7:
-            pm = rebond(phase(t, 0.7, 1.2), k=2.6)
-            flottement = math.sin((t - 1.2) * 3.0) * h * 0.01 if t > 1.2 else 0
-            balance = math.sin(t * 6) * 6 * (1 - phase(t, 0.7, 2.2))
-            etincelles(d, cxm, cy - hm * 0.05, hm * 0.55, phase(t, 1.15, 1.5))
+        if masc and t >= t_masc - 0.25:
+            pm = rebond(phase(t, t_masc - 0.25, t_masc + 0.1), k=3.0)
+            flottement = math.sin((t - t_masc) * 5.0) * h * 0.012 if t > t_masc else 0
+            balance = math.sin(t * 9) * 7 * (1 - phase(t, t_masc, t_masc + 1.2))
+            etincelles(d, cxm, cy - hm * 0.05, hm * 0.55, phase(t, t_masc, t_masc + 0.25))
             coller_centre(img, masc, cxm, cy + flottement, pm, balance)
-        if t >= 1.6:
-            ps = rebond(phase(t, 1.6, 2.1))
+        if t >= t_slogan and ident.get("slogan"):
+            ps = rebond(phase(t, t_slogan, t_slogan + 0.35))
             fs = S.police(int(h * 0.055))
-            texte = ident.get("slogan") or ""
-            if texte:
-                larg = d.textlength(texte, font=fs)
-                y = h + (h * 0.87 - h) * ps
-                S.pilule(d, (l / 2 - larg / 2 - 50, y - fs.size * 0.85, l / 2 + larg / 2 + 50, y + fs.size * 0.85),
-                         S.BLANC, S.VIOLET, 7)
-                d.text((l / 2, y), texte, font=fs, fill=S.ENCRE, anchor="mm")
-        images.append(img.convert("RGB"))
-    sons = [(0.1, "whoosh"), (0.72, "pop"), (1.6, "intro")]
+            larg = d.textlength(ident["slogan"], font=fs)
+            y = h + (h * 0.87 - h) * ps
+            S.pilule(d, (l / 2 - larg / 2 - 50, y - fs.size * 0.85, l / 2 + larg / 2 + 50, y + fs.size * 0.85),
+                     S.BLANC, S.VIOLET, 7)
+            d.text((l / 2, y), ident["slogan"], font=fs, fill=S.ENCRE, anchor="mm")
+        images.append(camera(img, *impact(t, [t_mots, t_masc])).convert("RGB"))
+    sons = [(0.0, "whoosh"), (t_mots - 0.03, "pop"), (t_masc - 0.05, "pop"), (t_slogan, "intro")]
+    return images, sons
+
+
+# --- teaser : « Peux-tu trouver les 30 réponses ? » + aperçu des 3 niveaux --------
+def _carte_teaser(q: dict, libelle: str, couleur: tuple, taille: int) -> Image.Image:
+    im = Image.new("RGBA", (taille + 20, int(taille * 1.25) + 30), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    S.pilule(d, (10, 10, taille + 10, taille + 10), S.BLANC, S.VIOLET, 8, rayon=int(taille * 0.16))
+    if q.get("type") == "mot_cache":
+        cache = " ".join(c if i in q["visibles"] else "_" for i, c in enumerate(q["mot"]))
+        S.texte_centre(d, cache, (30, 30, taille - 10, taille - 10), int(taille * 0.2))
+    else:
+        e = S.emoji(q.get("emoji") or "❓", int(taille * 0.62))
+        im.paste(e, (int(10 + (taille - e.width) / 2), int(10 + (taille - e.height) / 2)), e)
+    yb = taille + 25
+    S.pilule(d, (10, yb, taille + 10, yb + int(taille * 0.22)), couleur, S.BLANC, 5)
+    d.text((taille / 2 + 10, yb + taille * 0.11), libelle.upper(), font=S.police(int(taille * 0.13)),
+           fill=S.BLANC, anchor="mm")
+    return im
+
+
+def teaser(l: int, h: int, ident: dict, script: dict, duree: float, fps: int = 30):
+    total = sum(len(m["questions"]) for m in script["manches"])
+    ligne1 = calque_mot("PEUX-TU TROUVER", int(h * 0.11), S.BLANC)
+    ligne2 = calque_mot(f"LES {total} RÉPONSES ?", int(h * 0.13), S.JAUNE)
+    t_cartes = [1.0, 1.45, 1.9]
+    cartes = []
+    for k, m in enumerate(script["manches"][:3]):
+        niveau = m.get("niveau") or (k + 1)
+        cartes.append(_carte_teaser(m["questions"][0], ident["libelles"][niveau - 1], S.NIVEAUX[niveau], int(h * 0.3)))
+    xs = [l * 0.25, l * 0.5, l * 0.75]
+    images = []
+    for i in range(int(round(duree * fps))):
+        t = i / fps
+        img = fond_tournant(l, h, ident, angle=40 + t * 14)
+        coller_centre(img, ligne1, l / 2, h * 0.14, 2.2 - 1.2 * rebond(phase(t, 0.0, 0.3)) if t >= 0 else 0)
+        if t >= 0.4:
+            coller_centre(img, ligne2, l / 2, h * 0.29, 2.4 - 1.4 * rebond(phase(t, 0.4, 0.7)))
+        for k, (carte, t0) in enumerate(zip(cartes, t_cartes)):
+            if t >= t0:
+                p = rebond(phase(t, t0, t0 + 0.3), k=2.0)
+                x = l + carte.width + (xs[k] - l - carte.width) * p
+                angle = (1 - p) * -25 + math.sin(t * 4 + k) * 3
+                coller_centre(img, carte, x, h * 0.66 + math.sin(t * 5 + k * 2) * h * 0.008, 1.0, angle)
+        images.append(camera(img, *impact(t, [0.3, 0.7] + [x + 0.3 for x in t_cartes])).convert("RGB"))
+    sons = [(0.0, "whoosh"), (0.3, "pop"), (0.4, "whoosh"), (0.7, "pop")] + \
+           [(x, "whoosh") for x in t_cartes] + [(x + 0.28, "pop") for x in t_cartes]
+    return images, sons
+
+
+# --- titre de l'épisode, animé ---------------------------------------------------
+def titre_anime(l: int, h: int, ident: dict, titre: str, sous_titre: str, badge: str | None,
+                couleur_badge: str | None, duree: float, fps: int = 30):
+    hm = int(h * 0.86)
+    masc = S.mascotte(hm)
+    larg_m = masc.width if masc else 0
+    x_min = l * 0.02 + larg_m * 0.92
+    cx = (x_min + l) / 2
+    x0, x1 = x_min + l * 0.04, l - l * 0.04
+    carte = Image.new("RGBA", (int(x1 - x0) + 20, int(h * 0.32) + 30), (0, 0, 0, 0))
+    dc = ImageDraw.Draw(carte)
+    S.pilule(dc, (10, 10, carte.width - 10, carte.height - 20), S.BLANC, S.VIOLET, 10, rayon=60)
+    S.texte_centre(dc, titre, (60, 35, carte.width - 60, carte.height - 45), int(h * 0.1))
+    calque_badge = None
+    if badge:
+        fb = S.police(int(h * 0.045))
+        lb = int(ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(badge, font=fb)) + 100
+        calque_badge = Image.new("RGBA", (lb + 20, int(fb.size * 2.2) + 20), (0, 0, 0, 0))
+        db = ImageDraw.Draw(calque_badge)
+        S.pilule(db, (10, 10, lb + 10, fb.size * 1.9 + 10), S.hex2rgb(couleur_badge) if couleur_badge else S.VIOLET,
+                 S.BLANC, 5)
+        db.text(((lb + 20) / 2, fb.size * 0.95 + 10), badge, font=fb, fill=S.BLANC, anchor="mm")
+    calque_sous = calque_mot(sous_titre, int(h * 0.05), S.BLANC)
+    images = []
+    for i in range(int(round(duree * fps))):
+        t = i / fps
+        img = fond_tournant(l, h, ident, angle=80 + t * 14)
+        d = ImageDraw.Draw(img)
+        if masc:
+            p = rebond(phase(t, 0.0, 0.35))
+            img.alpha_composite(masc, (int(-larg_m + (l * 0.02 + larg_m) * p),
+                                       int(h * 0.97 - hm + math.sin(t * 4) * h * 0.01)))
+        S.logo(d, cx, h * 0.15, int(h * 0.11), ident["nom"])
+        if calque_badge is not None:
+            p = rebond(phase(t, 0.15, 0.45))
+            coller_centre(img, calque_badge, cx, -h * 0.1 + (h * 0.33 + h * 0.1) * p)
+        coller_centre(img, carte, cx, h * 0.57, rebond(phase(t, 0.3, 0.65), k=2.4))
+        if t >= 0.8:
+            coller_centre(img, calque_sous, cx, h * 0.85, rebond(phase(t, 0.8, 1.1)))
+        images.append(camera(img, *impact(t, [0.65])).convert("RGB"))
+    sons = [(0.0, "whoosh"), (0.4, "whoosh"), (0.63, "pop"), (0.8, "pop")]
+    return images, sons
+
+
+# --- compte à rebours : 3, 2, 1… C'EST PARTI ! -------------------------------------
+def compte_a_rebours(l: int, h: int, ident: dict, duree: float, fps: int = 30):
+    pas = (duree - 0.9) / 3
+    chiffres = [calque_mot(str(n), int(h * 0.42), c) for n, c in ((3, S.BLANC), (2, S.JAUNE), (1, S.BLANC))]
+    parti = calque_mot("C'EST PARTI !", int(h * 0.17), S.JAUNE)
+    instants = [k * pas for k in range(3)] + [3 * pas]
+    images = []
+    for i in range(int(round(duree * fps))):
+        t = i / fps
+        img = fond_tournant(l, h, ident, angle=120 + t * 30)
+        d = ImageDraw.Draw(img)
+        k = min(int(t // pas), 3)
+        e = t - instants[k]
+        rayon = h * (0.18 + e * 1.4)
+        d.ellipse((l / 2 - rayon, h / 2 - rayon, l / 2 + rayon, h / 2 + rayon),
+                  outline=S.BLANC if k < 3 else S.JAUNE, width=max(2, int(18 * (1 - min(e / 0.6, 1)))))
+        if k < 3:
+            coller_centre(img, chiffres[k], l / 2, h / 2, 2.0 - 1.0 * rebond(phase(e, 0, 0.18)))
+        else:
+            coller_centre(img, parti, l / 2, h / 2, rebond(phase(e, 0, 0.25), k=2.6))
+            if S.mascotte(10) is not None:
+                coller_centre(img, S.mascotte(int(h * 0.4)), l * 0.88, h * 0.75 - 30 * math.sin(e * 12),
+                              rebond(phase(e, 0, 0.3)))
+        images.append(camera(img, *impact(t, instants, 0.8)).convert("RGB"))
+    sons = [(x, "tic_fort") for x in instants[:3]] + [(instants[3], "gong")]
+    return images, sons
+
+
+# --- accroche animée des shorts (9:16) ---------------------------------------------
+def accroche_short(l: int, h: int, ident: dict, nb: int, duree: float, fps: int = 30):
+    l1 = calque_mot("TROUVERAS-TU", int(h * 0.065), S.BLANC)
+    l2 = calque_mot(f"LES {nb} RÉPONSES ?", int(h * 0.07), S.JAUNE)
+    l3 = calque_mot("Du plus facile au plus difficile !", int(h * 0.03), S.BLANC)
+    hm = int(h * 0.42)
+    masc = S.mascotte(hm)
+    images = []
+    for i in range(int(round(duree * fps))):
+        t = i / fps
+        img = fond_tournant(l, h, ident, angle=t * 18)
+        d = ImageDraw.Draw(img)
+        S.logo(d, l / 2, h * 0.09, int(h * 0.06), ident["nom"], larg_max=l * 0.8)
+        coller_centre(img, l1, l / 2, h * 0.24, 2.2 - 1.2 * rebond(phase(t, 0.0, 0.25)))
+        if t >= 0.3:
+            coller_centre(img, l2, l / 2, h * 0.33, 2.4 - 1.4 * rebond(phase(t, 0.3, 0.55)))
+        if t >= 0.7:
+            coller_centre(img, l3, l / 2, h * 0.42, rebond(phase(t, 0.7, 0.95)))
+        if masc and t >= 0.5:
+            coller_centre(img, masc, l / 2, h * 0.75 + math.sin(t * 5) * h * 0.01,
+                          rebond(phase(t, 0.5, 0.85), k=2.8), math.sin(t * 8) * 6 * (1 - phase(t, 0.85, 2.0)))
+        images.append(camera(img, *impact(t, [0.25, 0.55, 0.85])).convert("RGB"))
+    sons = [(0.0, "whoosh"), (0.24, "pop"), (0.3, "whoosh"), (0.54, "pop"), (0.82, "pop")]
     return images, sons
 
 

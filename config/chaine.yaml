@@ -31,9 +31,13 @@ video:
   hauteur: 1080
   questions_par_niveau: [10, 10, 10]   # Facile, Moyen, Difficile
   libelles_niveaux: ["Facile", "Moyen", "Difficile"]
-  anim_logo_s: 4          # animation d'ouverture : COOL [mascotte] QUIZ
-  intro_s: 7              # titre de l'épisode
-  abonnement_s: 5         # invitation à s'abonner, juste avant le niveau 1
+  # Ouverture dynamique (≈ 14 s, musique rythmée) :
+  anim_logo_s: 2.5        # COOL [mascotte] QUIZ qui claquent à l'écran
+  teaser_s: 3             # « Peux-tu trouver les 30 réponses ? » + aperçu des 3 niveaux
+  intro_s: 2.5            # titre de l'épisode, animé
+  abonnement_s: 4         # invitation à s'abonner, juste avant le quiz
+  compte_s: 2.4           # 3, 2, 1… C'EST PARTI !
+  musique_intro: ""       # facultatif : chemin d'une musique libre de droits (sinon boucle synthétisée)
   transition_s: 4
   lecture_s: 5            # temps de lecture / voix off
   compte_a_rebours_s: 10

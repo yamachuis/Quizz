@@ -9,11 +9,17 @@ MAX_QUESTION = 110   # caractères : au-delà, le texte devient trop petit à l'
 MAX_CHOIX = 30
 
 
+CLES_OUVERTURE = ("anim_logo_s", "teaser_s", "intro_s", "abonnement_s", "compte_s")
+
+
+def duree_ouverture(cfg_video: dict) -> float:
+    return sum(cfg_video.get(k, 0) for k in CLES_OUVERTURE)
+
+
 def duree_prevue(script: dict, cfg_video: dict) -> float:
     nb = sum(len(m["questions"]) for m in script["manches"])
     par_q = cfg_video["lecture_s"] + cfg_video["compte_a_rebours_s"] + cfg_video["revelation_s"]
-    ouverture = cfg_video.get("anim_logo_s", 0) + cfg_video["intro_s"] + cfg_video.get("abonnement_s", 0)
-    return (ouverture + len(script["manches"]) * cfg_video["transition_s"]
+    return (duree_ouverture(cfg_video) + len(script["manches"]) * cfg_video["transition_s"]
             + nb * par_q + cfg_video["outro_s"])
 
 

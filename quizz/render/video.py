@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..models import Episode
 from . import anim, slides
-from .audio import ecrire_piste
+from .audio import charger_musique, ecrire_piste, musique_rythmee
 
 
 class Montage:
@@ -16,6 +16,7 @@ class Montage:
         self.plans: list[tuple[Path, float]] = []
         self.sons: list[tuple[float, str]] = []
         self.t = 0.0
+        self._fps = 30
         dossier.mkdir(parents=True, exist_ok=True)
 
     def plan(self, img, duree: float, son: str | None = None) -> None:
@@ -26,8 +27,10 @@ class Montage:
         self.plans.append((chemin, duree))
         self.t += duree
 
-    def sequence(self, images, fps: int, sons) -> None:
-        """Ajoute une animation image par image et ses sons (instants relatifs)."""
+    def sequence(self, images, sons, fps: int | None = None) -> None:
+        """Ajoute une animation image par image et ses sons (instants relatifs).
+        La cadence se déduit de la durée voulue : len(images) / fps."""
+        fps = fps or self._fps
         for t, nom in sons:
             self.sons.append((self.t + t, nom))
         for img in images:
@@ -78,15 +81,20 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
     cat = cfg["categories"].get(ep.categorie, {"libelle": "", "badge": None})
     mt = Montage(dossier / "plans_video")
     total = sum(len(m["questions"]) for m in ep.script["manches"])
+    debut = mt.t
     if o.get("ouverture", True) and v.get("anim_logo_s"):
-        images, sons = anim.ouverture(l, h, ident, v["anim_logo_s"], 30)
-        mt.sequence(images, 30, sons)
+        mt.sequence(*anim.ouverture(l, h, ident, v["anim_logo_s"], 30))
+    if o.get("teaser", True) and v.get("teaser_s"):
+        mt.sequence(*anim.teaser(l, h, ident, ep.script, v["teaser_s"], 30))
     sous_titre = o.get("sous_titre") or f"{total} questions · 3 niveaux · Compte tes points !"
-    mt.plan(slides.ecran_titre(l, h, ident, ep.titre, sous_titre, cat["libelle"].upper() or None,
-                               cat["badge"], "gauche"), v["intro_s"], son="whoosh")
+    mt.sequence(*anim.titre_anime(l, h, ident, ep.titre, sous_titre, cat["libelle"].upper() or None,
+                                  cat["badge"], v["intro_s"], 30))
     if o.get("abonnement", True) and v.get("abonnement_s"):
-        images, sons = anim.abonnement(l, h, ident, v["abonnement_s"], 15)
-        mt.sequence(images, 15, sons)
+        mt.sequence(*anim.abonnement(l, h, ident, v["abonnement_s"], 15), fps=15)
+    if o.get("compte", True) and v.get("compte_s"):
+        mt.sequence(*anim.compte_a_rebours(l, h, ident, v["compte_s"], 30))
+    musique = charger_musique(v.get("musique_intro", ""), mt.t - debut)
+    mt.sons.append((debut, musique if musique is not None else musique_rythmee(mt.t - debut)))
     n = 1
     for manche in ep.script["manches"]:
         if len(ep.script["manches"]) > 1:
@@ -113,8 +121,8 @@ def rendre_short(ep: Episode, cfg: dict, dossier: Path, k: int = 0) -> Path:
     ident = identite(cfg)
     questions = ep.script["shorts"][k]
     mt = Montage(dossier / f"plans_short_{k + 1}")
-    mt.plan(slides.ecran_titre_vertical(l, h, ident, f"Trouveras-tu les {len(questions)} réponses ?",
-                                        "Du plus facile au plus difficile !"), s["accroche_s"], son="whoosh")
+    mt.sequence(*anim.accroche_short(l, h, ident, len(questions), s["accroche_s"], 30))
+    mt.sons.append((0.0, musique_rythmee(s["accroche_s"], volume=0.28)))
     _questions(mt, l, h, ident, questions, s, 1, len(questions), pied="Le quiz complet est sur la chaîne !")
     mt.plan(slides.ecran_titre_vertical(l, h, ident, f"Combien sur {len(questions)} ?",
                                         f"Abonne-toi à {ident['nom']} pour un quiz chaque jour !"),
