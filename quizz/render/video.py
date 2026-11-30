@@ -8,6 +8,9 @@ from pathlib import Path
 from ..models import Episode
 from . import anim, slides
 from .audio import charger_musique, ecrire_piste, musique_rythmee
+from .fond_anime import boucle
+
+CACHE_FONDS = Path(__file__).resolve().parents[2] / "out" / "cache" / "fonds"
 
 
 class Montage:
@@ -36,24 +39,39 @@ class Montage:
         for img in images:
             self.plan(img, 1 / fps)
 
-    def exporter(self, sortie: Path) -> Path:
+    def exporter(self, sortie: Path, fond: Path | None = None) -> Path:
         liste = self.dossier / "plans.txt"
         lignes = [f"file '{p.resolve()}'\nduration {d}" for p, d in self.plans]
         lignes.append(f"file '{self.plans[-1][0].resolve()}'")  # exigence du démultiplexeur concat
         liste.write_text("\n".join(lignes) + "\n")
         wav = self.dossier / "son.wav"
         ecrire_piste(self.sons, self.t, wav)
-        subprocess.run([
-            "ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(liste),
-            "-i", str(wav), "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
-            "-tune", "stillimage", "-crf", "20", "-c:a", "aac", "-b:a", "128k",
-            "-t", f"{self.t:.2f}", "-movflags", "+faststart", str(sortie)], check=True)
+        sortie_video = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "128k",
+                        "-t", f"{self.t:.2f}", "-movflags", "+faststart", str(sortie)]
+        if fond:  # écrans transparents superposés au fond animé en boucle
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(fond),
+                   "-f", "concat", "-safe", "0", "-i", str(liste), "-i", str(wav), "-filter_complex",
+                   "[0:v]fps=30[bg];[1:v]fps=30,format=rgba[fg];[bg][fg]overlay=0:0:format=auto,format=yuv420p[v]",
+                   "-map", "[v]", "-map", "2:a"] + sortie_video
+        else:
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(liste),
+                   "-i", str(wav), "-vf", "fps=30,format=yuv420p"] + sortie_video
+        subprocess.run(cmd, check=True)
         return sortie
 
 
-def identite(cfg: dict) -> dict:
-    return {"nom": cfg["chaine"]["nom"], "slogan": cfg["chaine"].get("slogan", ""), "clair": cfg["identite"]["orange_clair"],
-            "fonce": cfg["identite"]["orange_fonce"], "libelles": cfg["video"]["libelles_niveaux"]}
+def identite(cfg: dict, categorie: str | None = None) -> dict:
+    """Identité visuelle d'une vidéo : couleurs de la catégorie (sinon orange de la marque), fond animé ou non."""
+    slides.UTILISER_MASCOTTE = cfg["identite"].get("mascotte", True)
+    couleurs = cfg["categories"].get(categorie or "", {}).get("fond") or \
+        [cfg["identite"]["orange_clair"], cfg["identite"]["orange_fonce"]]
+    return {"nom": cfg["chaine"]["nom"], "slogan": cfg["chaine"].get("slogan", ""), "clair": couleurs[0],
+            "fonce": couleurs[1], "libelles": cfg["video"]["libelles_niveaux"],
+            "transparent": bool(cfg["identite"].get("fond_anime", False))}
+
+
+def fond_de(ident: dict, l: int, h: int) -> Path | None:
+    return boucle(l, h, ident["clair"], ident["fonce"], CACHE_FONDS) if ident.get("transparent") else None
 
 
 def _questions(mt: Montage, l, h, ident, questions, cfg_q, numero0, total, pied=None):
@@ -77,7 +95,7 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
     if o.get("compte_a_rebours_s"):
         v["compte_a_rebours_s"] = int(o["compte_a_rebours_s"])
     l, h = v["largeur"], v["hauteur"]
-    ident = identite(cfg)
+    ident = identite(cfg, ep.categorie)
     cat = cfg["categories"].get(ep.categorie, {"libelle": "", "badge": None})
     mt = Montage(dossier / "plans_video")
     total = sum(len(m["questions"]) for m in ep.script["manches"])
@@ -107,7 +125,7 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
         mt.plan(slides.ecran_titre(l, h, ident, o.get("conclusion_titre", "Bravo à tous !"),
                                    o.get("conclusion_texte", ""), cote_mascotte="gauche"),
                 v["outro_s"], son="gong")
-    sortie = mt.exporter(dossier / "video.mp4")
+    sortie = mt.exporter(dossier / "video.mp4", fond_de(ident, l, h))
     shutil.rmtree(mt.dossier)
     return sortie
 
@@ -116,7 +134,7 @@ def rendre_short(ep: Episode, cfg: dict, dossier: Path, k: int = 0) -> Path:
     """Short 9:16 numéro k : accroche, 5 questions, fin avec invitation à s'abonner (> 1 min)."""
     s = cfg["short"]
     l, h = s["largeur"], s["hauteur"]
-    ident = identite(cfg)
+    ident = identite(cfg, ep.categorie)
     questions = ep.script["shorts"][k]
     mt = Montage(dossier / f"plans_short_{k + 1}")
     mt.sequence(*anim.accroche_short(l, h, ident, len(questions), s["accroche_s"], 30))
@@ -125,7 +143,7 @@ def rendre_short(ep: Episode, cfg: dict, dossier: Path, k: int = 0) -> Path:
     mt.plan(slides.ecran_titre_vertical(l, h, ident, "Ton prochain défi t'attend sur la chaîne !",
                                         f"Abonne-toi à {ident['nom']} !"),
             s["fin_s"], son="gong")
-    sortie = mt.exporter(dossier / f"short_{k + 1}.mp4")
+    sortie = mt.exporter(dossier / f"short_{k + 1}.mp4", fond_de(ident, l, h))
     shutil.rmtree(mt.dossier)
     return sortie
 
@@ -135,6 +153,7 @@ def rendre_episode(ep: Episode, cfg: dict, dossier: Path) -> dict:
     mini = dossier / "miniature.png"
     vedette = ep.script["shorts"][0][0] if ep.script.get("shorts") else ep.script["manches"][0]["questions"][0]
     emojis = [q["emoji"] for q in ep.script["manches"][0]["questions"] if q.get("emoji")][:3]
-    slides.miniature(identite(cfg), cfg["categories"][ep.categorie]["miniature"], vedette, emojis).save(mini)
+    ident_mini = dict(identite(cfg, ep.categorie), transparent=False)
+    slides.miniature(ident_mini, cfg["categories"][ep.categorie]["miniature"], vedette, emojis).save(mini)
     shorts = [rendre_short(ep, cfg, dossier, k) for k in range(len(ep.script.get("shorts", [])))]
     return {"video": rendre_video(ep, cfg, dossier), "shorts": shorts, "miniature": mini}

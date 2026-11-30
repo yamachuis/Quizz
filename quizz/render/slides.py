@@ -15,6 +15,7 @@ POLICE = RACINE / "assets" / "polices" / "Baloo2.ttf"  # licence OFL
 SECOURS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 MASCOTTE = RACINE / "assets" / "mascotte" / "wizzigo.png"
+UTILISER_MASCOTTE = True  # réglé depuis la configuration (identite.mascotte)
 
 BLANC, VIOLET, ENCRE = (255, 255, 255), (76, 29, 112), (45, 18, 72)
 JAUNE, VERT, VERT_FONCE, ROUGE = (255, 205, 40), (34, 170, 70), (21, 128, 61), (225, 40, 60)
@@ -53,7 +54,7 @@ def emoji(car: str, taille: int) -> Image.Image:
 
 @lru_cache(maxsize=16)
 def mascotte(hauteur: int) -> Image.Image | None:
-    if not MASCOTTE.exists():
+    if not UTILISER_MASCOTTE or not MASCOTTE.exists():
         return None
     im = Image.open(MASCOTTE).convert("RGBA")
     r = hauteur / im.height
@@ -307,12 +308,42 @@ def tuiles(d, zone, mot, visibles, revele):
         x += t + gap
 
 
+def toile(l: int, h: int, ident: dict) -> Image.Image:
+    """Fond de l'écran : transparent si le fond animé est superposé par ffmpeg, sinon dégradé fixe."""
+    if ident.get("transparent"):
+        return Image.new("RGBA", (l, h), (0, 0, 0, 0))
+    return fond(l, h, ident["clair"], ident["fonce"]).copy().convert("RGBA")
+
+
+@lru_cache(maxsize=4)
+def _bande_marque(nom: str, haut: int) -> Image.Image:
+    f = police(int(haut * 0.032))
+    texte = nom.upper()
+    larg = int(ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(texte, font=f)) + 70
+    im = Image.new("RGBA", (larg, int(f.size * 1.6)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    couronne(d, f.size * 0.6, im.height / 2, f.size * 0.9)
+    d.text((f.size * 1.4, im.height / 2), texte, font=f, fill=(255, 255, 255, 170), anchor="lm")
+    return im.rotate(90, expand=True)
+
+
+def marque_laterale(img: Image.Image, ident: dict) -> None:
+    """Logo « COOL QUIZ » vertical, discret, sur les deux côtés de l'écran."""
+    l, h = img.size
+    b = _bande_marque(ident["nom"], h)
+    y = int(h * 0.62 - b.height / 2)
+    img.alpha_composite(b, (8, y))
+    img.alpha_composite(b, (l - b.width - 8, y))
+
+
 # --- écrans ------------------------------------------------------------------
 def ecran_question(l, h, ident: dict, q: dict, num: int, total: int, niveau: int | None,
                    restant: int | None, duree: int, revele: bool, pied: str | None = None) -> Image.Image:
-    img = fond(l, h, ident["clair"], ident["fonce"]).copy()
+    img = toile(l, h, ident)
     d = ImageDraw.Draw(img)
     m = Mise(l, h)
+    if not m.portrait:
+        marque_laterale(img, ident)
     entete(d, m, num, total, niveau, ident["libelles"], ident["nom"])
     pilule(d, m.question, BLANC, VIOLET, 9, rayon=60 if m.portrait else None)
     x0, y0, x1, y1 = m.question
@@ -345,7 +376,7 @@ def ecran_question(l, h, ident: dict, q: dict, num: int, total: int, niveau: int
 def ecran_titre(l, h, ident: dict, grand: str, petit: str, bandeau: str | None = None,
                 couleur_bandeau: str | None = None, cote_mascotte: str | None = None) -> Image.Image:
     """Écran d'intro, de transition ou de conclusion. cote_mascotte : "gauche", "droite" ou None."""
-    img = fond(l, h, ident["clair"], ident["fonce"]).copy()
+    img = toile(l, h, ident)
     d = ImageDraw.Draw(img)
     x_min, x_max = 0, l
     if cote_mascotte and mascotte(10) is not None:
@@ -375,9 +406,8 @@ def ecran_titre(l, h, ident: dict, grand: str, petit: str, bandeau: str | None =
     return img
 
 
-# Zones de l'écran de fin YouTube (1920×1080) : à reproduire dans YouTube Studio > Écran de fin.
-ZONE_VIDEO_FIN = (690, 300, 1450, 728)        # élément « Vidéo » (16:9)
-ZONE_ABONNEMENT_FIN = (1680, 514, 150)        # élément « S'abonner » : centre x, centre y, rayon
+# Zones de l'écran de fin YouTube (1920×1080) : 2 éléments « Vidéo » à placer dans YouTube Studio.
+ZONES_VIDEOS_FIN = [(600, 360, 1220, 709), (1260, 360, 1880, 709)]
 
 
 def fleche_vers(d, depart, arrivee, epaisseur=26):
@@ -393,30 +423,16 @@ def fleche_vers(d, depart, arrivee, epaisseur=26):
 
 
 def ecran_fin(l, h, ident: dict) -> Image.Image:
-    """Écran de fin : logo Cool Quiz sur le côté, « Clique ici pour ton prochain défi ! » et « Abonne-toi ! ».
-    Les deux zones restent vides : YouTube y affiche la vidéo suivante et le bouton d'abonnement (cliquables)."""
-    img = fond(l, h, ident["clair"], ident["fonce"]).copy()
+    """Écran de fin (demande du 30/11/2026) : seulement 2 carrés pour les prochaines vidéos, logo sur le côté.
+    YouTube affiche les vidéos dans ces carrés (éléments cliquables de l'écran de fin) ; la voix dit
+    « Clique sur ta prochaine vidéo et n'oublie pas de t'abonner ! »."""
+    img = toile(l, h, ident)
     d = ImageDraw.Draw(img)
-    # colonne de gauche : logo + mascotte
-    logo(d, 320, 190, 120, ident["nom"], larg_max=540)
-    if mascotte(10) is not None:
-        hm = int(h * 0.68)
-        poser_mascotte(img, hm, 320 - mascotte(hm).width / 2, h * 0.98)
-    # prochain défi
-    x0, y0, x1, y1 = ZONE_VIDEO_FIN
-    texte_centre(d, "Clique ici pour ton prochain défi !", (x0 - 60, 60, x1 + 60, 250), 74, couleur=BLANC, contour=VIOLET)
-    d.rounded_rectangle((x0 - 14, y0 - 14, x1 + 14, y1 + 14), radius=34, fill=VIOLET)
-    d.rounded_rectangle((x0, y0, x1, y1), radius=24, fill=(255, 236, 214))
-    texte_centre(d, "Ton prochain défi", (x0 + 40, y0 + 40, x1 - 40, y1 - 40), 64, couleur=TEXTE_PALE)
-    fleche_vers(d, ((x0 + x1) / 2, 900), ((x0 + x1) / 2, y1 + 30))
-    texte_centre(d, "Clique !", (x0, 930, x1, 1040), 70, couleur=JAUNE, contour=VIOLET)
-    # abonnement
-    cx, cy, r = ZONE_ABONNEMENT_FIN
-    texte_centre(d, "Abonne-toi !", (cx - 220, 250, cx + 220, 340), 70, couleur=JAUNE, contour=VIOLET)
-    d.ellipse((cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14), fill=VIOLET)
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 236, 214))
-    couronne(d, cx, cy - 10, r * 0.9)
-    fleche_vers(d, (cx, 900), (cx, cy + r + 30))
+    logo(d, 290, h * 0.42, 110, ident["nom"], larg_max=500)
+    couronne(d, 290, h * 0.66, 220)
+    for x0, y0, x1, y1 in ZONES_VIDEOS_FIN:
+        d.rounded_rectangle((x0 - 12, y0 - 12, x1 + 12, y1 + 12), radius=32, fill=VIOLET)
+        d.rounded_rectangle((x0, y0, x1, y1), radius=22, fill=(255, 255, 255, 70))
     return img
 
 
@@ -435,14 +451,17 @@ def filigrane(taille: int = 300) -> Image.Image:
 
 
 def ecran_titre_vertical(l, h, ident: dict, grand: str, petit: str) -> Image.Image:
-    """Accroche et fin des shorts (9:16) : logo, message, mascotte en bas."""
-    img = fond(l, h, ident["clair"], ident["fonce"]).copy()
+    """Accroche et fin des shorts (9:16) : logo, message, couronne (ou mascotte) en bas."""
+    img = toile(l, h, ident)
     d = ImageDraw.Draw(img)
     logo(d, l / 2, h * 0.11, int(h * 0.075), ident["nom"], larg_max=l * 0.85)
     pilule(d, (l * 0.06, h * 0.2, l * 0.94, h * 0.46), BLANC, VIOLET, 10, rayon=60)
     texte_centre(d, grand, (l * 0.06 + 50, h * 0.2 + 30, l * 0.94 - 50, h * 0.46 - 30), int(h * 0.06))
     texte_centre(d, petit, (l * 0.06, h * 0.48, l * 0.94, h * 0.58), int(h * 0.035), couleur=BLANC, contour=VIOLET)
-    poser_mascotte(img, int(h * 0.4), l / 2 - (mascotte(int(h * 0.4)).width / 2 if mascotte(10) else 0), h * 0.98)
+    if mascotte(10) is not None:
+        poser_mascotte(img, int(h * 0.4), l / 2 - mascotte(int(h * 0.4)).width / 2, h * 0.98)
+    else:
+        couronne(d, l / 2, h * 0.76, l * 0.45)
     return img
 
 

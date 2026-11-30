@@ -48,3 +48,15 @@ Aperçu : [intro_5s.mp4](apercu/intro_5s.mp4)
 ## Fin des vidéos (30/11/2026)
 Seulement deux appels : « Clique ici pour ton prochain défi ! » et « Abonne-toi ! », avec le logo Cool Quiz et la
 mascotte sur le côté. Mode d'emploi YouTube (écran de fin cliquable et filigrane) : [youtube_ecran_de_fin.md](youtube_ecran_de_fin.md).
+
+## Évolution du 30/11/2026 (références fournies : écrans de type « grande chaîne de quiz »)
+- **Plus de mascotte** : la **couronne qui tourne** sert d'emblème entre COOL et QUIZ.
+- **Fond animé** : rayons qui tournent et motif de tuiles « A / ? » qui défile ; **couleur selon la catégorie**
+  (culture générale bleu, énigmes rouge, films rose, continents turquoise, intrus vert, musique violet, famille orange).
+- **Sous-titres** dans l'intro (texte de la voix off) et **logo vertical « COOL QUIZ »** sur les côtés des questions.
+- **Écran de fin** : seulement **2 carrés** pour les prochaines vidéos (éléments « Vidéo » de YouTube), logo sur le côté ;
+  la voix dira « Clique sur ta prochaine vidéo et n'oublie pas de t'abonner ! ».
+- **Voix off** proposée : « Hugo – Punchy French Creator » (ElevenLabs, jeune homme, français). Pas encore générée :
+  en attente de l'accord de l'investisseur sur les crédits.
+
+Échantillons : [mini-vidéo](apercu/echantillon_video.mp4) · [short « Devine le mot »](apercu/echantillon_short.mp4)

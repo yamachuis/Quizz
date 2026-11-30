@@ -49,6 +49,8 @@ def _grand_fond(l: int, h: int, clair: str, fonce: str) -> Image.Image:
 
 
 def fond_tournant(l: int, h: int, ident: dict, angle: float) -> Image.Image:
+    if ident.get("transparent"):  # le fond animé est superposé ensuite par ffmpeg
+        return Image.new("RGBA", (l, h), (0, 0, 0, 0))
     grand = _grand_fond(l, h, ident["clair"], ident["fonce"]).rotate(angle, resample=Image.BILINEAR)
     c = grand.width / 2
     return grand.crop((int(c - l / 2), int(c - h / 2), int(c - l / 2) + l, int(c - h / 2) + h)).convert("RGBA")
@@ -181,7 +183,7 @@ def ouverture(l: int, h: int, ident: dict, duree: float, fps: int = 30):
             S.pilule(d, (l / 2 - larg / 2 - 50, y - fs.size * 0.85, l / 2 + larg / 2 + 50, y + fs.size * 0.85),
                      S.BLANC, S.VIOLET, 7)
             d.text((l / 2, y), ident["slogan"], font=fs, fill=S.ENCRE, anchor="mm")
-        images.append(camera(img, *impact(t, [t_mots, t_masc])).convert("RGB"))
+        images.append(camera(img, *impact(t, [t_mots, t_masc])).convert("RGBA"))
     sons = [(0.0, "whoosh"), (t_mots - 0.03, "pop"), (t_masc - 0.05, "pop"), (t_slogan, "intro")]
     return images, sons
 
@@ -225,74 +227,71 @@ def couper_accroche(texte: str) -> tuple[str, str]:
     return " ".join(mots[:milieu]), " ".join(mots[milieu:])
 
 
+def sous_titre(img: Image.Image, texte: str, progres: float = 1.0) -> None:
+    """Bandeau de sous-titres en bas de l'écran (texte dit par la voix off)."""
+    if progres <= 0 or not texte:
+        return
+    l, h = img.size
+    f = S.police(int(h * 0.042), 600)
+    d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    larg = d.textlength(texte, font=f) + 70
+    calque = Image.new("RGBA", (int(larg), int(f.size * 1.7)), (0, 0, 0, 0))
+    dc = ImageDraw.Draw(calque)
+    dc.rounded_rectangle((0, 0, calque.width - 1, calque.height - 1), radius=14, fill=(25, 15, 50, 205))
+    dc.text((calque.width / 2, calque.height / 2), texte, font=f, fill=S.BLANC, anchor="mm")
+    coller_centre(img, calque, l / 2, h * 0.88, 0.85 + 0.15 * doux(progres))
+
+
 def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0, fps: int = 30):
-    """Intro de 5 s demandée par l'investisseur :
-    « Bienvenue sur Cool Quiz » / « N'oublie pas de t'abonner… pour de nouveaux quiz fun ! » /
-    « Connais-tu bien la géographie ? » / « On y va ! »."""
-    e = duree / 5.0  # étire ou resserre toutes les étapes si la durée change
-    tA, tB, tC, tGo = 0.0, 1.7 * e, 3.3 * e, 4.2 * e
+    """Intro de 5 s : « Bienvenue sur Cool Quiz » / « N'oublie pas de t'abonner… » / accroche / « On y va ! ».
+    Emblème : la couronne qui tourne entre COOL et QUIZ (sans mascotte). Sous-titres = texte de la voix off."""
+    e = duree / 5.0
+    tB, tC, tGo = 1.7 * e, 3.3 * e, 4.2 * e
     a, b = S.decouper_nom(ident["nom"])
-    taille = int(h * 0.22)
-    hm = int(h * 0.56)
+    taille = int(h * 0.23)
     ca, cb = calque_mot(a.upper(), taille, S.BLANC), calque_mot(b.upper(), taille, S.JAUNE)
-    masc = S.mascotte(hm)
-    mw = masc.width if masc else 0
-    ecart = int(l * 0.012)
-    total = ca.width + ecart + mw + ecart + cb.width
+    tc = int(h * 0.3)
+    lc = calque_couronne(tc).width
+    ecart = int(l * 0.02)
+    total = ca.width + ecart + lc + ecart + cb.width
     x0 = (l - total) / 2
-    cy = h * 0.58
-    cxa, cxm, cxb = x0 + ca.width / 2, x0 + ca.width + ecart + mw / 2, x0 + total - cb.width / 2
-    bienvenue = calque_mot("BIENVENUE SUR", int(h * 0.1), S.BLANC)
-    oublie = calque_mot("N'OUBLIE PAS DE", int(h * 0.075), S.BLANC)
-    abonner = calque_mot("T'ABONNER !", int(h * 0.13), S.JAUNE)
-    fun = calque_mot("pour de nouveaux quiz fun !", int(h * 0.065), S.BLANC)
+    cy = h * 0.45
+    cxa, cxc, cxb = x0 + ca.width / 2, x0 + ca.width + ecart + lc / 2, x0 + total - cb.width / 2
+    oublie = calque_mot("N'OUBLIE PAS DE", int(h * 0.08), S.BLANC)
+    abonner = calque_mot("T'ABONNER !", int(h * 0.15), S.JAUNE)
     debut_acc, fin_acc = couper_accroche(accroche)
     acc1 = calque_mot(debut_acc, int(h * 0.12), S.BLANC)
-    acc2 = calque_mot(fin_acc, int(h * 0.16), S.JAUNE)
-    go = calque_mot("ON Y VA !", int(h * 0.26), S.JAUNE)
-    masc_b = S.mascotte(int(h * 0.8))
-    zone_b = l * 0.36
-    cx_b = (zone_b + l * 0.97) / 2
+    acc2 = calque_mot(fin_acc, int(h * 0.17), S.JAUNE)
+    go = calque_mot("ON Y VA !", int(h * 0.27), S.JAUNE)
     images = []
     for i in range(int(round(duree * fps))):
         t = i / fps
         img = fond_tournant(l, h, ident, angle=t * 16)
         d = ImageDraw.Draw(img)
-        if t < tB:  # A. Bienvenue sur COOL [mascotte] QUIZ
-            p = rebond(phase(t, 0.15 * e, 0.45 * e), k=2.2)
+        if t < tB:  # A. COOL 👑 QUIZ + « Bienvenue sur Cool Quiz ! »
+            p = rebond(phase(t, 0.1 * e, 0.4 * e), k=2.2)
             coller_centre(img, ca, -ca.width / 2 + (cxa + ca.width / 2) * p, cy)
             coller_centre(img, cb, l + cb.width / 2 + (cxb - l - cb.width / 2) * p, cy)
-            if masc and t >= 0.45 * e:
-                pm = rebond(phase(t, 0.45 * e, 0.75 * e), k=3.0)
-                etincelles(d, cxm, cy - hm * 0.05, hm * 0.55, phase(t, 0.7 * e, 0.9 * e))
-                coller_centre(img, masc, cxm, cy + math.sin(t * 6) * h * 0.01, pm, math.sin(t * 10) * 6)
-            coller_centre(img, bienvenue, l / 2, h * 0.12, 2.0 - 1.0 * rebond(phase(t, 0, 0.2 * e)))
-            if t >= 0.5 * e:  # gimmick : la couronne tombe en tournant et se pose sur « QUIZ »
-                pc = doux(phase(t, 0.5 * e, 0.95 * e))
-                cible_x, cible_y = cxb + cb.width * 0.2, cy - cb.height * 0.7
-                x = cible_x + (1 - pc) * l * 0.05
-                y = -h * 0.2 + (cible_y + h * 0.2) * pc
-                angle = 720 * pc if t < 1.25 * e else 720 + 360 * doux(phase(t, 1.25 * e, 1.6 * e))
-                coller_centre(img, couronne_tournante(int(h * 0.25), angle), x, y, 1.0, 14 * pc)
+            if t >= 0.35 * e:  # gimmick : la couronne surgit en tournant, puis refait un tour « bling »
+                pc = rebond(phase(t, 0.35 * e, 0.65 * e), k=2.8)
+                angle = 1080 * doux(phase(t, 0.35 * e, 0.95 * e)) + 360 * doux(phase(t, 1.2 * e, 1.5 * e))
+                etincelles(d, cxc, cy, tc * 0.75, phase(t, 0.6 * e, 0.85 * e))
+                coller_centre(img, couronne_tournante(tc, angle), cxc, cy + math.sin(t * 6) * h * 0.008, pc)
+            sous_titre(img, f"Bienvenue sur {ident['nom']} !", phase(t, 0.2 * e, 0.4 * e))
         elif t < tC:  # B. N'oublie pas de t'abonner (bouton + flèche vers le bas)
             u = t - tB
-            if masc_b:
-                p = rebond(phase(u, 0, 0.25 * e))
-                img.alpha_composite(masc_b, (int(-masc_b.width + (l * 0.03 + masc_b.width) * p),
-                                             int(h * 0.98 - masc_b.height + math.sin(t * 5) * h * 0.01)))
-            coller_centre(img, oublie, cx_b, h * 0.14, 2.0 - 1.0 * rebond(phase(u, 0, 0.18 * e)))
-            coller_centre(img, abonner, cx_b, h * 0.3, 2.2 - 1.2 * rebond(phase(u, 0.15 * e, 0.35 * e))
-                          if u >= 0.15 * e else 0)
-            clic = 1.25 * e
+            coller_centre(img, oublie, l / 2, h * 0.13, 2.0 - 1.0 * rebond(phase(u, 0, 0.18 * e)))
+            if u >= 0.15 * e:
+                coller_centre(img, abonner, l / 2, h * 0.29, 2.2 - 1.2 * rebond(phase(u, 0.15 * e, 0.35 * e)))
+            clic = 1.1 * e
             abonne = u >= clic
             pulsation = 1 + 0.05 * math.sin(t * 12) if not abonne else 1.0
-            coller_centre(img, calque_bouton(abonne), cx_b, h * 0.52,
+            coller_centre(img, calque_bouton(abonne), l / 2, h * 0.5,
                           rebond(phase(u, 0.3 * e, 0.55 * e)) * pulsation * (0.92 if clic <= u < clic + 0.1 else 1))
             if u >= 0.45 * e:
-                fleche_bas(d, cx_b, h * 0.74 + abs(math.sin(t * 9)) * h * 0.03, h * 0.16 * rebond(phase(u, 0.45 * e, 0.65 * e)))
-            if u >= 0.6 * e:
-                coller_centre(img, fun, cx_b, h * 0.9, rebond(phase(u, 0.6 * e, 0.85 * e)))
-        else:  # C. Connais-tu bien la géographie ? puis ON Y VA !
+                fleche_bas(d, l / 2, h * 0.7 + abs(math.sin(t * 9)) * h * 0.025, h * 0.14 * rebond(phase(u, 0.45 * e, 0.65 * e)))
+            sous_titre(img, "N'oublie pas de t'abonner pour de nouveaux quiz fun !", phase(u, 0, 0.2 * e))
+        else:  # C. Accroche du thème puis ON Y VA !
             u = t - tC
             if t < tGo:
                 coller_centre(img, acc1, l / 2, h * 0.36, 2.0 - 1.0 * rebond(phase(u, 0, 0.2 * e)))
@@ -303,17 +302,14 @@ def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0,
                 rayon = h * (0.2 + g * 1.6)
                 d.ellipse((l / 2 - rayon, h / 2 - rayon, l / 2 + rayon, h / 2 + rayon), outline=S.JAUNE,
                           width=max(2, int(20 * (1 - min(g / 0.6, 1)))))
-                coller_centre(img, go, l / 2, h * 0.47, rebond(phase(g, 0, 0.22 * e), k=2.6))
+                coller_centre(img, go, l / 2, h * 0.52, rebond(phase(g, 0, 0.22 * e), k=2.6))
                 coller_centre(img, couronne_tournante(int(h * 0.22), 360 * doux(phase(g, 0.1 * e, 0.5 * e))),
-                              l / 2, h * 0.47 - go.height * 0.72, rebond(phase(g, 0.05 * e, 0.3 * e), k=2.4))
-            if masc:
-                coller_centre(img, S.mascotte(int(h * 0.38)), l * 0.88, h * 0.78 - abs(math.sin(t * 7)) * h * 0.04,
-                              rebond(phase(u, 0, 0.3 * e)))
-        impacts = [0.45 * e, 0.75 * e, tB, tB + 0.35 * e, tC, tC + 0.42 * e, tGo]
-        images.append(camera(img, *impact(t, impacts, 0.9)).convert("RGB"))
-    sons = [(0.0, "whoosh"), (0.44 * e, "pop"), (0.72 * e, "pop"), (tB, "whoosh"), (tB + 0.33 * e, "pop"),
-            (tB + 1.25 * e, "clic"), (tB + 1.3 * e, "cloche"), (tC, "whoosh"), (tC + 0.4 * e, "pop"), (tGo, "gong"),
-            (0.93 * e, "bling"), (1.25 * e, "bling"), (tGo + 0.1 * e, "bling")]
+                              l / 2, h * 0.52 - go.height * 0.72, rebond(phase(g, 0.05 * e, 0.3 * e), k=2.4))
+        impacts = [0.4 * e, 0.65 * e, tB, tB + 0.35 * e, tC, tC + 0.42 * e, tGo]
+        images.append(camera(img, *impact(t, impacts, 0.9)))
+    sons = [(0.0, "whoosh"), (0.38 * e, "pop"), (0.62 * e, "bling"), (1.2 * e, "bling"), (tB, "whoosh"),
+            (tB + 0.33 * e, "pop"), (tB + 1.1 * e, "clic"), (tB + 1.15 * e, "cloche"), (tC, "whoosh"),
+            (tC + 0.4 * e, "pop"), (tGo, "gong"), (tGo + 0.1 * e, "bling")]
     return images, sons
 
 
@@ -358,7 +354,7 @@ def teaser(l: int, h: int, ident: dict, script: dict, duree: float, fps: int = 3
                 x = l + carte.width + (xs[k] - l - carte.width) * p
                 angle = (1 - p) * -25 + math.sin(t * 4 + k) * 3
                 coller_centre(img, carte, x, h * 0.66 + math.sin(t * 5 + k * 2) * h * 0.008, 1.0, angle)
-        images.append(camera(img, *impact(t, [0.3, 0.7] + [x + 0.3 for x in t_cartes])).convert("RGB"))
+        images.append(camera(img, *impact(t, [0.3, 0.7] + [x + 0.3 for x in t_cartes])).convert("RGBA"))
     sons = [(0.0, "whoosh"), (0.3, "pop"), (0.4, "whoosh"), (0.7, "pop")] + \
            [(x, "whoosh") for x in t_cartes] + [(x + 0.28, "pop") for x in t_cartes]
     return images, sons
@@ -403,7 +399,7 @@ def titre_anime(l: int, h: int, ident: dict, titre: str, sous_titre: str, badge:
         coller_centre(img, carte, cx, h * 0.57, rebond(phase(t, 0.3, 0.65), k=2.4))
         if t >= 0.8:
             coller_centre(img, calque_sous, cx, h * 0.85, rebond(phase(t, 0.8, 1.1)))
-        images.append(camera(img, *impact(t, [0.65])).convert("RGB"))
+        images.append(camera(img, *impact(t, [0.65])).convert("RGBA"))
     sons = [(0.0, "whoosh"), (0.4, "whoosh"), (0.63, "pop"), (0.8, "pop")]
     return images, sons
 
@@ -431,7 +427,7 @@ def compte_a_rebours(l: int, h: int, ident: dict, duree: float, fps: int = 30):
             if S.mascotte(10) is not None:
                 coller_centre(img, S.mascotte(int(h * 0.4)), l * 0.88, h * 0.75 - 30 * math.sin(e * 12),
                               rebond(phase(e, 0, 0.3)))
-        images.append(camera(img, *impact(t, instants, 0.8)).convert("RGB"))
+        images.append(camera(img, *impact(t, instants, 0.8)).convert("RGBA"))
     sons = [(x, "tic_fort") for x in instants[:3]] + [(instants[3], "gong")]
     return images, sons
 
@@ -457,7 +453,10 @@ def accroche_short(l: int, h: int, ident: dict, nb: int, duree: float, fps: int 
         if masc and t >= 0.5:
             coller_centre(img, masc, l / 2, h * 0.75 + math.sin(t * 5) * h * 0.01,
                           rebond(phase(t, 0.5, 0.85), k=2.8), math.sin(t * 8) * 6 * (1 - phase(t, 0.85, 2.0)))
-        images.append(camera(img, *impact(t, [0.25, 0.55, 0.85])).convert("RGB"))
+        elif t >= 0.5:
+            coller_centre(img, couronne_tournante(int(l * 0.45), 720 * doux(phase(t, 0.5, 1.4))),
+                          l / 2, h * 0.7 + math.sin(t * 5) * h * 0.01, rebond(phase(t, 0.5, 0.85), k=2.8))
+        images.append(camera(img, *impact(t, [0.25, 0.55, 0.85])).convert("RGBA"))
     sons = [(0.0, "whoosh"), (0.24, "pop"), (0.3, "whoosh"), (0.54, "pop"), (0.82, "pop")]
     return images, sons
 
@@ -503,6 +502,6 @@ def abonnement(l: int, h: int, ident: dict, duree: float, fps: int = 15):
         if t >= duree - 1.0:
             coller_centre(img, calque_mot("C'est parti !", int(h * 0.09), S.JAUNE), cx, h * 0.9,
                           rebond(phase(t, duree - 1.0, duree - 0.6), k=2.4))
-        images.append(img.convert("RGB"))
+        images.append(img.convert("RGBA"))
     sons = [(0.1, "whoosh"), (clic, "clic"), (clic + 0.08, "cloche"), (duree - 1.0, "pop")]
     return images, sons
