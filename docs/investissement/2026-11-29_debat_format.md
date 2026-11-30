@@ -204,3 +204,16 @@ données officielles.
 
 Avec 2 vidéos longues par semaine, le forfait Starter (30 000 caractères) serait trop juste : le co-investisseur
 recommande Creator. La voix n'est pas encore branchée dans le moteur de rendu : c'est la prochaine étape technique.
+
+
+## Décision du 30/11/2026 : public 12–25 ans
+- La chaîne n'est **pas** déclarée « conçue pour les enfants » : publicités normales, commentaires et cloche
+  restent actifs. La fin des vidéos peut garder « écris ton score en commentaire ».
+- Attention (avis du co-investisseur) : un habillage très « dessin animé » et des thèmes enfantins peuvent
+  pousser YouTube à classer des vidéos comme « pour enfants ». Privilégier des thèmes qui parlent aux 12–25 ans :
+  séries, jeux vidéo, sport, musique actuelle (en texte, sans extrait), réseaux sociaux, culture générale
+  « niveau brevet / bac », géographie.
+- Les lives quiz TikTok redeviennent possibles pour la partie majeure du public (envoi de cadeaux réservé aux
+  18 ans et plus). Point d'information à préparer quand l'investisseur le demandera.
+- Quiz personnalisés : cibles à privilégier : anniversaires d'ados, soirées entre amis, EVJF/EVG, soirées
+  étudiantes, classes de collège et lycée, associations.

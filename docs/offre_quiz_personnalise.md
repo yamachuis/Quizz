@@ -8,8 +8,9 @@ Une vidéo de quiz aux couleurs de Cool Quiz, faite sur mesure : titre au nom de
 client, photos possibles, chrono, révélation des réponses avec un petit mot, et musique de jeu. À projeter
 pendant la fête sur une télé ou un vidéoprojecteur, ou à partager dans le groupe de discussion de la famille.
 
-**Pour qui** : anniversaires, mariages et EVJF/EVG, fêtes de famille, départs en retraite, pots d'entreprise,
-classes et centres de loisirs, maisons de retraite.
+**Pour qui** (public de la chaîne : 12–25 ans) : anniversaires d'ados et de jeunes adultes, soirées entre amis,
+EVJF/EVG, soirées étudiantes, classes de collège et lycée, associations ; mais aussi mariages, fêtes de famille
+et pots d'entreprise.
 
 ## Tarifs proposés
 | Formule | Contenu | Prix |

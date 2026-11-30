@@ -3,7 +3,8 @@ chaine:
   nom: "Cool Quiz"        # choisi le 29/11/2026 (premier mot blanc, dernier mot jaune)
   slogan: "Le quiz pour toute la famille !"
   contact: ""             # à remplir : lien de commande des quiz personnalisés (affiché en fin de vidéo)
-  langue: fr              # à confirmer : fr ou en
+  langue: fr
+  public: "12-25 ans"     # décidé le 30/11/2026 : pas « conçu pour les enfants » (commentaires et cloche actifs)
   fuseau: Europe/Paris
 
 # Identité visuelle : orange clair au centre -> orange foncé sur les bords (référence : image 5)

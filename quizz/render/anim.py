@@ -195,6 +195,26 @@ def fleche_bas(d: ImageDraw.ImageDraw, cx: float, cy: float, taille: float) -> N
     d.polygon(pts, fill=(230, 30, 40), outline=S.BLANC, width=max(4, int(taille * 0.06)))
 
 
+@lru_cache(maxsize=4)
+def calque_couronne(taille: int) -> Image.Image:
+    im = Image.new("RGBA", (int(taille * 1.3), int(taille * 1.1)), (0, 0, 0, 0))
+    S.couronne(ImageDraw.Draw(im), im.width / 2, im.height / 2 + taille * 0.08, taille)
+    return im
+
+
+def couronne_tournante(taille: int, angle_deg: float) -> Image.Image:
+    """Couronne qui tourne sur elle-même (rotation verticale simulée par un écrasement horizontal)."""
+    c = calque_couronne(taille)
+    cos = math.cos(math.radians(angle_deg))
+    larg = max(2, int(c.width * max(0.06, abs(cos))))
+    im = c.resize((larg, c.height), Image.BILINEAR)
+    if cos < 0:  # face arrière un peu plus sombre
+        sombre = Image.new("RGBA", im.size, (150, 90, 0, 0))
+        sombre.putalpha(im.getchannel("A").point(lambda a: int(a * 0.35)))
+        im = Image.alpha_composite(im, sombre)
+    return im
+
+
 def couper_accroche(texte: str) -> tuple[str, str]:
     """« Connais-tu bien la géographie ? » -> (« Connais-tu bien », « la géographie ? »)."""
     mots = texte.split()
@@ -247,6 +267,13 @@ def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0,
                 etincelles(d, cxm, cy - hm * 0.05, hm * 0.55, phase(t, 0.7 * e, 0.9 * e))
                 coller_centre(img, masc, cxm, cy + math.sin(t * 6) * h * 0.01, pm, math.sin(t * 10) * 6)
             coller_centre(img, bienvenue, l / 2, h * 0.12, 2.0 - 1.0 * rebond(phase(t, 0, 0.2 * e)))
+            if t >= 0.5 * e:  # gimmick : la couronne tombe en tournant et se pose sur « QUIZ »
+                pc = doux(phase(t, 0.5 * e, 0.95 * e))
+                cible_x, cible_y = cxb + cb.width * 0.2, cy - cb.height * 0.7
+                x = cible_x + (1 - pc) * l * 0.05
+                y = -h * 0.2 + (cible_y + h * 0.2) * pc
+                angle = 720 * pc if t < 1.25 * e else 720 + 360 * doux(phase(t, 1.25 * e, 1.6 * e))
+                coller_centre(img, couronne_tournante(int(h * 0.25), angle), x, y, 1.0, 14 * pc)
         elif t < tC:  # B. N'oublie pas de t'abonner (bouton + flèche vers le bas)
             u = t - tB
             if masc_b:
@@ -277,13 +304,16 @@ def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0,
                 d.ellipse((l / 2 - rayon, h / 2 - rayon, l / 2 + rayon, h / 2 + rayon), outline=S.JAUNE,
                           width=max(2, int(20 * (1 - min(g / 0.6, 1)))))
                 coller_centre(img, go, l / 2, h * 0.47, rebond(phase(g, 0, 0.22 * e), k=2.6))
+                coller_centre(img, couronne_tournante(int(h * 0.22), 360 * doux(phase(g, 0.1 * e, 0.5 * e))),
+                              l / 2, h * 0.47 - go.height * 0.72, rebond(phase(g, 0.05 * e, 0.3 * e), k=2.4))
             if masc:
                 coller_centre(img, S.mascotte(int(h * 0.38)), l * 0.88, h * 0.78 - abs(math.sin(t * 7)) * h * 0.04,
                               rebond(phase(u, 0, 0.3 * e)))
         impacts = [0.45 * e, 0.75 * e, tB, tB + 0.35 * e, tC, tC + 0.42 * e, tGo]
         images.append(camera(img, *impact(t, impacts, 0.9)).convert("RGB"))
     sons = [(0.0, "whoosh"), (0.44 * e, "pop"), (0.72 * e, "pop"), (tB, "whoosh"), (tB + 0.33 * e, "pop"),
-            (tB + 1.25 * e, "clic"), (tB + 1.3 * e, "cloche"), (tC, "whoosh"), (tC + 0.4 * e, "pop"), (tGo, "gong")]
+            (tB + 1.25 * e, "clic"), (tB + 1.3 * e, "cloche"), (tC, "whoosh"), (tC + 0.4 * e, "pop"), (tGo, "gong"),
+            (0.93 * e, "bling"), (1.25 * e, "bling"), (tGo + 0.1 * e, "bling")]
     return images, sons
 
 

@@ -4,6 +4,7 @@ Références fournies le 29/11/2026 : voir `docs/inspiration/`.
 
 | Élément | Choix |
 |---|---|
+| Public | **12–25 ans** (décidé le 30/11/2026) : chaîne non déclarée « pour enfants », commentaires et cloche actifs |
 | Nom | **Cool Quiz** (choisi le 29/11/2026 ; « Cool » en blanc, « Quiz » en jaune) — slogan « Le quiz pour toute la famille ! » |
 | Fond | orange clair au centre (`#FFB02E`) → orange foncé sur les bords (`#F25C05`), rayons de soleil |
 | Contours et texte | violet (`#4C1D70`) et violet très foncé (`#2D1248`) |
@@ -35,6 +36,9 @@ Lu à voix haute, ce texte dure ≈ 8 à 9 s : pour tenir en 5 s, il est affich�
    flèche vers le bas (le bouton d'abonnement est sous la vidéo), « pour de nouveaux quiz fun ! ».
 3. **Accroche du thème puis ON Y VA !** (≈ 1,7 s) : la phrase change selon la catégorie (champ `accroche`
    de `config/chaine.yaml`, ex. « Connais-tu bien la géographie ? »).
+
+**Gimmick de la chaîne (30/11/2026)** : la couronne tombe en tournant sur elle-même et se pose sur « QUIZ »,
+refait un tour avec un « bling », puis tourne au-dessus de « ON Y VA ! ».
 
 Effets : zoom, secousse et flash à chaque impact, fond à rayons qui tourne, boucle musicale rythmée
 synthétisée (ou une musique libre de droits fournie via `musique_intro`). Aucune voix ElevenLabs utilisée.
