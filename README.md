@@ -9,6 +9,7 @@ Orchestrateur et circuit de production automatisé : **2 vidéos de quiz de 10 m
 - [Faisabilité : test de cadence et risques](docs/faisabilite.md)
 - [Identité visuelle](docs/identite.md)
 - [Offre « quiz vidéo personnalisé »](docs/offre_quiz_personnalise.md)
+- [Écran de fin et filigrane YouTube](docs/youtube_ecran_de_fin.md)
 - [Débat co-investisseur × Scout (rentabilité)](docs/investissement/2026-11-29_debat_format.md)
 - Rôles des agents : [co-investisseur](agents/co_investisseur.md), [Scout](agents/scout.md)
 

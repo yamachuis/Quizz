@@ -101,11 +101,12 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
                     v["transition_s"], son="intro")
         _questions(mt, l, h, ident, manche["questions"], v, n, total)
         n += len(manche["questions"])
-    mt.plan(slides.ecran_titre(l, h, ident, o.get("conclusion_titre", "Combien de bonnes réponses ?"),
-                               o.get("conclusion_texte",
-                                     "Écris ton score en commentaire et abonne-toi pour le prochain quiz !"),
-                               cote_mascotte="gauche"),
-            v["outro_s"], son="gong")
+    if o.get("style") != "perso":  # chaîne : écran de fin YouTube (prochain défi + abonnement)
+        mt.plan(slides.ecran_fin(l, h, ident), v["outro_s"], son="gong")
+    else:  # quiz personnalisé : message de fin du client
+        mt.plan(slides.ecran_titre(l, h, ident, o.get("conclusion_titre", "Bravo à tous !"),
+                                   o.get("conclusion_texte", ""), cote_mascotte="gauche"),
+                v["outro_s"], son="gong")
     sortie = mt.exporter(dossier / "video.mp4")
     shutil.rmtree(mt.dossier)
     return sortie
@@ -121,8 +122,8 @@ def rendre_short(ep: Episode, cfg: dict, dossier: Path, k: int = 0) -> Path:
     mt.sequence(*anim.accroche_short(l, h, ident, len(questions), s["accroche_s"], 30))
     mt.sons.append((0.0, musique_rythmee(s["accroche_s"], volume=0.28)))
     _questions(mt, l, h, ident, questions, s, 1, len(questions), pied="Le quiz complet est sur la chaîne !")
-    mt.plan(slides.ecran_titre_vertical(l, h, ident, f"Combien sur {len(questions)} ?",
-                                        f"Abonne-toi à {ident['nom']} pour un quiz chaque jour !"),
+    mt.plan(slides.ecran_titre_vertical(l, h, ident, "Ton prochain défi t'attend sur la chaîne !",
+                                        f"Abonne-toi à {ident['nom']} !"),
             s["fin_s"], son="gong")
     sortie = mt.exporter(dossier / f"short_{k + 1}.mp4")
     shutil.rmtree(mt.dossier)

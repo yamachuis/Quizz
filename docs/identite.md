@@ -44,3 +44,7 @@ Effets : zoom, secousse et flash à chaque impact, fond à rayons qui tourne, bo
 synthétisée (ou une musique libre de droits fournie via `musique_intro`). Aucune voix ElevenLabs utilisée.
 
 Aperçu : [intro_5s.mp4](apercu/intro_5s.mp4)
+
+## Fin des vidéos (30/11/2026)
+Seulement deux appels : « Clique ici pour ton prochain défi ! » et « Abonne-toi ! », avec le logo Cool Quiz et la
+mascotte sur le côté. Mode d'emploi YouTube (écran de fin cliquable et filigrane) : [youtube_ecran_de_fin.md](youtube_ecran_de_fin.md).

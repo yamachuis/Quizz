@@ -375,6 +375,65 @@ def ecran_titre(l, h, ident: dict, grand: str, petit: str, bandeau: str | None =
     return img
 
 
+# Zones de l'écran de fin YouTube (1920×1080) : à reproduire dans YouTube Studio > Écran de fin.
+ZONE_VIDEO_FIN = (690, 300, 1450, 728)        # élément « Vidéo » (16:9)
+ZONE_ABONNEMENT_FIN = (1680, 514, 150)        # élément « S'abonner » : centre x, centre y, rayon
+
+
+def fleche_vers(d, depart, arrivee, epaisseur=26):
+    (xa, ya), (xb, yb) = depart, arrivee
+    ang = math.atan2(yb - ya, xb - xa)
+    corps = (xb - math.cos(ang) * epaisseur * 1.6, yb - math.sin(ang) * epaisseur * 1.6)
+    d.line([depart, corps], fill=BLANC, width=epaisseur + 14)
+    d.line([depart, corps], fill=(230, 30, 40), width=epaisseur)
+    pointe = [(xb, yb),
+              (corps[0] + math.cos(ang + math.pi / 2) * epaisseur * 1.4, corps[1] + math.sin(ang + math.pi / 2) * epaisseur * 1.4),
+              (corps[0] + math.cos(ang - math.pi / 2) * epaisseur * 1.4, corps[1] + math.sin(ang - math.pi / 2) * epaisseur * 1.4)]
+    d.polygon(pointe, fill=(230, 30, 40), outline=BLANC, width=6)
+
+
+def ecran_fin(l, h, ident: dict) -> Image.Image:
+    """Écran de fin : logo Cool Quiz sur le côté, « Clique ici pour ton prochain défi ! » et « Abonne-toi ! ».
+    Les deux zones restent vides : YouTube y affiche la vidéo suivante et le bouton d'abonnement (cliquables)."""
+    img = fond(l, h, ident["clair"], ident["fonce"]).copy()
+    d = ImageDraw.Draw(img)
+    # colonne de gauche : logo + mascotte
+    logo(d, 320, 190, 120, ident["nom"], larg_max=540)
+    if mascotte(10) is not None:
+        hm = int(h * 0.68)
+        poser_mascotte(img, hm, 320 - mascotte(hm).width / 2, h * 0.98)
+    # prochain défi
+    x0, y0, x1, y1 = ZONE_VIDEO_FIN
+    texte_centre(d, "Clique ici pour ton prochain défi !", (x0 - 60, 60, x1 + 60, 250), 74, couleur=BLANC, contour=VIOLET)
+    d.rounded_rectangle((x0 - 14, y0 - 14, x1 + 14, y1 + 14), radius=34, fill=VIOLET)
+    d.rounded_rectangle((x0, y0, x1, y1), radius=24, fill=(255, 236, 214))
+    texte_centre(d, "Ton prochain défi", (x0 + 40, y0 + 40, x1 - 40, y1 - 40), 64, couleur=TEXTE_PALE)
+    fleche_vers(d, ((x0 + x1) / 2, 900), ((x0 + x1) / 2, y1 + 30))
+    texte_centre(d, "Clique !", (x0, 930, x1, 1040), 70, couleur=JAUNE, contour=VIOLET)
+    # abonnement
+    cx, cy, r = ZONE_ABONNEMENT_FIN
+    texte_centre(d, "Abonne-toi !", (cx - 220, 250, cx + 220, 340), 70, couleur=JAUNE, contour=VIOLET)
+    d.ellipse((cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14), fill=VIOLET)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 236, 214))
+    couronne(d, cx, cy - 10, r * 0.9)
+    fleche_vers(d, (cx, 900), (cx, cy + r + 30))
+    return img
+
+
+def filigrane(taille: int = 300) -> Image.Image:
+    """Filigrane YouTube (logo cliquable sur le côté des vidéos) : pastille orange, couronne, COOL / QUIZ."""
+    im = Image.new("RGBA", (taille, taille), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse((4, 4, taille - 4, taille - 4), fill=(242, 92, 5), outline=VIOLET, width=max(6, taille // 22))
+    d.ellipse((taille * 0.12, taille * 0.12, taille * 0.88, taille * 0.88), fill=(255, 176, 46))
+    couronne(d, taille / 2, taille * 0.27, taille * 0.34)
+    f = police(int(taille * 0.24))
+    ep = max(3, taille // 40)
+    d.text((taille / 2, taille * 0.52), "COOL", font=f, fill=BLANC, anchor="mm", stroke_width=ep, stroke_fill=VIOLET)
+    d.text((taille / 2, taille * 0.74), "QUIZ", font=f, fill=JAUNE, anchor="mm", stroke_width=ep, stroke_fill=VIOLET)
+    return im
+
+
 def ecran_titre_vertical(l, h, ident: dict, grand: str, petit: str) -> Image.Image:
     """Accroche et fin des shorts (9:16) : logo, message, mascotte en bas."""
     img = fond(l, h, ident["clair"], ident["fonce"]).copy()
