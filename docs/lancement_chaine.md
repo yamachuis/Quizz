@@ -25,7 +25,7 @@ Tout est prêt de notre côté ; ces étapes se font **avec ton compte Google** 
 
 ## 4. Publier la vidéo de lancement (jeudi 3 décembre)
 - Fichier : `out/culture_12min/video.mp4` (haute définition) — miniature : `out/culture_12min/miniature.png`
-- **Titre** : Quiz de culture générale : 36 questions pour tester ton niveau 👑
+- **Titre** : QUIZ CULTURE GÉNÉRALE 🧠 36 questions, du plus facile au plus difficile !
 - **Description** (à copier) :
 
 > 36 questions de culture générale en 3 niveaux : facile, moyen, difficile. Note ton score et écris-le en commentaire !
@@ -37,9 +37,16 @@ Tout est prêt de notre côté ; ces étapes se font **avec ton compte Google** 
 > 11:32 Fin
 >
 > 🎉 Un quiz personnalisé pour ton anniversaire ou ta soirée ? Écris-nous : coolquiz@gmail.com
+> Un quiz de culture générale en français pour tester tes connaissances seul, entre amis ou en famille.
 > #quiz #culturegenerale #quizfr
 
-- **Tags** : quiz, quiz culture générale, culture générale, quiz en famille, quiz français, test de connaissances
+- **Tags** : quiz culture générale, culture générale, quizz, quiz français, test de connaissances, quiz en famille,
+  quiz facile moyen difficile, quiz
+- Mots-clés choisis d'après vidIQ (France, 02/12/2026) : « culture générale » ≈ 58 700 recherches/mois (+45 %),
+  « quiz culture générale » ≈ 29 800, « quiz français » ≈ 29 700 (concurrence plus faible), « quizz » (orthographe très
+  utilisée en France) ≈ 551 000 (+32 %), « test de connaissances » ≈ 3 900 (concurrence faible).
+- **Ne jamais mettre le nom d'une autre chaîne dans les tags ou le titre** : c'est interdit par YouTube (métadonnées
+  trompeuses) et ça peut faire supprimer la vidéo.
 - **Écran de fin** : 2 éléments « Vidéo » sur les 2 carrés (voir `docs/youtube_ecran_de_fin.md`).
 - **Playlist** : créer « Quiz culture générale » et y ajouter la vidéo.
 - Après la mise en ligne : **commentaire épinglé** « Ton score sur 36 ? 👇 ».
