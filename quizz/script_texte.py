@@ -35,7 +35,8 @@ def script_markdown(titre: str, categorie: str, manches: list[dict], cfg: dict, 
     cat = cfg["categories"].get(categorie, {})
     par_q = v["lecture_s"] + v["compte_a_rebours_s"] + v["revelation_s"]
     total_q = sum(len(m["questions"]) for m in manches)
-    duree = duree_intro + len(manches) * v["transition_s"] + total_q * par_q + v["outro_s"]
+    pages = v.get("pages_niveaux", True)
+    duree = duree_intro + (len(manches) * v["transition_s"] if pages else 0) + total_q * par_q + v["outro_s"]
     nom = cfg["chaine"]["nom"]
     accroche = cat.get("accroche", "")
     lignes = [
@@ -50,6 +51,7 @@ def script_markdown(titre: str, categorie: str, manches: list[dict], cfg: dict, 
         f"- 🎙️ « Bienvenue sur {nom} ! »",
         "- 🎙️ « N'oublie pas de t'abonner pour de nouveaux quiz fun ! »",
         f"- 🎙️ « {accroche} On y va ! »",
+        "- À l'écran : badge rond Cool Quiz, couronne qui se pose, confettis, puis images des questions du quiz.",
         "",
     ]
     t = duree_intro
@@ -58,7 +60,11 @@ def script_markdown(titre: str, categorie: str, manches: list[dict], cfg: dict, 
         niveau = m.get("niveau")
         libelle = m.get("libelle", "")
         lignes += [f"## {mmss(t)} — Niveau {niveau} · {libelle} ({len(m['questions'])} questions)", ""]
-        t += v["transition_s"]
+        if pages:
+            t += v["transition_s"]
+        else:
+            annonce = {1: "Niveau facile !", 2: "On passe au niveau moyen !", 3: "Et maintenant, le niveau difficile !"}
+            lignes += [f"🎙️ « {annonce.get(niveau, f'Niveau {libelle} !')} » (annonce orale, pas de page)", ""]
         for q in m["questions"]:
             dit, reponse = voix_question(q)
             lignes.append(f"**{n}. [{mmss(t)}]** 🎙️ « {dit} »")

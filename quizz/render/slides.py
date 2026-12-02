@@ -476,17 +476,19 @@ def ecran_fin(l, h, ident: dict) -> Image.Image:
     return img
 
 
-def filigrane(taille: int = 300) -> Image.Image:
-    """Filigrane YouTube (logo cliquable sur le côté des vidéos) : pastille orange, couronne, COOL / QUIZ."""
+def filigrane(taille: int = 300, avec_couronne: bool = True) -> Image.Image:
+    """Badge rond de la marque (filigrane YouTube et logo de l'intro) : pastille orange, COOL / QUIZ, couronne."""
     im = Image.new("RGBA", (taille, taille), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.ellipse((4, 4, taille - 4, taille - 4), fill=(242, 92, 5), outline=VIOLET, width=max(6, taille // 22))
     d.ellipse((taille * 0.12, taille * 0.12, taille * 0.88, taille * 0.88), fill=(255, 176, 46))
-    couronne(d, taille / 2, taille * 0.27, taille * 0.34)
     f = police(int(taille * 0.24))
     ep = max(3, taille // 40)
-    d.text((taille / 2, taille * 0.52), "COOL", font=f, fill=BLANC, anchor="mm", stroke_width=ep, stroke_fill=VIOLET)
-    d.text((taille / 2, taille * 0.74), "QUIZ", font=f, fill=JAUNE, anchor="mm", stroke_width=ep, stroke_fill=VIOLET)
+    y1, y2 = (0.52, 0.74) if avec_couronne else (0.41, 0.63)
+    if avec_couronne:
+        couronne(d, taille / 2, taille * 0.27, taille * 0.34)
+    d.text((taille / 2, taille * y1), "COOL", font=f, fill=BLANC, anchor="mm", stroke_width=ep, stroke_fill=VIOLET)
+    d.text((taille / 2, taille * y2), "QUIZ", font=f, fill=JAUNE, anchor="mm", stroke_width=ep, stroke_fill=VIOLET)
     return im
 
 
@@ -505,13 +507,13 @@ def ecran_titre_vertical(l, h, ident: dict, grand: str, petit: str) -> Image.Ima
     return img
 
 
-def miniature(ident: dict, accroche: list[str], q_vedette: dict, emojis: list[str]) -> Image.Image:
+def miniature(ident: dict, accroche: list[str], q_vedette: dict, emojis: list[str], nb_questions: int = 30) -> Image.Image:
     """Miniature 1280×720 : bandeau rouge, fond orange, élément central lisible."""
     l, h = 1280, 720
     img = fond(l, h, ident["clair"], ident["fonce"]).copy()
     d = ImageDraw.Draw(img)
-    d.rectangle((0, 0, l, 160), fill=(230, 30, 40))
-    d.rectangle((0, 150, l, 165), fill=(170, 15, 25))
+    d.rectangle((0, 0, l, 160), fill=VIOLET)            # bandeau violet de la marque (pas de bandeau rouge)
+    d.rectangle((0, 150, l, 165), fill=(45, 18, 72))
     blanc, jaune = (" ".join(accroche[:-1]) + " ") if len(accroche) > 1 else "", accroche[-1]
     for t in range(130, 40, -4):
         f = police(t)
@@ -519,9 +521,9 @@ def miniature(ident: dict, accroche: list[str], q_vedette: dict, emojis: list[st
             break
     x = (l - d.textlength(blanc + jaune, font=f)) / 2
     ep = max(3, t // 14)
-    d.text((x, 80), blanc, font=f, fill=BLANC, anchor="lm", stroke_width=ep, stroke_fill=(120, 10, 20))
-    d.text((x + d.textlength(blanc, font=f), 80), jaune, font=f, fill=(255, 235, 0), anchor="lm",
-           stroke_width=ep, stroke_fill=(120, 10, 20))
+    d.text((x, 80), blanc, font=f, fill=BLANC, anchor="lm", stroke_width=ep, stroke_fill=ENCRE)
+    d.text((x + d.textlength(blanc, font=f), 80), jaune, font=f, fill=JAUNE, anchor="lm",
+           stroke_width=ep, stroke_fill=ENCRE)
     a_mascotte = mascotte(10) is not None
     if q_vedette.get("type") == "rebus":
         n = len(q_vedette["elements"])
@@ -552,12 +554,13 @@ def miniature(ident: dict, accroche: list[str], q_vedette: dict, emojis: list[st
             e = emoji(car, int(t * 0.68))
             img.paste(e, (int(x0 + (t - e.width) / 2), int(250 + (t - e.height) / 2)), e)
         pilule(d, (c0 - 250, 545, c0 + 250, 640), (230, 30, 40), BLANC, 6)
-        d.text((c0, 592), "30 QUESTIONS", font=police(58), fill=BLANC, anchor="mm")
+        d.text((c0, 592), f"{nb_questions} QUESTIONS", font=police(58), fill=BLANC, anchor="mm")
     if a_mascotte:
         hm = 285 if q_vedette.get("type") == "mot_cache" else 520
         poser_mascotte(img, hm, l - mascotte(hm).width - 15, h - 5)
     else:
-        logo(d, l - 170, h - 50, 52, ident["nom"])
+        b = filigrane(190)  # badge rond Cool Quiz en bas à droite
+        img.paste(b, (l - b.width - 18, h - b.height - 14), b)
     return img
 
 

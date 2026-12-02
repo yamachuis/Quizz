@@ -228,18 +228,12 @@ def couper_accroche(texte: str) -> tuple[str, str]:
 
 
 def sous_titre(img: Image.Image, texte: str, progres: float = 1.0) -> None:
-    """Bandeau de sous-titres en bas de l'écran (texte dit par la voix off)."""
+    """Sous-titres (texte de la voix off) : texte jaune à contour violet, sans bandeau (style propre à Cool Quiz)."""
     if progres <= 0 or not texte:
         return
     l, h = img.size
-    f = S.police(int(h * 0.042), 600)
-    d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    larg = d.textlength(texte, font=f) + 70
-    calque = Image.new("RGBA", (int(larg), int(f.size * 1.7)), (0, 0, 0, 0))
-    dc = ImageDraw.Draw(calque)
-    dc.rounded_rectangle((0, 0, calque.width - 1, calque.height - 1), radius=14, fill=(25, 15, 50, 205))
-    dc.text((calque.width / 2, calque.height / 2), texte, font=f, fill=S.BLANC, anchor="mm")
-    coller_centre(img, calque, l / 2, h * 0.88, 0.85 + 0.15 * doux(progres))
+    calque = calque_mot(texte, int(h * 0.045), S.JAUNE)
+    coller_centre(img, calque, l / 2, h * 0.9, 0.85 + 0.15 * doux(progres))
 
 
 @lru_cache(maxsize=32)
@@ -250,6 +244,38 @@ def tuile_emoji(car: str, taille: int) -> Image.Image:
     e = S.emoji(car, int(taille * 0.66))
     im.paste(e, (int(8 + (taille - e.width) / 2), int(8 + (taille - e.height) / 2)), e)
     return im
+
+
+_GRILLE_INTRO = {}
+
+
+def fond_intro(l: int, h: int, t: float) -> Image.Image:
+    """Fond de la scène logo, propre à Cool Quiz : orange de la marque à larges rayures diagonales qui défilent."""
+    if (l, h) not in _GRILLE_INTRO:
+        y, x = np.mgrid[0:h, 0:l].astype(np.float32)
+        r = np.clip(np.hypot(x - l / 2, y - h / 2) / math.hypot(l / 2, h / 2), 0, 1)[..., None]
+        a, b = np.array((255, 176, 46), np.float32), np.array((242, 92, 5), np.float32)
+        _GRILLE_INTRO[(l, h)] = (x + y, a + (b - a) * r)
+    diag, base = _GRILLE_INTRO[(l, h)]
+    claire = base + (255 - base) * 0.18
+    masque = (np.floor((diag - t * 500) / 140) % 2 == 0)[..., None]
+    return Image.fromarray(np.where(masque, claire, base).clip(0, 255).astype(np.uint8)).convert("RGBA")
+
+
+def confettis(d: ImageDraw.ImageDraw, l: int, h: int, u: float, graine: int = 5) -> None:
+    if u <= 0:
+        return
+    rng = np.random.default_rng(graine)
+    couleurs = [S.JAUNE, S.BLANC, (233, 30, 99), (30, 120, 230), (34, 170, 70), S.VIOLET]
+    for k in range(70):
+        x0, vx, vy = rng.uniform(0.3, 0.7) * l, rng.uniform(-900, 900), rng.uniform(-1300, -500)
+        x = x0 + vx * u
+        y = h * 0.45 + vy * u + 1600 * u * u
+        taille = rng.uniform(10, 22)
+        ang = u * rng.uniform(5, 15) + k
+        dx, dy = math.cos(ang) * taille, math.sin(ang) * taille * 0.5
+        d.polygon([(x - dx, y - dy), (x + dy, y - dx * 0.5), (x + dx, y + dy), (x - dy, y + dx * 0.5)],
+                  fill=couleurs[k % len(couleurs)])
 
 
 POSITIONS_ILLUSTRATIONS = [(0.07, 0.15), (0.93, 0.15), (0.07, 0.84), (0.93, 0.84), (0.3, 0.11), (0.7, 0.11),
@@ -272,6 +298,7 @@ def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0,
     x0 = (l - total) / 2
     cy = h * 0.45
     cxa, cxc, cxb = x0 + ca.width / 2, x0 + ca.width + ecart + lc / 2, x0 + total - cb.width / 2
+    badge = S.filigrane(int(h * 0.6), avec_couronne=False)
     oublie = calque_mot("N'OUBLIE PAS DE", int(h * 0.08), S.BLANC)
     abonner = calque_mot("T'ABONNER !", int(h * 0.15), S.JAUNE)
     debut_acc, fin_acc = couper_accroche(accroche)
@@ -283,19 +310,21 @@ def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0,
         t = i / fps
         img = fond_tournant(l, h, ident, angle=t * 16)
         d = ImageDraw.Draw(img)
-        if t < tB:  # A. COOL 👑 QUIZ + « Bienvenue sur Cool Quiz ! »
-            p = rebond(phase(t, 0.1 * e, 0.4 * e), k=2.2)
-            coller_centre(img, ca, -ca.width / 2 + (cxa + ca.width / 2) * p, cy)
-            coller_centre(img, cb, l + cb.width / 2 + (cxb - l - cb.width / 2) * p, cy)
-            if t >= 0.35 * e:  # gimmick : la couronne surgit en tournant, puis refait un tour « bling »
-                pc = rebond(phase(t, 0.35 * e, 0.65 * e), k=2.8)
-                angle = 1080 * doux(phase(t, 0.35 * e, 0.95 * e)) + 360 * doux(phase(t, 1.2 * e, 1.5 * e))
-                etincelles(d, cxc, cy, tc * 0.75, phase(t, 0.6 * e, 0.85 * e))
-                coller_centre(img, couronne_tournante(tc, angle), cxc, cy + math.sin(t * 6) * h * 0.008, pc)
+        if t < tB:  # A. Badge rond Cool Quiz + couronne qui se pose + confettis (identité propre)
+            img = fond_intro(l, h, t)
+            d = ImageDraw.Draw(img)
+            pb = rebond(phase(t, 0.05 * e, 0.45 * e), k=2.0)
+            coller_centre(img, badge, l / 2, h * 0.47 + math.sin(t * 4) * h * 0.006, pb, -200 * (1 - doux(phase(t, 0.05 * e, 0.45 * e))))
+            if t >= 0.4 * e:  # gimmick : la couronne tombe en tournant et se pose sur le badge
+                pc = doux(phase(t, 0.4 * e, 0.75 * e))
+                angle = 900 * pc + 360 * doux(phase(t, 1.15 * e, 1.45 * e))
+                yc = -h * 0.2 + (h * 0.47 - badge.height * 0.5 + h * 0.02 + h * 0.2) * rebond(phase(t, 0.4 * e, 0.75 * e), k=1.4)
+                coller_centre(img, couronne_tournante(int(h * 0.26), angle), l / 2, yc)
+            confettis(d, l, h, t - 0.72 * e)
             for k, car in enumerate((illustrations or [])[:4]):  # aperçu du quiz dès le début
-                x, y = [(0.09, 0.15), (0.91, 0.15), (0.09, 0.78), (0.91, 0.78)][k]
+                x, y = [(0.12, 0.2), (0.88, 0.2), (0.12, 0.74), (0.88, 0.74)][k]
                 p_i = rebond(phase(t, 0.5 * e + k * 0.08, 0.75 * e + k * 0.08), k=2.4)
-                coller_centre(img, tuile_emoji(car, int(h * 0.16)), x * l, y * h + math.sin(t * 4 + k) * 8,
+                coller_centre(img, tuile_emoji(car, int(h * 0.17)), x * l, y * h + math.sin(t * 4 + k) * 8,
                               p_i, math.sin(t * 3 + k) * 8)
             sous_titre(img, f"Bienvenue sur {ident['nom']} !", phase(t, 0.2 * e, 0.4 * e))
         elif t < tC:  # B. N'oublie pas de t'abonner (bouton + flèche vers le bas)
@@ -330,9 +359,9 @@ def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0,
                 coller_centre(img, go, l / 2, h * 0.52, rebond(phase(g, 0, 0.22 * e), k=2.6))
                 coller_centre(img, couronne_tournante(int(h * 0.22), 360 * doux(phase(g, 0.1 * e, 0.5 * e))),
                               l / 2, h * 0.52 - go.height * 0.72, rebond(phase(g, 0.05 * e, 0.3 * e), k=2.4))
-        impacts = [0.4 * e, 0.65 * e, tB, tB + 0.35 * e, tC, tC + 0.42 * e, tGo]
+        impacts = [0.45 * e, 0.75 * e, tB, tB + 0.35 * e, tC, tC + 0.42 * e, tGo]
         images.append(camera(img, *impact(t, impacts, 0.9)))
-    sons = [(0.0, "whoosh"), (0.38 * e, "pop"), (0.62 * e, "bling"), (1.2 * e, "bling"), (tB, "whoosh"),
+    sons = [(0.0, "whoosh"), (0.42 * e, "pop"), (0.74 * e, "bling"), (1.15 * e, "bling"), (tB, "whoosh"),
             (tB + 0.33 * e, "pop"), (tB + 1.1 * e, "clic"), (tB + 1.15 * e, "cloche"), (tC, "whoosh"),
             (tC + 0.4 * e, "pop"), (tGo, "gong"), (tGo + 0.1 * e, "bling")]
     return images, sons

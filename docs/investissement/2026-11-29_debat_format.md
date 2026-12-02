@@ -233,3 +233,5 @@ recommande Creator. La voix n'est pas encore branchée dans le moteur de rendu :
 | 02/12/2026 | Vidéo complète de 12 min : 36 questions et réponses | 3 276 |
 | | **Total** | **3 774** |
 Mesure réelle : une vidéo de 36 questions avec la voix complète ≈ 3 800 crédits (intro et fin comprises).
+| 02/12/2026 | Annonces orales des niveaux (3 phrases réutilisables) | 101 |
+| | **Nouveau total** | **3 875** |

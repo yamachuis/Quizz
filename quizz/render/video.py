@@ -210,6 +210,7 @@ def rendre_episode(ep: Episode, cfg: dict, dossier: Path) -> dict:
     vedette = ep.script["shorts"][0][0] if ep.script.get("shorts") else ep.script["manches"][0]["questions"][0]
     emojis = [q["emoji"] for q in ep.script["manches"][0]["questions"] if q.get("emoji")][:3]
     ident_mini = dict(identite(cfg, ep.categorie), transparent=False)
-    slides.miniature(ident_mini, cfg["categories"][ep.categorie]["miniature"], vedette, emojis).save(mini)
+    total = sum(len(m["questions"]) for m in ep.script["manches"])
+    slides.miniature(ident_mini, cfg["categories"][ep.categorie]["miniature"], vedette, emojis, total).save(mini)
     shorts = [rendre_short(ep, cfg, dossier, k) for k in range(len(ep.script.get("shorts", [])))]
     return {"video": rendre_video(ep, cfg, dossier), "shorts": shorts, "miniature": mini}
