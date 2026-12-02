@@ -45,7 +45,7 @@ video:
     nom: "Hugo – Punchy French Creator"
     voice_id: "3Tp5mYhT9wrfnry9pzvV"
     modele: eleven_flash_v2_5   # ≈ 1,3 crédit par caractère avec cette voix (mesuré le 02/12/2026)
-    vitesse_intro: 1.15         # l'intro est légèrement accélérée pour rester courte
+    vitesse_intro: 1.0          # vitesse naturelle (l'accélération rendait la voix saccadée, 02/12/2026)
   style_musique: electro  # pop, electro, trap ou chiptune (voir quizz/render/musique.py)
   transition_s: 4
   lecture_s: 5            # temps de lecture / voix off

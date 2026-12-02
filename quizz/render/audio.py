@@ -108,7 +108,12 @@ def charger_segment(chemin: str, debut: float, fin: float, tempo: float = 1.0, g
     brut = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{debut:.3f}", "-to", f"{fin:.3f}", "-i", str(chemin),
                            "-af", filtre, "-ac", "1", "-ar", str(TAUX), "-f", "s16le", "-"],
                           capture_output=True, check=True).stdout
-    return np.frombuffer(brut, dtype="<i2").astype(float) / 32768 * gain
+    son = np.frombuffer(brut, dtype="<i2").astype(float) / 32768 * gain
+    fondu = min(len(son) // 4, int(TAUX * 0.03))  # raccords adoucis : pas de coupure sèche
+    if fondu > 0:
+        son[:fondu] *= np.linspace(0, 1, fondu)
+        son[-fondu:] *= np.linspace(1, 0, fondu)
+    return son
 
 
 def ecrire_piste(evenements: list[tuple[float, object]], duree: float, chemin: Path) -> None:

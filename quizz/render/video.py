@@ -122,8 +122,8 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
         voix = o.get("voix") or {}
         if voix.get("intro"):  # intro calée sur les trois phrases de la voix off
             a, b, c = voix["intro"]
-            tB = len(a) / 44100 + 0.1
-            tC = tB + len(b) / 44100 + 0.1
+            tB = len(a) / 44100 + 0.08  # phrases enchaînées sans blanc
+            tC = tB + len(b) / 44100 + 0.08
             tGo = tC + voix.get("on_y_va", len(c) / 44100 * 0.75)
             duree_intro = tC + len(c) / 44100 + 0.45
             for t_voix, morceau in ((0.05, a), (tB, b), (tC, c)):
@@ -132,7 +132,7 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
         else:
             mt.sequence(*anim.intro_courte(l, h, ident, accroche, v.get("intro_s", 5), 30))
     musique_fichier = charger_musique(v.get("musique_intro", ""), mt.t - debut)
-    volume_intro = 0.22 if (o.get("voix") or {}).get("intro") else 0.32  # musique plus douce sous la voix
+    volume_intro = 0.16 if (o.get("voix") or {}).get("intro") else 0.32  # musique plus douce sous la voix
     mt.sons.append((debut, musique_fichier if musique_fichier is not None
                     else musique(style_musique(cfg, ep.categorie, o), mt.t - debut, volume_intro)))
     n = 1
