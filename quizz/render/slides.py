@@ -559,8 +559,8 @@ def miniature(ident: dict, accroche: list[str], q_vedette: dict, emojis: list[st
         hm = 285 if q_vedette.get("type") == "mot_cache" else 520
         poser_mascotte(img, hm, l - mascotte(hm).width - 15, h - 5)
     else:
-        b = filigrane(190)  # badge rond Cool Quiz en bas à droite
-        img.paste(b, (l - b.width - 18, h - b.height - 14), b)
+        b = filigrane(190)  # badge rond en bas à GAUCHE : YouTube affiche la durée de la vidéo en bas à droite
+        img.paste(b, (18, h - b.height - 14), b)
     return img
 
 

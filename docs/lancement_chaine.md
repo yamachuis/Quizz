@@ -24,7 +24,8 @@ Tout est prêt de notre côté ; ces étapes se font **avec ton compte Google** 
 - Catégorie : **Divertissement**. Langue : **français**. Commentaires : **activés**.
 
 ## 4. Publier la vidéo de lancement (jeudi 3 décembre)
-- Fichier : `out/culture_12min/video.mp4` (haute définition) — miniature : `out/culture_12min/miniature.png`
+- Fichier : `out/culture_12min/video.mp4` (haute définition) — miniature : `out/culture_12min/miniature_youtube.jpg`
+  (1280 × 720, moins de 2 Mo).
 - **Titre** : QUIZ CULTURE GÉNÉRALE 🧠 36 questions, du plus facile au plus difficile !
 - **Description** (à copier) :
 
@@ -38,7 +39,7 @@ Tout est prêt de notre côté ; ces étapes se font **avec ton compte Google** 
 >
 > 🎉 Un quiz personnalisé pour ton anniversaire ou ta soirée ? Écris-nous : coolquiz@gmail.com
 > Un quiz de culture générale en français pour tester tes connaissances seul, entre amis ou en famille.
-> #quiz #culturegenerale #quizfr
+> #quiz #culturegenerale #quizfr #quizz #testdeconnaissances #quizenfamille
 
 - **Tags** : quiz culture générale, culture générale, quizz, quiz français, test de connaissances, quiz en famille,
   quiz facile moyen difficile, quiz
@@ -47,6 +48,11 @@ Tout est prêt de notre côté ; ces étapes se font **avec ton compte Google** 
   utilisée en France) ≈ 551 000 (+32 %), « test de connaissances » ≈ 3 900 (concurrence faible).
 - **Ne jamais mettre le nom d'une autre chaîne dans les tags ou le titre** : c'est interdit par YouTube (métadonnées
   trompeuses) et ça peut faire supprimer la vidéo.
+- **Hashtags** : à la toute fin de la description. Les 3 premiers (#quiz #culturegenerale #quizfr) s'affichent
+  au-dessus du titre ; ne pas dépasser 15 hashtags (au-delà, YouTube les ignore tous) ; jamais le nom d'une autre chaîne.
+- **Miniature** : pendant la mise en ligne, étape « Détails » → rubrique **Miniature** → « Importer une miniature »
+  (il faut que la chaîne soit validée par téléphone). Le badge est en bas à gauche, car YouTube affiche la durée de
+  la vidéo en bas à droite.
 - **Écran de fin** : 2 éléments « Vidéo » sur les 2 carrés (voir `docs/youtube_ecran_de_fin.md`).
 - **Playlist** : créer « Quiz culture générale » et y ajouter la vidéo.
 - Après la mise en ligne : **commentaire épinglé** « Ton score sur 36 ? 👇 ».
