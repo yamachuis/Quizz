@@ -64,6 +64,10 @@ def main() -> None:
     ps = sub.add_parser("etat", help="stock, calendrier et autonomie de la banque")
     ps.add_argument("--jour", type=date.fromisoformat, default=date.today())
     sub.add_parser("rapport", help="analyse des statistiques (agent 5)")
+    pt = sub.add_parser("script", help="script lisible d'un épisode (relecture avant fabrication)")
+    pt.add_argument("--episode", help="identifiant d'un épisode planifié (sinon toute la banque d'une catégorie)")
+    pt.add_argument("--categorie", default="culture_generale")
+    pt.add_argument("--sortie", type=Path, default=None)
     pq = sub.add_parser("perso", help="fabrique un quiz vidéo personnalisé à partir d'une commande YAML")
     pq.add_argument("commande", type=Path)
     pb = sub.add_parser("banc-essai", help="test de cadence : N épisodes fabriqués d'affilée")
@@ -82,6 +86,26 @@ def main() -> None:
         print(orch.etat(a.jour))
     elif a.cmd == "rapport":
         print(AgentCroissance().rapport(store))
+    elif a.cmd == "script":
+        from .script_texte import script_markdown
+        if a.episode:
+            ep = store.episode(a.episode)
+            if not ep.script:
+                raise SystemExit("Cet épisode n'a pas encore de script : lancer d'abord « executer ».")
+            titre, categorie, manches = ep.titre, ep.categorie, ep.script["manches"]
+        else:  # toute la banque de la catégorie, classée par niveau (relecture des questions)
+            banque = store.banque([a.categorie])
+            libelles = store.config["video"]["libelles_niveaux"]
+            manches = [{"niveau": n, "libelle": libelles[n - 1],
+                        "questions": [q for q in banque if q["niveau"] == n]} for n in (1, 2, 3)]
+            titre, categorie = f"Toute la banque « {a.categorie} »", a.categorie
+        texte = script_markdown(titre, categorie, manches, store.config)
+        if a.sortie:
+            a.sortie.parent.mkdir(parents=True, exist_ok=True)
+            a.sortie.write_text(texte, encoding="utf-8")
+            print(f"Script écrit : {a.sortie}")
+        else:
+            print(texte)
     elif a.cmd == "perso":
         from .perso import fabriquer
         video, pb_perso = fabriquer(a.commande, store.config, store.sortie / "perso")
