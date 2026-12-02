@@ -28,6 +28,8 @@ class AgentPublication(Agent):
             f"{ep.titre}\n\n30 questions en 3 niveaux : Facile, Moyen, Difficile.\n"
             "Note ton score et écris-le en commentaire !\n\n"
             "00:00 Introduction\n" + self._chapitres(ep, cfg)
+            + (f"\n\n🎉 Un quiz personnalisé pour ton anniversaire ou ta soirée ? Écris-nous : {cfg['chaine']['contact']}"
+               if cfg["chaine"].get("contact") else "")
         )
         manifeste = {
             "youtube_video": {

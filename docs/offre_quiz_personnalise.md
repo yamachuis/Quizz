@@ -3,6 +3,8 @@
 Décision de l'investisseur le 29/11/2026 : lancer l'offre, prix de départ **25 €**.
 Objectif du co-investisseur : **1 vente par semaine** en moyenne (≈ 300 € à 3 mois).
 
+**Contact pour les commandes : coolquiz@gmail.com**
+
 ## Le produit
 Une vidéo de quiz aux couleurs de Cool Quiz, faite sur mesure : titre au nom de la personne, questions du
 client, photos possibles, chrono, révélation des réponses avec un petit mot, et musique de jeu. À projeter
@@ -42,8 +44,8 @@ Vidéo d'exemple à montrer aux clients : [exemple_quiz_personnalise.mp4](apercu
 ## Où vendre (sans budget publicitaire au départ)
 - Groupes Facebook locaux et groupes de parents, avec une vidéo d'exemple.
 - Plateformes de services entre particuliers (ComeUp, par exemple).
-- Lien en description de chaque vidéo et de chaque short de la chaîne, et dans la conclusion des vidéos
-  (le champ `contact` de `config/chaine.yaml`).
+- Adresse coolquiz@gmail.com en description de chaque vidéo de la chaîne et à la fin de chaque quiz personnalisé
+  (champ `contact` de `config/chaine.yaml`).
 - Bouche-à-oreille : chaque quiz diffusé pendant une fête montre la marque Cool Quiz à tous les invités.
 
 ## Points d'attention
