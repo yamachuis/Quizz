@@ -12,3 +12,8 @@ Faire grandir la chaîne : abonnés, heures de visionnage, fidélité, puis reve
 ## Indicateurs suivis chaque semaine
 Abonnés gagnés, heures de visionnage publiques (vidéos longues + lives archivés), vues par jour, durée moyenne
 regardée (%), taux de clic des miniatures, vues des shorts, commentaires.
+
+## Validation de la rareté des questions (règle du 02/12/2026)
+Avant qu'un épisode soit validé, Grow vérifie que ses questions ne sont pas celles que tous les concurrents posent :
+note de rareté 1 (classique) / 2 (connue) / 3 (rare), au plus 20 % de classiques, réponses contestées retirées.
+Détail : `docs/investissement/2026-12-02_grow_rarete.md`.

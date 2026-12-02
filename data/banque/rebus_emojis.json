@@ -15,7 +15,8 @@
    ],
    "reponse_texte": "Noël",
    "explication": "Le père Noël et le sapin.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 1
   },
   {
    "id": "re-0002",
@@ -29,7 +30,8 @@
    ],
    "reponse_texte": "Pâques",
    "explication": "Les œufs et le lapin de Pâques.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 1
   },
   {
    "id": "re-0003",
@@ -43,7 +45,8 @@
    ],
    "reponse_texte": "Cinéma",
    "explication": "Pop-corn et clap de tournage.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 1
   },
   {
    "id": "re-0004",
@@ -57,7 +60,8 @@
    ],
    "reponse_texte": "Hot-dog",
    "explication": "Hot (chaud) + dog (chien) !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0005",
@@ -71,7 +75,8 @@
    ],
    "reponse_texte": "Football",
    "explication": "Le pied et le ballon.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 1
   },
   {
    "id": "re-0006",
@@ -85,7 +90,8 @@
    ],
    "reponse_texte": "Anniversaire",
    "explication": "Gâteau et fête.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0007",
@@ -99,7 +105,8 @@
    ],
    "reponse_texte": "Étoile de mer",
    "explication": "Une étoile… qui vit dans la mer.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0008",
@@ -113,7 +120,8 @@
    ],
    "reponse_texte": "Ruche",
    "explication": "La maison des abeilles.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0009",
@@ -127,7 +135,8 @@
    ],
    "reponse_texte": "Mariage",
    "explication": "La bague et la mariée.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0010",
@@ -141,7 +150,8 @@
    ],
    "reponse_texte": "Voyage",
    "explication": "L'avion et la valise.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0011",
@@ -155,7 +165,8 @@
    ],
    "reponse_texte": "Lune de miel",
    "explication": "Lune + miel.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0012",
@@ -169,7 +180,8 @@
    ],
    "reponse_texte": "Fruit du dragon",
    "explication": "Dragon + fruit.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0013",
@@ -183,7 +195,8 @@
    ],
    "reponse_texte": "Tour du monde",
    "explication": "Faire le tour de la Terre.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0014",
@@ -197,7 +210,8 @@
    ],
    "reponse_texte": "Pompier",
    "explication": "Le feu et le camion de pompiers.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0015",
@@ -211,7 +225,8 @@
    ],
    "reponse_texte": "Glacier",
    "explication": "Glace + montagne.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0016",
@@ -225,7 +240,8 @@
    ],
    "reponse_texte": "Œuf en chocolat",
    "explication": "Chocolat + œuf.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0017",
@@ -239,7 +255,8 @@
    ],
    "reponse_texte": "Aquarium",
    "explication": "La maison des poissons.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0018",
@@ -253,7 +270,8 @@
    ],
    "reponse_texte": "Éruption",
    "explication": "Le volcan crache du feu.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0019",
@@ -268,7 +286,8 @@
    ],
    "reponse_texte": "Orchestre",
    "explication": "Plein d'instruments ensemble.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0020",
@@ -282,7 +301,8 @@
    ],
    "reponse_texte": "Arc-en-ciel",
    "explication": "Pluie + soleil.",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0021",
@@ -297,7 +317,8 @@
    ],
    "reponse_texte": "Pomme de pin",
    "explication": "Pomme + de (2) + pain = pomme de pin !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0022",
@@ -311,7 +332,8 @@
    ],
    "reponse_texte": "Merci",
    "explication": "Mer + six = merci !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0023",
@@ -325,7 +347,8 @@
    ],
    "reponse_texte": "Château",
    "explication": "Chat + eau = château !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 1
   },
   {
    "id": "re-0024",
@@ -339,7 +362,8 @@
    ],
    "reponse_texte": "Versailles",
    "explication": "Ver + ail = Versailles !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0025",
@@ -353,7 +377,8 @@
    ],
    "reponse_texte": "Lyon",
    "explication": "Lit + on = Lyon !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0026",
@@ -367,7 +392,8 @@
    ],
    "reponse_texte": "Rideau",
    "explication": "Riz + do = rideau !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0027",
@@ -381,7 +407,8 @@
    ],
    "reponse_texte": "Paris",
    "explication": "Pas + riz = Paris !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 1
   },
   {
    "id": "re-0028",
@@ -395,7 +422,8 @@
    ],
    "reponse_texte": "Souris",
    "explication": "Sou + riz = souris !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0029",
@@ -409,7 +437,8 @@
    ],
    "reponse_texte": "Chapeau",
    "explication": "Chat + pot = chapeau !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "re-0030",
@@ -423,7 +452,8 @@
    ],
    "reponse_texte": "Bateau",
    "explication": "Bas + tôt = bateau !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   }
  ]
 }

@@ -119,7 +119,8 @@ class Orchestrateur:
 
     # --- portes qualité ---------------------------------------------------
     def _porte_script(self, ep: Episode) -> list[str]:
-        return qualite.controler_script(ep.script, self.cfg, self.store.questions_utilisees(sauf=ep.id))
+        notes = {q["id"]: q.get("rarete", 2) for q in self.store.banque()}
+        return qualite.controler_script(ep.script, self.cfg, self.store.questions_utilisees(sauf=ep.id), notes)
 
     def _porte_media(self, ep: Episode) -> list[str]:
         v, s = self.cfg["video"], self.cfg["short"]

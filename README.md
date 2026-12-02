@@ -15,6 +15,7 @@ Orchestrateur et circuit de production automatisé : **2 vidéos de quiz de 10 m
 - [Risque de ressemblance avec une autre chaîne](docs/investissement/2026-12-02_risque_ressemblance.md)
 - Rôles des agents : [co-investisseur](agents/co_investisseur.md), [Scout](agents/scout.md), [Grow](agents/grow.md)
 - [Grow : plan de croissance sur 2 mois](docs/investissement/2026-12-02_grow_plan_2_mois.md)
+- [Grow : vérification de la rareté des questions](docs/investissement/2026-12-02_grow_rarete.md)
 
 ## Démarrage
 ```bash

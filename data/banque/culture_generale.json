@@ -18,7 +18,8 @@
    "explication": "Canberra a été choisie comme compromis entre Sydney et Melbourne.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🦘"
+   "emoji": "🦘",
+   "rarete": 1
   },
   {
    "id": "cg-0002",
@@ -35,7 +36,8 @@
    "explication": "Les araignées sont des arachnides : elles ont 8 pattes.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🕷"
+   "emoji": "🕷",
+   "rarete": 1
   },
   {
    "id": "cg-0003",
@@ -52,7 +54,8 @@
    "explication": "L'oxyde de fer de son sol donne à Mars sa couleur rouge.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🔴"
+   "emoji": "🔴",
+   "rarete": 1
   },
   {
    "id": "cg-0004",
@@ -69,7 +72,8 @@
    "explication": "Le Pacifique couvre environ un tiers de la surface de la Terre.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🌊"
+   "emoji": "🌊",
+   "rarete": 1
   },
   {
    "id": "cg-0005",
@@ -86,7 +90,8 @@
    "explication": "Hexa vient du grec et signifie six.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🐝"
+   "emoji": "🐝",
+   "rarete": 1
   },
   {
    "id": "cg-0006",
@@ -103,7 +108,8 @@
    "explication": "Bleu + jaune = vert.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🎨"
+   "emoji": "🎨",
+   "rarete": 1
   },
   {
    "id": "cg-0007",
@@ -120,7 +126,8 @@
    "explication": "Un éléphant d'Afrique mâle peut dépasser 6 tonnes.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "⚖"
+   "emoji": "⚖",
+   "rarete": 1
   },
   {
    "id": "cg-0008",
@@ -137,7 +144,8 @@
    "explication": "Neil Armstrong a posé le pied sur la Lune le 21 juillet 1969 (heure de Paris).",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🌕"
+   "emoji": "🌕",
+   "rarete": 1
   },
   {
    "id": "cg-0009",
@@ -154,7 +162,8 @@
    "explication": "Le 29 février ajoute un jour tous les quatre ans environ.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "📅"
+   "emoji": "📅",
+   "rarete": 1
   },
   {
    "id": "cg-0010",
@@ -171,7 +180,8 @@
    "explication": "Deux atomes d'hydrogène et un atome d'oxygène.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "💧"
+   "emoji": "💧",
+   "rarete": 1
   },
   {
    "id": "cg-0011",
@@ -188,7 +198,8 @@
    "explication": "Le Brésil est une ancienne colonie portugaise.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "💬"
+   "emoji": "💬",
+   "rarete": 1
   },
   {
    "id": "cg-0012",
@@ -205,7 +216,8 @@
    "explication": "La péninsule italienne ressemble à une botte.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "👢"
+   "emoji": "👢",
+   "rarete": 1
   },
   {
    "id": "cg-0013",
@@ -222,7 +234,8 @@
    "explication": "Dix joueurs de champ et un gardien.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "⚽"
+   "emoji": "⚽",
+   "rarete": 1
   },
   {
    "id": "cg-0014",
@@ -239,7 +252,8 @@
    "explication": "Léonard de Vinci l'a peinte au début du XVIe siècle.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🖼"
+   "emoji": "🖼",
+   "rarete": 1
   },
   {
    "id": "cg-0015",
@@ -256,7 +270,8 @@
    "explication": "La Loire mesure environ 1 000 km.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🏞"
+   "emoji": "🏞",
+   "rarete": 1
   },
   {
    "id": "cg-0016",
@@ -273,7 +288,8 @@
    "explication": "Un bébé en a davantage : certains os se soudent en grandissant.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🦴"
+   "emoji": "🦴",
+   "rarete": 1
   },
   {
    "id": "cg-0017",
@@ -290,7 +306,8 @@
    "explication": "Le mercure fond à environ −39 °C.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "⚗"
+   "emoji": "⚗",
+   "rarete": 1
   },
   {
    "id": "cg-0018",
@@ -307,7 +324,8 @@
    "explication": "Elle domine Rio depuis le mont Corcovado.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "⛰"
+   "emoji": "⛰",
+   "rarete": 1
   },
   {
    "id": "cg-0019",
@@ -324,7 +342,8 @@
    "explication": "Le Vatican fait moins d'un demi-kilomètre carré.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "⛪"
+   "emoji": "⛪",
+   "rarete": 1
   },
   {
    "id": "cg-0020",
@@ -341,7 +360,8 @@
    "explication": "Elles absorbent du CO2 et rejettent de l'oxygène.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🌱"
+   "emoji": "🌱",
+   "rarete": 1
   },
   {
    "id": "cg-0021",
@@ -358,7 +378,8 @@
    "explication": "Le yuan est chinois, le won coréen.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🗾"
+   "emoji": "🗾",
+   "rarete": 1
   },
   {
    "id": "cg-0022",
@@ -375,7 +396,8 @@
    "explication": "Victor Hugo l'a publié en 1862.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "📖"
+   "emoji": "📖",
+   "rarete": 1
   },
   {
    "id": "cg-0023",
@@ -392,7 +414,8 @@
    "explication": "La peau couvre environ 2 m² chez un adulte.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🧍"
+   "emoji": "🧍",
+   "rarete": 1
   },
   {
    "id": "cg-0024",
@@ -409,7 +432,8 @@
    "explication": "Environ 8 minutes et 20 secondes.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "☀"
+   "emoji": "☀",
+   "rarete": 2
   },
   {
    "id": "cg-0025",
@@ -426,7 +450,8 @@
    "explication": "Ottawa est la capitale, Toronto la plus grande ville.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🍁"
+   "emoji": "🍁",
+   "rarete": 1
   },
   {
    "id": "cg-0026",
@@ -443,7 +468,8 @@
    "explication": "Selon l'ONU, l'Inde a dépassé la Chine en 2023.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "👥"
+   "emoji": "👥",
+   "rarete": 2
   },
   {
    "id": "cg-0027",
@@ -460,7 +486,8 @@
    "explication": "Deux cœurs pour les branchies, un pour le reste du corps.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🐙"
+   "emoji": "🐙",
+   "rarete": 1
   },
   {
    "id": "cg-0028",
@@ -477,7 +504,8 @@
    "explication": "Le Kilimandjaro, en Tanzanie, culmine à 5 895 m.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🏔"
+   "emoji": "🏔",
+   "rarete": 1
   },
   {
    "id": "cg-0029",
@@ -494,7 +522,8 @@
    "explication": "Le 9 novembre 1989.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🧱"
+   "emoji": "🧱",
+   "rarete": 1
   },
   {
    "id": "cg-0030",
@@ -511,7 +540,8 @@
    "explication": "Fe vient du latin ferrum.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🧪"
+   "emoji": "🧪",
+   "rarete": 1
   },
   {
    "id": "cg-0031",
@@ -528,7 +558,8 @@
    "explication": "La licorne figure sur les armoiries écossaises.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🏰"
+   "emoji": "🏰",
+   "rarete": 2
   },
   {
    "id": "cg-0032",
@@ -545,7 +576,8 @@
    "explication": "52 touches blanches et 36 noires.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🎹"
+   "emoji": "🎹",
+   "rarete": 2
   },
   {
    "id": "cg-0033",
@@ -562,7 +594,8 @@
    "explication": "Vénus met environ 243 jours terrestres à faire un tour.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🪐"
+   "emoji": "🪐",
+   "rarete": 2
   },
   {
    "id": "cg-0034",
@@ -579,7 +612,8 @@
    "explication": "Le Sahara couvre environ 9 millions de km².",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🐪"
+   "emoji": "🐪",
+   "rarete": 1
   },
   {
    "id": "cg-0035",
@@ -596,7 +630,8 @@
    "explication": "Antonio Vivaldi, vers 1720.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🎻"
+   "emoji": "🎻",
+   "rarete": 1
   },
   {
    "id": "cg-0036",
@@ -613,7 +648,548 @@
    "explication": "Environ 340 m/s à 15 °C.",
    "verifie": true,
    "type": "qcm",
-   "emoji": "🔊"
+   "emoji": "🔊",
+   "rarete": 2
+  },
+  {
+   "id": "cg-0101",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Quel pays a le plus de fuseaux horaires, grâce à son outre-mer ?",
+   "choix": [
+    "La Russie",
+    "Les États-Unis",
+    "La France",
+    "La Chine"
+   ],
+   "reponse": 2,
+   "explication": "12 fuseaux horaires grâce aux territoires d'outre-mer.",
+   "emoji": "🕐",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0102",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Quel pays a la plus longue frontière terrestre avec la France ?",
+   "choix": [
+    "L'Espagne",
+    "La Belgique",
+    "Le Brésil",
+    "La Suisse"
+   ],
+   "reponse": 2,
+   "explication": "Environ 730 km, par la Guyane !",
+   "emoji": "🗺️",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0103",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Pour les botanistes, lequel de ces fruits est une baie ?",
+   "choix": [
+    "La fraise",
+    "La framboise",
+    "La banane",
+    "La cerise"
+   ],
+   "reponse": 2,
+   "explication": "La banane est une baie ; la fraise, non !",
+   "emoji": "🍌",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0104",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Quel animal a des empreintes digitales presque identiques aux nôtres ?",
+   "choix": [
+    "Le koala",
+    "Le chien",
+    "Le dauphin",
+    "Le chat"
+   ],
+   "reponse": 0,
+   "explication": "Même au microscope, on a du mal à les distinguer.",
+   "emoji": "🔍",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0105",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Quel était le premier nom du moteur de recherche Google ?",
+   "choix": [
+    "BackRub",
+    "Yahoo",
+    "Searchy",
+    "Gogo"
+   ],
+   "reponse": 0,
+   "explication": "BackRub, en 1996, avant de devenir Google.",
+   "emoji": "💻",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0106",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Sur quel continent n'y a-t-il aucune fourmi à l'état naturel ?",
+   "choix": [
+    "L'Océanie",
+    "L'Antarctique",
+    "L'Europe",
+    "L'Asie"
+   ],
+   "reponse": 1,
+   "explication": "Il fait bien trop froid en Antarctique.",
+   "emoji": "🐜",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0107",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "En quelle année est sorti le premier iPhone ?",
+   "choix": [
+    "2005",
+    "2007",
+    "2009",
+    "2011"
+   ],
+   "reponse": 1,
+   "explication": "Présenté en janvier 2007.",
+   "emoji": "📱",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0108",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Lequel de ces animaux est incapable de sauter ?",
+   "choix": [
+    "Le kangourou",
+    "L'éléphant",
+    "Le chat",
+    "La grenouille"
+   ],
+   "reponse": 1,
+   "explication": "L'éléphant adulte garde toujours une patte au sol.",
+   "emoji": "🦘",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0109",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "En combien de temps la Station spatiale fait-elle le tour de la Terre ?",
+   "choix": [
+    "90 minutes",
+    "24 heures",
+    "1 semaine",
+    "10 minutes"
+   ],
+   "reponse": 0,
+   "explication": "Environ 90 minutes : 16 levers de soleil par jour !",
+   "emoji": "🛰️",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0110",
+   "categorie": "culture_generale",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Quel pays a un drapeau ni carré ni rectangulaire ?",
+   "choix": [
+    "Le Népal",
+    "Le Japon",
+    "Le Canada",
+    "La Suisse"
+   ],
+   "reponse": 0,
+   "explication": "Deux triangles superposés.",
+   "emoji": "🏳️",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0111",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quel pays compte le plus de pyramides au monde ?",
+   "choix": [
+    "L'Égypte",
+    "Le Mexique",
+    "Le Soudan",
+    "Le Pérou"
+   ],
+   "reponse": 2,
+   "explication": "Environ 200 pyramides nubiennes, plus qu'en Égypte.",
+   "emoji": "🔺",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0112",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quel pays compte le plus d'îles au monde ?",
+   "choix": [
+    "L'Indonésie",
+    "Les Philippines",
+    "La Suède",
+    "La Grèce"
+   ],
+   "reponse": 2,
+   "explication": "Plus de 260 000 îles !",
+   "emoji": "🏝️",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0113",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quel pays possède le plus de lacs ?",
+   "choix": [
+    "La Finlande",
+    "Le Canada",
+    "La Russie",
+    "Le Brésil"
+   ],
+   "reponse": 1,
+   "explication": "Plus de la moitié des lacs du monde.",
+   "emoji": "🛶",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0114",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quel est l'animal le plus rapide du monde, en piqué ?",
+   "choix": [
+    "Le guépard",
+    "Le faucon pèlerin",
+    "L'espadon",
+    "L'aigle royal"
+   ],
+   "reponse": 1,
+   "explication": "Plus de 300 km/h en piqué.",
+   "emoji": "🦅",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0115",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Combien de temps met la lumière de la Lune pour nous parvenir ?",
+   "choix": [
+    "Environ 1 seconde",
+    "1 minute",
+    "8 minutes",
+    "1 heure"
+   ],
+   "reponse": 0,
+   "explication": "Environ 1,3 seconde.",
+   "emoji": "🌙",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0116",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "De quelle couleur devient le sang du homard au contact de l'air ?",
+   "choix": [
+    "Rouge",
+    "Vert",
+    "Bleu",
+    "Jaune"
+   ],
+   "reponse": 2,
+   "explication": "Bleu, grâce au cuivre qu'il contient.",
+   "emoji": "🦞",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0117",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Comment dorment les dauphins ?",
+   "choix": [
+    "Un œil ouvert",
+    "Sur le dos",
+    "En hibernant",
+    "Jamais"
+   ],
+   "reponse": 0,
+   "explication": "Une moitié du cerveau reste éveillée.",
+   "emoji": "🐬",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0118",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quelle est la ville la plus haute du monde, à plus de 5 000 m ?",
+   "choix": [
+    "La Paz",
+    "La Rinconada",
+    "Lhassa",
+    "Quito"
+   ],
+   "reponse": 1,
+   "explication": "Au Pérou, vers 5 100 m d'altitude.",
+   "emoji": "🏔️",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0119",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "En quelle année est sorti le jeu vidéo Pong ?",
+   "choix": [
+    "1962",
+    "1972",
+    "1982",
+    "1992"
+   ],
+   "reponse": 1,
+   "explication": "En 1972, un des premiers jeux vidéo à succès.",
+   "emoji": "🕹️",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0120",
+   "categorie": "culture_generale",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quel est le plus grand être vivant connu, par sa surface ?",
+   "choix": [
+    "La baleine bleue",
+    "Un champignon",
+    "Un séquoia",
+    "Un corail"
+   ],
+   "reponse": 1,
+   "explication": "Un champignon de l'Oregon s'étend sur près de 9 km².",
+   "emoji": "🍄",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0121",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Combien de fois environ le cœur bat-il par jour ?",
+   "choix": [
+    "10 000",
+    "100 000",
+    "1 million",
+    "10 millions"
+   ],
+   "reponse": 1,
+   "explication": "Environ 100 000 battements par jour.",
+   "emoji": "❤️",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0122",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel est le pays le plus visité au monde par les touristes étrangers ?",
+   "choix": [
+    "Les États-Unis",
+    "L'Espagne",
+    "La France",
+    "L'Italie"
+   ],
+   "reponse": 2,
+   "explication": "La France, devant l'Espagne.",
+   "emoji": "🧳",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0123",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel gaz forme environ 78 % de l'air que l'on respire ?",
+   "choix": [
+    "L'oxygène",
+    "L'azote",
+    "Le CO2",
+    "L'hélium"
+   ],
+   "reponse": 1,
+   "explication": "L'oxygène ne fait qu'environ 21 %.",
+   "emoji": "💨",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0124",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel est le plus petit océan du monde ?",
+   "choix": [
+    "L'Arctique",
+    "L'Indien",
+    "L'Austral",
+    "L'Atlantique"
+   ],
+   "reponse": 0,
+   "explication": "L'océan Arctique.",
+   "emoji": "🧊",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0125",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Combien de pattes a un homard ?",
+   "choix": [
+    "6",
+    "8",
+    "10",
+    "12"
+   ],
+   "reponse": 2,
+   "explication": "Dix, pinces comprises : c'est un décapode.",
+   "emoji": "🦀",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0126",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quelle planète a le plus de lunes connues ?",
+   "choix": [
+    "Jupiter",
+    "Saturne",
+    "Uranus",
+    "Neptune"
+   ],
+   "reponse": 1,
+   "explication": "Saturne, avec plus de 270 lunes connues.",
+   "emoji": "🪐",
+   "verifie": true,
+   "rarete": 3
+  },
+  {
+   "id": "cg-0127",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quelle est la température à la surface du Soleil ?",
+   "choix": [
+    "550 °C",
+    "5 500 °C",
+    "55 000 °C",
+    "5,5 millions °C"
+   ],
+   "reponse": 1,
+   "explication": "Environ 5 500 °C ; le cœur dépasse 15 millions de degrés.",
+   "emoji": "☀️",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0128",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel pays possède le plus de volcans actifs ?",
+   "choix": [
+    "L'Italie",
+    "L'Islande",
+    "L'Indonésie",
+    "Le Japon"
+   ],
+   "reponse": 2,
+   "explication": "Plus de 120 volcans actifs.",
+   "emoji": "🌋",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0129",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Combien d'os environ a un bébé à la naissance ?",
+   "choix": [
+    "206",
+    "250",
+    "300",
+    "350"
+   ],
+   "reponse": 2,
+   "explication": "Environ 300 ; certains se soudent en grandissant.",
+   "emoji": "👶",
+   "verifie": true,
+   "rarete": 2
+  },
+  {
+   "id": "cg-0130",
+   "categorie": "culture_generale",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel aliment ne se périme quasiment jamais ?",
+   "choix": [
+    "Le miel",
+    "Le lait",
+    "Le pain",
+    "Le fromage"
+   ],
+   "reponse": 0,
+   "explication": "On a trouvé du miel encore mangeable dans des tombes égyptiennes.",
+   "emoji": "🍯",
+   "verifie": true,
+   "rarete": 2
   }
  ]
 }

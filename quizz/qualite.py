@@ -75,8 +75,24 @@ def controler_rebus(q: dict) -> list[str]:
     return pb
 
 
-def controler_script(script: dict, cfg: dict, deja_utilisees: set[str]) -> list[str]:
-    pb = []
+PART_MAX_CLASSIQUES = 0.20  # règle de Grow : au plus 20 % de questions « classiques » (vues partout) par épisode
+
+
+def controler_rarete(script: dict, notes_banque: dict | None = None) -> list[str]:
+    """Règle de Grow (02/12/2026) : pas de quiz rempli de questions que tous les concurrents posent déjà.
+    Note de rareté : 1 = classique, 2 = connue, 3 = rare (2 par défaut si la question n'est pas notée)."""
+    notes_banque = notes_banque or {}
+    notes = [notes_banque.get(q.get("id"), q.get("rarete", 2)) for m in script["manches"] for q in m["questions"]]
+    if not notes:
+        return []
+    part = sum(1 for n in notes if n <= 1) / len(notes)
+    if part > PART_MAX_CLASSIQUES:
+        return [f"trop de questions classiques ({part:.0%}, maximum {PART_MAX_CLASSIQUES:.0%}) : à remplacer par des questions rares"]
+    return []
+
+
+def controler_script(script: dict, cfg: dict, deja_utilisees: set[str], notes_banque: dict | None = None) -> list[str]:
+    pb = controler_rarete(script, notes_banque)
     attendu = cfg["video"]["questions_par_niveau"]
     if [len(m["questions"]) for m in script["manches"]] != attendu:
         pb.append(f"nombre de questions par manche différent de {attendu}")

@@ -25,6 +25,12 @@
    "agent": "orchestrateur",
    "niveau": "erreur",
    "message": "aucune question en banque pour animaux_express"
+  },
+  {
+   "quand": "2026-12-02T23:33:42+00:00",
+   "agent": "orchestrateur",
+   "niveau": "erreur",
+   "message": "aucune question en banque pour animaux_express"
   }
  ]
 }

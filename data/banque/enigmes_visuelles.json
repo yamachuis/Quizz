@@ -17,7 +17,8 @@
    ],
    "emoji": "🍌",
    "explication": "C'était Banane !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0002",
@@ -32,7 +33,8 @@
    ],
    "emoji": "🍎",
    "explication": "C'était Pomme !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0003",
@@ -48,7 +50,8 @@
    ],
    "emoji": "🍒",
    "explication": "C'était Cerise !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0004",
@@ -64,7 +67,8 @@
    ],
    "emoji": "🍋",
    "explication": "C'était Citron !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0005",
@@ -79,7 +83,8 @@
    ],
    "emoji": "🐰",
    "explication": "C'était Lapin !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0006",
@@ -94,7 +99,8 @@
    ],
    "emoji": "🐯",
    "explication": "C'était Tigre !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0007",
@@ -109,7 +115,8 @@
    ],
    "emoji": "🦓",
    "explication": "C'était Zèbre !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0008",
@@ -125,7 +132,8 @@
    ],
    "emoji": "🐴",
    "explication": "C'était Cheval !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0009",
@@ -141,7 +149,8 @@
    ],
    "emoji": "🍅",
    "explication": "C'était Tomate !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0010",
@@ -158,7 +167,8 @@
    ],
    "emoji": "🥕",
    "explication": "C'était Carotte !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0011",
@@ -175,7 +185,8 @@
    ],
    "emoji": "🧀",
    "explication": "C'était Fromage !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0012",
@@ -190,7 +201,8 @@
    ],
    "emoji": "🍕",
    "explication": "C'était Pizza !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0013",
@@ -205,7 +217,8 @@
    ],
    "emoji": "🍓",
    "explication": "C'était Fraise !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0014",
@@ -220,7 +233,8 @@
    ],
    "emoji": "🍍",
    "explication": "C'était Ananas !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0015",
@@ -235,7 +249,8 @@
    ],
    "emoji": "🥝",
    "explication": "C'était Kiwi !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0016",
@@ -251,7 +266,8 @@
    ],
    "emoji": "🍉",
    "explication": "C'était Pastèque !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0017",
@@ -266,7 +282,8 @@
    ],
    "emoji": "🦒",
    "explication": "C'était Girafe !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0018",
@@ -282,7 +299,8 @@
    ],
    "emoji": "🐬",
    "explication": "C'était Dauphin !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0019",
@@ -299,7 +317,8 @@
    ],
    "emoji": "🦘",
    "explication": "C'était Kangourou !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0020",
@@ -315,7 +334,8 @@
    ],
    "emoji": "🦋",
    "explication": "C'était Papillon !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0021",
@@ -331,7 +351,8 @@
    ],
    "emoji": "🥦",
    "explication": "C'était Brocoli !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0022",
@@ -348,7 +369,8 @@
    ],
    "emoji": "🥐",
    "explication": "C'était Croissant !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0023",
@@ -365,7 +387,8 @@
    ],
    "emoji": "☂",
    "explication": "C'était Parapluie !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0024",
@@ -380,7 +403,8 @@
    ],
    "emoji": "🌋",
    "explication": "C'était Volcan !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0025",
@@ -395,7 +419,8 @@
    ],
    "emoji": "🫐",
    "explication": "C'était Myrtille !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0026",
@@ -410,7 +435,8 @@
    ],
    "emoji": "🥑",
    "explication": "C'était Avocat !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0027",
@@ -425,7 +451,8 @@
    ],
    "emoji": "🥭",
    "explication": "C'était Mangue !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0028",
@@ -441,7 +468,8 @@
    ],
    "emoji": "🐊",
    "explication": "C'était Crocodile !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0029",
@@ -457,7 +485,8 @@
    ],
    "emoji": "🦛",
    "explication": "C'était Hippopotame !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0030",
@@ -472,7 +501,8 @@
    ],
    "emoji": "🐌",
    "explication": "C'était Escargot !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0031",
@@ -488,7 +518,8 @@
    ],
    "emoji": "🍄",
    "explication": "C'était Champignon !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0032",
@@ -504,7 +535,8 @@
    ],
    "emoji": "🚁",
    "explication": "C'était Hélicoptère !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0033",
@@ -520,7 +552,8 @@
    ],
    "emoji": "🔭",
    "explication": "C'était Télescope !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0034",
@@ -536,7 +569,8 @@
    ],
    "emoji": "💻",
    "explication": "C'était Ordinateur !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0035",
@@ -552,7 +586,8 @@
    ],
    "emoji": "🪂",
    "explication": "C'était Parachute !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   },
   {
    "id": "dm-0036",
@@ -567,7 +602,8 @@
    ],
    "emoji": "🧭",
    "explication": "C'était Boussole !",
-   "verifie": true
+   "verifie": true,
+   "rarete": 2
   }
  ]
 }

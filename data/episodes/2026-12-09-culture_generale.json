@@ -2,9 +2,940 @@
  "id": "2026-12-09-culture_generale",
  "date": "2026-12-09",
  "categorie": "culture_generale",
- "statut": "sujet",
+ "statut": "script_valide",
  "titre": "Culture générale : feras-tu un sans-faute ?",
- "script": null,
+ "script": {
+  "manches": [
+   {
+    "niveau": 1,
+    "libelle": "Facile",
+    "questions": [
+     {
+      "id": "cg-0103",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "Pour les botanistes, lequel de ces fruits est une baie ?",
+      "choix": [
+       "La fraise",
+       "La banane",
+       "La cerise",
+       "La framboise"
+      ],
+      "reponse": 1,
+      "explication": "La banane est une baie ; la fraise, non !",
+      "emoji": "🍌",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0104",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "Quel animal a des empreintes digitales presque identiques aux nôtres ?",
+      "choix": [
+       "Le dauphin",
+       "Le chien",
+       "Le koala",
+       "Le chat"
+      ],
+      "reponse": 2,
+      "explication": "Même au microscope, on a du mal à les distinguer.",
+      "emoji": "🔍",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0105",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "Quel était le premier nom du moteur de recherche Google ?",
+      "choix": [
+       "Gogo",
+       "Yahoo",
+       "Searchy",
+       "BackRub"
+      ],
+      "reponse": 3,
+      "explication": "BackRub, en 1996, avant de devenir Google.",
+      "emoji": "💻",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0102",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "Quel pays a la plus longue frontière terrestre avec la France ?",
+      "choix": [
+       "L'Espagne",
+       "Le Brésil",
+       "La Suisse",
+       "La Belgique"
+      ],
+      "reponse": 1,
+      "explication": "Environ 730 km, par la Guyane !",
+      "emoji": "🗺️",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0109",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "En combien de temps la Station spatiale fait-elle le tour de la Terre ?",
+      "choix": [
+       "1 semaine",
+       "90 minutes",
+       "24 heures",
+       "10 minutes"
+      ],
+      "reponse": 1,
+      "explication": "Environ 90 minutes : 16 levers de soleil par jour !",
+      "emoji": "🛰️",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0101",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "Quel pays a le plus de fuseaux horaires, grâce à son outre-mer ?",
+      "choix": [
+       "La Russie",
+       "La France",
+       "La Chine",
+       "Les États-Unis"
+      ],
+      "reponse": 1,
+      "explication": "12 fuseaux horaires grâce aux territoires d'outre-mer.",
+      "emoji": "🕐",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0108",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "Lequel de ces animaux est incapable de sauter ?",
+      "choix": [
+       "L'éléphant",
+       "Le chat",
+       "Le kangourou",
+       "La grenouille"
+      ],
+      "reponse": 0,
+      "explication": "L'éléphant adulte garde toujours une patte au sol.",
+      "emoji": "🦘",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0110",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "Quel pays a un drapeau ni carré ni rectangulaire ?",
+      "choix": [
+       "Le Japon",
+       "Le Népal",
+       "La Suisse",
+       "Le Canada"
+      ],
+      "reponse": 1,
+      "explication": "Deux triangles superposés.",
+      "emoji": "🏳️",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0107",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "En quelle année est sorti le premier iPhone ?",
+      "choix": [
+       "2005",
+       "2011",
+       "2009",
+       "2007"
+      ],
+      "reponse": 3,
+      "explication": "Présenté en janvier 2007.",
+      "emoji": "📱",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0106",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "type": "qcm",
+      "question": "Sur quel continent n'y a-t-il aucune fourmi à l'état naturel ?",
+      "choix": [
+       "L'Antarctique",
+       "L'Asie",
+       "L'Europe",
+       "L'Océanie"
+      ],
+      "reponse": 0,
+      "explication": "Il fait bien trop froid en Antarctique.",
+      "emoji": "🐜",
+      "verifie": true,
+      "rarete": 2
+     }
+    ]
+   },
+   {
+    "niveau": 2,
+    "libelle": "Moyen",
+    "questions": [
+     {
+      "id": "cg-0111",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "Quel pays compte le plus de pyramides au monde ?",
+      "choix": [
+       "L'Égypte",
+       "Le Soudan",
+       "Le Mexique",
+       "Le Pérou"
+      ],
+      "reponse": 1,
+      "explication": "Environ 200 pyramides nubiennes, plus qu'en Égypte.",
+      "emoji": "🔺",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0115",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "Combien de temps met la lumière de la Lune pour nous parvenir ?",
+      "choix": [
+       "1 heure",
+       "8 minutes",
+       "1 minute",
+       "Environ 1 seconde"
+      ],
+      "reponse": 3,
+      "explication": "Environ 1,3 seconde.",
+      "emoji": "🌙",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0120",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "Quel est le plus grand être vivant connu, par sa surface ?",
+      "choix": [
+       "Un corail",
+       "La baleine bleue",
+       "Un champignon",
+       "Un séquoia"
+      ],
+      "reponse": 2,
+      "explication": "Un champignon de l'Oregon s'étend sur près de 9 km².",
+      "emoji": "🍄",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0118",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "Quelle est la ville la plus haute du monde, à plus de 5 000 m ?",
+      "choix": [
+       "Lhassa",
+       "La Paz",
+       "Quito",
+       "La Rinconada"
+      ],
+      "reponse": 3,
+      "explication": "Au Pérou, vers 5 100 m d'altitude.",
+      "emoji": "🏔️",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0112",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "Quel pays compte le plus d'îles au monde ?",
+      "choix": [
+       "La Suède",
+       "L'Indonésie",
+       "Les Philippines",
+       "La Grèce"
+      ],
+      "reponse": 0,
+      "explication": "Plus de 260 000 îles !",
+      "emoji": "🏝️",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0116",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "De quelle couleur devient le sang du homard au contact de l'air ?",
+      "choix": [
+       "Vert",
+       "Bleu",
+       "Jaune",
+       "Rouge"
+      ],
+      "reponse": 1,
+      "explication": "Bleu, grâce au cuivre qu'il contient.",
+      "emoji": "🦞",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0114",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "Quel est l'animal le plus rapide du monde, en piqué ?",
+      "choix": [
+       "Le guépard",
+       "L'aigle royal",
+       "Le faucon pèlerin",
+       "L'espadon"
+      ],
+      "reponse": 2,
+      "explication": "Plus de 300 km/h en piqué.",
+      "emoji": "🦅",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0113",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "Quel pays possède le plus de lacs ?",
+      "choix": [
+       "Le Brésil",
+       "Le Canada",
+       "La Finlande",
+       "La Russie"
+      ],
+      "reponse": 1,
+      "explication": "Plus de la moitié des lacs du monde.",
+      "emoji": "🛶",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0117",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "Comment dorment les dauphins ?",
+      "choix": [
+       "Un œil ouvert",
+       "En hibernant",
+       "Sur le dos",
+       "Jamais"
+      ],
+      "reponse": 0,
+      "explication": "Une moitié du cerveau reste éveillée.",
+      "emoji": "🐬",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0119",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "type": "qcm",
+      "question": "En quelle année est sorti le jeu vidéo Pong ?",
+      "choix": [
+       "1972",
+       "1992",
+       "1962",
+       "1982"
+      ],
+      "reponse": 0,
+      "explication": "En 1972, un des premiers jeux vidéo à succès.",
+      "emoji": "🕹️",
+      "verifie": true,
+      "rarete": 2
+     }
+    ]
+   },
+   {
+    "niveau": 3,
+    "libelle": "Difficile",
+    "questions": [
+     {
+      "id": "cg-0126",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Quelle planète a le plus de lunes connues ?",
+      "choix": [
+       "Jupiter",
+       "Saturne",
+       "Uranus",
+       "Neptune"
+      ],
+      "reponse": 1,
+      "explication": "Saturne, avec plus de 270 lunes connues.",
+      "emoji": "🪐",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0125",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Combien de pattes a un homard ?",
+      "choix": [
+       "12",
+       "6",
+       "8",
+       "10"
+      ],
+      "reponse": 3,
+      "explication": "Dix, pinces comprises : c'est un décapode.",
+      "emoji": "🦀",
+      "verifie": true,
+      "rarete": 3
+     },
+     {
+      "id": "cg-0123",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Quel gaz forme environ 78 % de l'air que l'on respire ?",
+      "choix": [
+       "L'azote",
+       "Le CO2",
+       "L'oxygène",
+       "L'hélium"
+      ],
+      "reponse": 0,
+      "explication": "L'oxygène ne fait qu'environ 21 %.",
+      "emoji": "💨",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0127",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Quelle est la température à la surface du Soleil ?",
+      "choix": [
+       "5,5 millions °C",
+       "55 000 °C",
+       "550 °C",
+       "5 500 °C"
+      ],
+      "reponse": 3,
+      "explication": "Environ 5 500 °C ; le cœur dépasse 15 millions de degrés.",
+      "emoji": "☀️",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0124",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Quel est le plus petit océan du monde ?",
+      "choix": [
+       "L'Arctique",
+       "L'Atlantique",
+       "L'Indien",
+       "L'Austral"
+      ],
+      "reponse": 0,
+      "explication": "L'océan Arctique.",
+      "emoji": "🧊",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0128",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Quel pays possède le plus de volcans actifs ?",
+      "choix": [
+       "L'Indonésie",
+       "L'Islande",
+       "L'Italie",
+       "Le Japon"
+      ],
+      "reponse": 0,
+      "explication": "Plus de 120 volcans actifs.",
+      "emoji": "🌋",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0129",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Combien d'os environ a un bébé à la naissance ?",
+      "choix": [
+       "206",
+       "300",
+       "250",
+       "350"
+      ],
+      "reponse": 1,
+      "explication": "Environ 300 ; certains se soudent en grandissant.",
+      "emoji": "👶",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0130",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Quel aliment ne se périme quasiment jamais ?",
+      "choix": [
+       "Le pain",
+       "Le miel",
+       "Le lait",
+       "Le fromage"
+      ],
+      "reponse": 1,
+      "explication": "On a trouvé du miel encore mangeable dans des tombes égyptiennes.",
+      "emoji": "🍯",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0121",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Combien de fois environ le cœur bat-il par jour ?",
+      "choix": [
+       "10 millions",
+       "1 million",
+       "10 000",
+       "100 000"
+      ],
+      "reponse": 3,
+      "explication": "Environ 100 000 battements par jour.",
+      "emoji": "❤️",
+      "verifie": true,
+      "rarete": 2
+     },
+     {
+      "id": "cg-0122",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "type": "qcm",
+      "question": "Quel est le pays le plus visité au monde par les touristes étrangers ?",
+      "choix": [
+       "L'Italie",
+       "Les États-Unis",
+       "La France",
+       "L'Espagne"
+      ],
+      "reponse": 2,
+      "explication": "La France, devant l'Espagne.",
+      "emoji": "🧳",
+      "verifie": true,
+      "rarete": 2
+     }
+    ]
+   }
+  ],
+  "shorts": [
+   [
+    {
+     "id": "cg-0103",
+     "categorie": "culture_generale",
+     "niveau": 1,
+     "type": "qcm",
+     "question": "Pour les botanistes, lequel de ces fruits est une baie ?",
+     "choix": [
+      "La fraise",
+      "La banane",
+      "La cerise",
+      "La framboise"
+     ],
+     "reponse": 1,
+     "explication": "La banane est une baie ; la fraise, non !",
+     "emoji": "🍌",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0104",
+     "categorie": "culture_generale",
+     "niveau": 1,
+     "type": "qcm",
+     "question": "Quel animal a des empreintes digitales presque identiques aux nôtres ?",
+     "choix": [
+      "Le dauphin",
+      "Le chien",
+      "Le koala",
+      "Le chat"
+     ],
+     "reponse": 2,
+     "explication": "Même au microscope, on a du mal à les distinguer.",
+     "emoji": "🔍",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0111",
+     "categorie": "culture_generale",
+     "niveau": 2,
+     "type": "qcm",
+     "question": "Quel pays compte le plus de pyramides au monde ?",
+     "choix": [
+      "L'Égypte",
+      "Le Soudan",
+      "Le Mexique",
+      "Le Pérou"
+     ],
+     "reponse": 1,
+     "explication": "Environ 200 pyramides nubiennes, plus qu'en Égypte.",
+     "emoji": "🔺",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0115",
+     "categorie": "culture_generale",
+     "niveau": 2,
+     "type": "qcm",
+     "question": "Combien de temps met la lumière de la Lune pour nous parvenir ?",
+     "choix": [
+      "1 heure",
+      "8 minutes",
+      "1 minute",
+      "Environ 1 seconde"
+     ],
+     "reponse": 3,
+     "explication": "Environ 1,3 seconde.",
+     "emoji": "🌙",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0126",
+     "categorie": "culture_generale",
+     "niveau": 3,
+     "type": "qcm",
+     "question": "Quelle planète a le plus de lunes connues ?",
+     "choix": [
+      "Jupiter",
+      "Saturne",
+      "Uranus",
+      "Neptune"
+     ],
+     "reponse": 1,
+     "explication": "Saturne, avec plus de 270 lunes connues.",
+     "emoji": "🪐",
+     "verifie": true,
+     "rarete": 3
+    }
+   ],
+   [
+    {
+     "id": "cg-0105",
+     "categorie": "culture_generale",
+     "niveau": 1,
+     "type": "qcm",
+     "question": "Quel était le premier nom du moteur de recherche Google ?",
+     "choix": [
+      "Gogo",
+      "Yahoo",
+      "Searchy",
+      "BackRub"
+     ],
+     "reponse": 3,
+     "explication": "BackRub, en 1996, avant de devenir Google.",
+     "emoji": "💻",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0102",
+     "categorie": "culture_generale",
+     "niveau": 1,
+     "type": "qcm",
+     "question": "Quel pays a la plus longue frontière terrestre avec la France ?",
+     "choix": [
+      "L'Espagne",
+      "Le Brésil",
+      "La Suisse",
+      "La Belgique"
+     ],
+     "reponse": 1,
+     "explication": "Environ 730 km, par la Guyane !",
+     "emoji": "🗺️",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0120",
+     "categorie": "culture_generale",
+     "niveau": 2,
+     "type": "qcm",
+     "question": "Quel est le plus grand être vivant connu, par sa surface ?",
+     "choix": [
+      "Un corail",
+      "La baleine bleue",
+      "Un champignon",
+      "Un séquoia"
+     ],
+     "reponse": 2,
+     "explication": "Un champignon de l'Oregon s'étend sur près de 9 km².",
+     "emoji": "🍄",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0118",
+     "categorie": "culture_generale",
+     "niveau": 2,
+     "type": "qcm",
+     "question": "Quelle est la ville la plus haute du monde, à plus de 5 000 m ?",
+     "choix": [
+      "Lhassa",
+      "La Paz",
+      "Quito",
+      "La Rinconada"
+     ],
+     "reponse": 3,
+     "explication": "Au Pérou, vers 5 100 m d'altitude.",
+     "emoji": "🏔️",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0125",
+     "categorie": "culture_generale",
+     "niveau": 3,
+     "type": "qcm",
+     "question": "Combien de pattes a un homard ?",
+     "choix": [
+      "12",
+      "6",
+      "8",
+      "10"
+     ],
+     "reponse": 3,
+     "explication": "Dix, pinces comprises : c'est un décapode.",
+     "emoji": "🦀",
+     "verifie": true,
+     "rarete": 3
+    }
+   ],
+   [
+    {
+     "id": "cg-0109",
+     "categorie": "culture_generale",
+     "niveau": 1,
+     "type": "qcm",
+     "question": "En combien de temps la Station spatiale fait-elle le tour de la Terre ?",
+     "choix": [
+      "1 semaine",
+      "90 minutes",
+      "24 heures",
+      "10 minutes"
+     ],
+     "reponse": 1,
+     "explication": "Environ 90 minutes : 16 levers de soleil par jour !",
+     "emoji": "🛰️",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0101",
+     "categorie": "culture_generale",
+     "niveau": 1,
+     "type": "qcm",
+     "question": "Quel pays a le plus de fuseaux horaires, grâce à son outre-mer ?",
+     "choix": [
+      "La Russie",
+      "La France",
+      "La Chine",
+      "Les États-Unis"
+     ],
+     "reponse": 1,
+     "explication": "12 fuseaux horaires grâce aux territoires d'outre-mer.",
+     "emoji": "🕐",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0112",
+     "categorie": "culture_generale",
+     "niveau": 2,
+     "type": "qcm",
+     "question": "Quel pays compte le plus d'îles au monde ?",
+     "choix": [
+      "La Suède",
+      "L'Indonésie",
+      "Les Philippines",
+      "La Grèce"
+     ],
+     "reponse": 0,
+     "explication": "Plus de 260 000 îles !",
+     "emoji": "🏝️",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0116",
+     "categorie": "culture_generale",
+     "niveau": 2,
+     "type": "qcm",
+     "question": "De quelle couleur devient le sang du homard au contact de l'air ?",
+     "choix": [
+      "Vert",
+      "Bleu",
+      "Jaune",
+      "Rouge"
+     ],
+     "reponse": 1,
+     "explication": "Bleu, grâce au cuivre qu'il contient.",
+     "emoji": "🦞",
+     "verifie": true,
+     "rarete": 3
+    },
+    {
+     "id": "cg-0123",
+     "categorie": "culture_generale",
+     "niveau": 3,
+     "type": "qcm",
+     "question": "Quel gaz forme environ 78 % de l'air que l'on respire ?",
+     "choix": [
+      "L'azote",
+      "Le CO2",
+      "L'oxygène",
+      "L'hélium"
+     ],
+     "reponse": 0,
+     "explication": "L'oxygène ne fait qu'environ 21 %.",
+     "emoji": "💨",
+     "verifie": true,
+     "rarete": 2
+    }
+   ],
+   [
+    {
+     "id": "cg-0108",
+     "categorie": "culture_generale",
+     "niveau": 1,
+     "type": "qcm",
+     "question": "Lequel de ces animaux est incapable de sauter ?",
+     "choix": [
+      "L'éléphant",
+      "Le chat",
+      "Le kangourou",
+      "La grenouille"
+     ],
+     "reponse": 0,
+     "explication": "L'éléphant adulte garde toujours une patte au sol.",
+     "emoji": "🦘",
+     "verifie": true,
+     "rarete": 2
+    },
+    {
+     "id": "cg-0110",
+     "categorie": "culture_generale",
+     "niveau": 1,
+     "type": "qcm",
+     "question": "Quel pays a un drapeau ni carré ni rectangulaire ?",
+     "choix": [
+      "Le Japon",
+      "Le Népal",
+      "La Suisse",
+      "Le Canada"
+     ],
+     "reponse": 1,
+     "explication": "Deux triangles superposés.",
+     "emoji": "🏳️",
+     "verifie": true,
+     "rarete": 2
+    },
+    {
+     "id": "cg-0114",
+     "categorie": "culture_generale",
+     "niveau": 2,
+     "type": "qcm",
+     "question": "Quel est l'animal le plus rapide du monde, en piqué ?",
+     "choix": [
+      "Le guépard",
+      "L'aigle royal",
+      "Le faucon pèlerin",
+      "L'espadon"
+     ],
+     "reponse": 2,
+     "explication": "Plus de 300 km/h en piqué.",
+     "emoji": "🦅",
+     "verifie": true,
+     "rarete": 2
+    },
+    {
+     "id": "cg-0113",
+     "categorie": "culture_generale",
+     "niveau": 2,
+     "type": "qcm",
+     "question": "Quel pays possède le plus de lacs ?",
+     "choix": [
+      "Le Brésil",
+      "Le Canada",
+      "La Finlande",
+      "La Russie"
+     ],
+     "reponse": 1,
+     "explication": "Plus de la moitié des lacs du monde.",
+     "emoji": "🛶",
+     "verifie": true,
+     "rarete": 2
+    },
+    {
+     "id": "cg-0127",
+     "categorie": "culture_generale",
+     "niveau": 3,
+     "type": "qcm",
+     "question": "Quelle est la température à la surface du Soleil ?",
+     "choix": [
+      "5,5 millions °C",
+      "55 000 °C",
+      "550 °C",
+      "5 500 °C"
+     ],
+     "reponse": 3,
+     "explication": "Environ 5 500 °C ; le cœur dépasse 15 millions de degrés.",
+     "emoji": "☀️",
+     "verifie": true,
+     "rarete": 2
+    }
+   ]
+  ]
+ },
  "fichiers": {},
  "publication": null,
  "journal": [
@@ -25,6 +956,18 @@
    "agent": "orchestrateur",
    "niveau": "erreur",
    "message": "banque insuffisante niveau 1 : 0/10 questions neuves"
+  },
+  {
+   "quand": "2026-12-02T23:33:42+00:00",
+   "agent": "agent2_scripts",
+   "niveau": "info",
+   "message": "30 questions assemblées"
+  },
+  {
+   "quand": "2026-12-02T23:33:42+00:00",
+   "agent": "controle_qualite",
+   "niveau": "info",
+   "message": "conforme -> script_valide"
   }
  ]
 }

@@ -50,8 +50,15 @@ def test_assemblage_sans_doublon_et_valide(store):
 
 def test_banque_insuffisante(store):
     banque = store.banque(["culture_generale"])
-    with pytest.raises(EchecEtape):
-        assembler("ep-2", banque, {q["id"] for q in banque[:10]}, store.config)
+    with pytest.raises(EchecEtape):  # presque toute la banque déjà publiée
+        assembler("ep-2", banque, {q["id"] for q in banque[5:]}, store.config)
+
+
+def test_regle_rarete(store):
+    s = assembler("ep-6", store.banque(["culture_generale"]), set(), store.config)
+    assert qualite.controler_rarete(s) == []  # les questions rares passent en premier
+    classiques = {"manches": [{"questions": [{"id": str(i), "rarete": 1} for i in range(10)]}]}
+    assert qualite.controler_rarete(classiques)
 
 
 def test_controles_qualite_detectent_les_erreurs(store):
