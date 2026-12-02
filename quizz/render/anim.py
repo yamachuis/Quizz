@@ -242,11 +242,12 @@ def sous_titre(img: Image.Image, texte: str, progres: float = 1.0) -> None:
     coller_centre(img, calque, l / 2, h * 0.88, 0.85 + 0.15 * doux(progres))
 
 
-def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0, fps: int = 30):
+def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0, fps: int = 30,
+                 temps: tuple[float, float, float] | None = None):
     """Intro de 5 s : « Bienvenue sur Cool Quiz » / « N'oublie pas de t'abonner… » / accroche / « On y va ! ».
     Emblème : la couronne qui tourne entre COOL et QUIZ (sans mascotte). Sous-titres = texte de la voix off."""
     e = duree / 5.0
-    tB, tC, tGo = 1.7 * e, 3.3 * e, 4.2 * e
+    tB, tC, tGo = temps if temps else (1.7 * e, 3.3 * e, 4.2 * e)  # temps : calés sur la voix off
     a, b = S.decouper_nom(ident["nom"])
     taille = int(h * 0.23)
     ca, cb = calque_mot(a.upper(), taille, S.BLANC), calque_mot(b.upper(), taille, S.JAUNE)

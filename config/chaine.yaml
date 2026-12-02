@@ -40,6 +40,12 @@ video:
   musique_intro: ""       # facultatif : chemin d'une musique libre de droits (sinon musique synthétisée)
   # Musique (choix de l'investisseur, 02/12/2026) : électro et 8-bit la plupart du temps,
   # pop et trap quand le thème s'y prête. Réglée par catégorie (champ « musique »), sinon :
+  # Voix off (choix de l'investisseur, 02/12/2026) : ne jamais générer sans son accord sur le coût.
+  voix:
+    nom: "Hugo – Punchy French Creator"
+    voice_id: "3Tp5mYhT9wrfnry9pzvV"
+    modele: eleven_flash_v2_5   # ≈ 1,3 crédit par caractère avec cette voix (mesuré le 02/12/2026)
+    vitesse_intro: 1.15         # l'intro est légèrement accélérée pour rester courte
   style_musique: electro  # pop, electro, trap ou chiptune (voir quizz/render/musique.py)
   transition_s: 4
   lecture_s: 5            # temps de lecture / voix off

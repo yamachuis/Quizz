@@ -82,10 +82,14 @@ def fond_de(ident: dict, l: int, h: int) -> Path | None:
     return boucle(l, h, ident["clair"], ident["fonce"], CACHE_FONDS) if ident.get("transparent") else None
 
 
-def _questions(mt: Montage, l, h, ident, questions, cfg_q, numero0, total, pied=None):
+def _questions(mt: Montage, l, h, ident, questions, cfg_q, numero0, total, pied=None, voix=None):
+    """voix : liste facultative de (audio de la question, audio de la réponse), une paire par question."""
     duree = cfg_q["compte_a_rebours_s"]
     for k, q in enumerate(questions):
         num, niv = numero0 + k, q.get("niveau")
+        if voix and k < len(voix) and voix[k][0] is not None:
+            mt.sons.append((mt.t + 0.15, voix[k][0]))
+            mt.sons.append((mt.t + cfg_q["lecture_s"] + duree + 0.1, voix[k][1]))
         mt.plan(slides.ecran_question(l, h, ident, q, num, total, niv, None, duree, False, pied),
                 cfg_q["lecture_s"])
         for restant in range(duree, 0, -1):
@@ -115,10 +119,22 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
         mt.sequence(*anim.compte_a_rebours(l, h, ident, 2.4, 30))
     else:  # chaîne : intro courte de 5 s
         accroche = o.get("accroche") or cat.get("accroche") or f"Prêt pour le quiz {cat['libelle']} ?"
-        mt.sequence(*anim.intro_courte(l, h, ident, accroche, v.get("intro_s", 5), 30))
+        voix = o.get("voix") or {}
+        if voix.get("intro"):  # intro calée sur les trois phrases de la voix off
+            a, b, c = voix["intro"]
+            tB = len(a) / 44100 + 0.1
+            tC = tB + len(b) / 44100 + 0.1
+            tGo = tC + voix.get("on_y_va", len(c) / 44100 * 0.75)
+            duree_intro = tC + len(c) / 44100 + 0.45
+            for t_voix, morceau in ((0.05, a), (tB, b), (tC, c)):
+                mt.sons.append((mt.t + t_voix, morceau))
+            mt.sequence(*anim.intro_courte(l, h, ident, accroche, duree_intro, 30, (tB, tC, tGo)))
+        else:
+            mt.sequence(*anim.intro_courte(l, h, ident, accroche, v.get("intro_s", 5), 30))
     musique_fichier = charger_musique(v.get("musique_intro", ""), mt.t - debut)
+    volume_intro = 0.22 if (o.get("voix") or {}).get("intro") else 0.32  # musique plus douce sous la voix
     mt.sons.append((debut, musique_fichier if musique_fichier is not None
-                    else musique(style_musique(cfg, ep.categorie, o), mt.t - debut)))
+                    else musique(style_musique(cfg, ep.categorie, o), mt.t - debut, volume_intro)))
     n = 1
     for manche in ep.script["manches"]:
         if len(ep.script["manches"]) > 1:
@@ -126,9 +142,13 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
                                        f"{manche['libelle']} — {len(manche['questions'])} questions",
                                        cote_mascotte="droite"),
                     v["transition_s"], son="intro")
-        _questions(mt, l, h, ident, manche["questions"], v, n, total)
+        voix_q = (o.get("voix") or {}).get("questions")
+        _questions(mt, l, h, ident, manche["questions"], v, n, total,
+                   voix=voix_q[n - 1:n - 1 + len(manche["questions"])] if voix_q else None)
         n += len(manche["questions"])
-    if o.get("style") != "perso":  # chaîne : écran de fin YouTube (prochain défi + abonnement)
+    if o.get("style") != "perso":  # chaîne : écran de fin YouTube (2 carrés pour les prochaines vidéos)
+        if (o.get("voix") or {}).get("fin") is not None:
+            mt.sons.append((mt.t + 0.4, o["voix"]["fin"]))
         mt.plan(slides.ecran_fin(l, h, ident), v["outro_s"], son="gong")
     else:  # quiz personnalisé : message de fin du client
         mt.plan(slides.ecran_titre(l, h, ident, o.get("conclusion_titre", "Bravo à tous !"),

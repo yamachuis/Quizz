@@ -73,3 +73,13 @@ thème s'y prête. Réglage par catégorie : culture générale, films, continen
 pop énergique, électro / house, trap / hip-hop, jeu vidéo 8-bit. Démonstration : [musiques_au_choix.mp4](apercu/musiques_au_choix.mp4).
 La musique joue pendant tout le short (volume réglable) et pendant l'intro des vidéos longues.
 Pour une qualité « studio », une vraie musique libre de droits peut être utilisée (`musique_intro`).
+
+## Voix off (02/12/2026)
+Voix choisie : **Hugo – Punchy French Creator** (ElevenLabs). Échantillon : [echantillon_voix_hugo.mp4](apercu/echantillon_voix_hugo.mp4)
+(intro, 3 questions avec la réponse, fin). Coût mesuré : **498 crédits** pour ≈ 390 caractères, une seule version,
+modèle eleven_flash_v2_5.
+- Les phrases de l'intro sont accélérées de 15 % et les animations se calent sur la voix : l'intro dure ≈ 6,6 s
+  (le texte complet ne tient pas en 5 s à l'oral).
+- La voix lit chaque question au début, puis annonce la réponse à la révélation ; fin : « Clique sur ta prochaine
+  vidéo et n'oublie pas de t'abonner ! ».
+- La musique baisse sous la voix ; un limiteur doux évite la saturation.

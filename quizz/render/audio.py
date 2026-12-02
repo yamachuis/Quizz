@@ -101,6 +101,16 @@ def charger_musique(chemin: str, duree: float, volume: float = 0.35) -> np.ndarr
     return piste * volume
 
 
+def charger_segment(chemin: str, debut: float, fin: float, tempo: float = 1.0, gain: float = 0.95) -> np.ndarray:
+    """Extrait un passage d'un fichier audio (voix off), avec accélération éventuelle sans changer la hauteur."""
+    import subprocess
+    filtre = f"atempo={tempo}" if abs(tempo - 1) > 1e-3 else "anull"
+    brut = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{debut:.3f}", "-to", f"{fin:.3f}", "-i", str(chemin),
+                           "-af", filtre, "-ac", "1", "-ar", str(TAUX), "-f", "s16le", "-"],
+                          capture_output=True, check=True).stdout
+    return np.frombuffer(brut, dtype="<i2").astype(float) / 32768 * gain
+
+
 def ecrire_piste(evenements: list[tuple[float, object]], duree: float, chemin: Path) -> None:
     """evenements : (instant, nom d'un son de SONS ou tableau numpy déjà synthétisé)."""
     piste = np.zeros(int(TAUX * duree) + TAUX)
@@ -108,7 +118,8 @@ def ecrire_piste(evenements: list[tuple[float, object]], duree: float, chemin: P
         s = SONS[nom] if isinstance(nom, str) else nom
         i = int(t * TAUX)
         piste[i:i + len(s)] += s[: len(piste) - i]
-    piste = np.clip(piste, -1, 1)
+    # limiteur doux : quasi linéaire pour les sons normaux, arrondit les pics (voix + musique + effets)
+    piste = np.tanh(piste * 1.15) * 0.9
     with wave.open(str(chemin), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
