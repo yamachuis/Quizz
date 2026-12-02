@@ -44,3 +44,11 @@ pour les formats rapides, et un principe compris en une seconde (« devine… »
 Mercredi et dimanche, à tour de rôle :
 devine le mot en émojis → culture générale 50 questions → drapeaux et pays → animaux express →
 films et séries en émojis → football → grand quiz « vrai ou faux ».
+
+
+## Décision de l'investisseur (02/12/2026)
+- **Format « Devine le mot en émojis » adopté** : banque de démonstration de 30 rébus (`data/banque/rebus_emojis.json`).
+- **Nouvelle rotation adoptée** (mercredi et dimanche) : devine le mot en émojis → culture générale → drapeaux et pays
+  (continents) → animaux express → films et séries → football → vrai ou faux.
+- Banques encore vides : continents (drapeaux), animaux express, films et séries, football, vrai ou faux. Elles seront
+  remplies par l'agent 2 (étape 1 du plan) ; l'orchestrateur signale chaque épisode bloqué tant qu'elles sont vides.

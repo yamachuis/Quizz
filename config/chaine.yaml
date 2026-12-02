@@ -76,15 +76,20 @@ short:
 calendrier:
   jours_video: [mercredi, dimanche]
   reference: "2026-11-30"   # point de départ de la rotation
-  rotation: [culture_generale, enigmes_visuelles, films_dessins_animes, continents,
-             intrus_emojis, musique, familial_mixte]
+  # Rotation proposée par Scout et validée le 02/12/2026 (sujets de quiz les plus vus sur YouTube)
+  rotation: [rebus_emojis, culture_generale, continents, animaux_express, films_dessins_animes,
+             football, vrai_ou_faux]
 
 # Couleur du badge de chaque catégorie (le fond reste toujours orange) et texte de la miniature
 categories:
   culture_generale:     {libelle: "Culture générale", musique: electro, fond: ["#3BA0FF", "#0B4FB3"], accroche: "Connais-tu bien la culture générale ?",               badge: "#1E78E6", miniature: ["QUIZ CULTURE", "GÉNÉRALE"]}
-  films_dessins_animes: {libelle: "Films & dessins animés", musique: electro, fond: ["#FF5FA8", "#B3125E"], accroche: "Connais-tu bien les dessins animés ?",         badge: "#E91E63", miniature: ["QUIZ", "FILMS"]}
+  films_dessins_animes: {libelle: "Films & séries", musique: electro, fond: ["#FF5FA8", "#B3125E"], accroche: "Connais-tu bien les films et les séries ?",         badge: "#E91E63", miniature: ["QUIZ", "FILMS"]}
   enigmes_visuelles:    {libelle: "Énigmes & défis visuels", musique: chiptune, fond: ["#FF5A4E", "#C3121F"], accroche: "Sauras-tu deviner tous les mots ?",        badge: "#7C3AED", miniature: ["DEVINE LE", "MOT"]}
   musique:              {libelle: "Musique & chansons", musique: trap, fond: ["#B26BFF", "#5B1FB3"], accroche: "Connais-tu bien la musique ?",             badge: "#E11D48", miniature: ["QUIZ", "MUSIQUE"]}
   intrus_emojis:        {libelle: "Trouve l'intrus & émojis", musique: chiptune, fond: ["#4CD964", "#11803A"], accroche: "Sauras-tu trouver l'intrus ?",       badge: "#16A34A", miniature: ["TROUVE", "L'INTRUS"]}
   continents:           {libelle: "Continents & cultures du monde", musique: electro, fond: ["#2FD3C5", "#0A7F8C"], accroche: "Connais-tu bien la géographie ?", badge: "#0891B2", miniature: ["TOUR DU", "MONDE"]}
+  rebus_emojis:         {libelle: "Devine le mot en émojis", musique: chiptune, fond: ["#FF4F7B", "#B0103C"], accroche: "Sauras-tu deviner les mots en émojis ?", badge: "#E11D48", miniature: ["DEVINE LE MOT", "EN ÉMOJIS"]}
+  animaux_express:      {libelle: "Animaux express", musique: electro, fond: ["#F7B733", "#B45309"], accroche: "Connais-tu bien les animaux ?", badge: "#D97706", miniature: ["ANIMAUX", "EXPRESS"]}
+  football:             {libelle: "Football", musique: electro, fond: ["#34D058", "#14532D"], accroche: "Es-tu un vrai fan de foot ?", badge: "#16A34A", miniature: ["QUIZ", "FOOTBALL"]}
+  vrai_ou_faux:         {libelle: "Vrai ou faux", musique: pop, fond: ["#A78BFA", "#5B21B6"], accroche: "Vrai ou faux ? À toi de jouer !", badge: "#7C3AED", miniature: ["VRAI", "OU FAUX ?"]}
   familial_mixte:       {libelle: "Grand quiz familial", musique: pop, fond: ["#FFB02E", "#F25C05"], accroche: "Qui sera le champion de la famille ?",            badge: "#9333EA", miniature: ["QUIZ", "FAMILLE"], mixte: true}

@@ -319,7 +319,9 @@ def _carte_teaser(q: dict, libelle: str, couleur: tuple, taille: int) -> Image.I
     im = Image.new("RGBA", (taille + 20, int(taille * 1.25) + 30), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     S.pilule(d, (10, 10, taille + 10, taille + 10), S.BLANC, S.VIOLET, 8, rayon=int(taille * 0.16))
-    if q.get("type") == "mot_cache":
+    if q.get("type") == "rebus":
+        S.elements_rebus(im, d, (30, 30, taille - 10, taille - 10), q["elements"][:3])
+    elif q.get("type") == "mot_cache":
         cache = " ".join(c if i in q["visibles"] else "_" for i, c in enumerate(q["mot"]))
         S.texte_centre(d, cache, (30, 30, taille - 10, taille - 10), int(taille * 0.2))
     else:

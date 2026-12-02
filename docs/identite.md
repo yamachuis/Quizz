@@ -16,7 +16,9 @@ Références fournies le 29/11/2026 : voir `docs/inspiration/`.
 | Miniatures | bandeau rouge en haut (texte blanc + mot clé jaune), fond orange, élément central (lettres à trous ou 3 émojis) |
 | Badge de catégorie | culture générale bleu, films rose, énigmes violet, musique rouge, intrus vert, continents turquoise, famille violet |
 
-Formats disponibles dans le moteur de rendu :
+Formats disponibles dans le moteur de rendu (le rébus émojis est ajouté le 02/12/2026) :
+- **Devine le mot en émojis** (rébus) : 1 à 4 émojis ou textes (ex. 🍎 + 2 + 🥖), chrono, réponse dans un bandeau vert
+  avec l'explication. Exemple : [echantillon_rebus_short.mp4](apercu/echantillon_rebus_short.mp4).
 - **QCM** : question, illustration, 4 réponses, chrono 10 s, révélation avec explication.
 - **Devine le mot** : lettres à trous (ex. B _ N _ N _), chrono, révélation des lettres et de l'émoji.
 

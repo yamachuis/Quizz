@@ -26,6 +26,8 @@ def duree_prevue(script: dict, cfg_video: dict) -> float:
 def controler_question(q: dict) -> list[str]:
     if q.get("type") == "mot_cache":
         return controler_mot_cache(q)
+    if q.get("type") == "rebus":
+        return controler_rebus(q)
     pb = []
     qid = q.get("id", "?")
     if len(q["question"]) > MAX_QUESTION:
@@ -53,6 +55,19 @@ def controler_mot_cache(q: dict) -> list[str]:
         pb.append(f"{qid} : lettres visibles invalides")
     if not q.get("emoji"):
         pb.append(f"{qid} : illustration émoji manquante")
+    if len(q.get("indice", "")) > 40:
+        pb.append(f"{qid} : indice trop long")
+    if not q.get("verifie"):
+        pb.append(f"{qid} : réponse non vérifiée")
+    return pb
+
+
+def controler_rebus(q: dict) -> list[str]:
+    pb, qid = [], q.get("id", "?")
+    if not 1 <= len(q.get("elements", [])) <= 4:
+        pb.append(f"{qid} : 1 à 4 éléments attendus")
+    if not q.get("reponse_texte") or len(q["reponse_texte"]) > 30:
+        pb.append(f"{qid} : réponse manquante ou trop longue")
     if len(q.get("indice", "")) > 40:
         pb.append(f"{qid} : indice trop long")
     if not q.get("verifie"):

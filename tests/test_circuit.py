@@ -24,8 +24,8 @@ def store(tmp_path):
 def test_calendrier(store):
     from quizz.calendrier import dates_shorts
     assert categorie_du_jour(store.config, date(2026, 11, 30)) is None                 # lundi : pas de vidéo longue
-    assert categorie_du_jour(store.config, date(2026, 12, 2)) == "culture_generale"    # mercredi
-    assert categorie_du_jour(store.config, date(2026, 12, 6)) == "enigmes_visuelles"   # dimanche
+    assert categorie_du_jour(store.config, date(2026, 12, 2)) == "rebus_emojis"        # mercredi
+    assert categorie_du_jour(store.config, date(2026, 12, 6)) == "culture_generale"    # dimanche
     assert len(dates_shorts(store.config, date(2026, 12, 2))) == 4                     # mer -> sam
     assert len(dates_shorts(store.config, date(2026, 12, 6))) == 3                     # dim -> mar
 
@@ -67,14 +67,14 @@ def test_controles_qualite_detectent_les_erreurs(store):
 def test_orchestrateur_planifie_et_bloque_proprement(store):
     orch = Orchestrateur(store)
     eps = orch.planifier(date(2026, 11, 30), 14)
-    assert [e.id for e in eps] == ["2026-12-02-culture_generale", "2026-12-06-enigmes_visuelles",
-                                   "2026-12-09-films_dessins_animes", "2026-12-13-continents"]
+    assert [e.id for e in eps] == ["2026-12-02-rebus_emojis", "2026-12-06-culture_generale",
+                                   "2026-12-09-continents", "2026-12-13-animaux_express"]
     assert orch.planifier(date(2026, 11, 30), 14) == []  # idempotent
     rapport = orch.executer(jusqu_a="script_valide")
     ok = [l for l in rapport if l.startswith("OK")]
-    assert ok == ["OK      2026-12-02-culture_generale -> script_valide",
-                  "OK      2026-12-06-enigmes_visuelles -> script_valide"]
-    assert any("2026-12-09-films_dessins_animes" in l and "aucune question" in l for l in rapport)
+    assert ok == ["OK      2026-12-02-rebus_emojis -> script_valide",
+                  "OK      2026-12-06-culture_generale -> script_valide"]
+    assert any("2026-12-09-continents" in l and "aucune question" in l for l in rapport)
     etat = orch.etat(date(2026, 11, 30))
     assert "ALERTE" in etat
 
@@ -84,6 +84,12 @@ def test_mot_cache_valide(store):
     assert qualite.controler_script(s, store.config, set()) == []
     q = dict(s["manches"][0]["questions"][0], visibles=list(range(20)))
     assert qualite.controler_question(q)
+
+
+def test_rebus_valide(store):
+    s = assembler("ep-5", store.banque(["rebus_emojis"]), set(), store.config)
+    assert qualite.controler_script(s, store.config, set()) == []
+    assert all(q["type"] == "rebus" for m in s["manches"] for q in m["questions"])
 
 
 def test_rendu_short(store, tmp_path):

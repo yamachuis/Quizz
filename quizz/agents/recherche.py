@@ -19,12 +19,17 @@ TITRES = {
         "Culture générale : feras-tu un sans-faute ?",
         "Le quiz que 90 % des gens ratent au niveau 3",
     ],
-    "films_dessins_animes": ["Devine le film en 10 secondes", "Quiz dessins animés : es-tu incollable ?"],
+    "films_dessins_animes": ["Devine le film en émojis", "Quiz films et séries : es-tu incollable ?"],
     "enigmes_visuelles": ["Énigmes et défis visuels : 30 casse-têtes", "Trouve la différence le plus vite possible"],
     "musique": ["Quiz musique : connais-tu ces chansons ?", "Devine la chanson à partir des paroles"],
     "intrus_emojis": ["Trouve l'intrus en 10 secondes", "Devine le mot avec des émojis"],
     "continents": ["Quiz Afrique : 30 questions sur le continent", "Tour du monde en 30 questions"],
     "familial_mixte": ["Le grand quiz familial du dimanche", "Parents contre enfants : qui gagnera ?"],
+    "rebus_emojis": ["Devine 30 mots en émojis", "Devine le mot en émojis : seuls les génies trouvent tout",
+                     "30 rébus en émojis : es-tu assez malin ?"],
+    "animaux_express": ["Devine 30 animaux en 5 secondes", "Quiz animaux express : 30 questions"],
+    "football": ["Quiz foot : es-tu un vrai fan ?", "30 questions sur le football"],
+    "vrai_ou_faux": ["Vrai ou faux : 30 affirmations folles", "Vrai ou faux ? 30 questions pour te piéger"],
 }
 
 

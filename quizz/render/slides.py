@@ -336,6 +336,38 @@ def marque_laterale(img: Image.Image, ident: dict) -> None:
     img.alpha_composite(b, (l - b.width - 8, y))
 
 
+def est_texte(element: str) -> bool:
+    """Un élément de rébus est du texte (« 2 », « ON ») s'il ne contient que des lettres latines et des chiffres."""
+    return all(c.isascii() or c in "ÀÂÉÈÊËÎÏÔÙÛÜÇàâéèêëîïôùûüç'" for c in element)
+
+
+def elements_rebus(img, d, zone, elements: list[str]) -> None:
+    """Les éléments du rébus, en grand et côte à côte (émojis ou texte)."""
+    x0, y0, x1, y1 = zone
+    n = len(elements)
+    t = min(y1 - y0, (x1 - x0) / (n * 1.15), 330)
+    ecart = t * 0.15
+    x = x0 + ((x1 - x0) - (n * t + (n - 1) * ecart)) / 2
+    for el in elements:
+        cx, cy = x + t / 2, (y0 + y1) / 2
+        if est_texte(el):
+            f = police(int(t * 0.8))
+            d.text((cx, cy + t * 0.03 + int(t * 0.06)), el, font=f, fill=OMBRE, anchor="mm",
+                   stroke_width=max(4, int(t * 0.07)), stroke_fill=OMBRE)
+            d.text((cx, cy), el, font=f, fill=BLANC, anchor="mm", stroke_width=max(4, int(t * 0.07)), stroke_fill=VIOLET)
+        else:
+            e = emoji(el, int(t * 0.92))
+            img.paste(e, (int(cx - e.width / 2), int(cy - e.height / 2)), e)
+        x += t + ecart
+
+
+def reponse_rebus(d, cx, cy, texte: str, portrait: bool) -> None:
+    larg, haut = (900, 180) if portrait else (1000, 170)
+    pilule(d, (cx - larg / 2, cy - haut / 2, cx + larg / 2, cy + haut / 2), VERT, BLANC, 8)
+    texte_centre(d, texte, (cx - larg / 2 + 40, cy - haut / 2 + 10, cx + larg / 2 - 40, cy + haut / 2 - 10),
+                 int(haut * 0.55), couleur=BLANC)
+
+
 # --- écrans ------------------------------------------------------------------
 def ecran_question(l, h, ident: dict, q: dict, num: int, total: int, niveau: int | None,
                    restant: int | None, duree: int, revele: bool, pied: str | None = None) -> Image.Image:
@@ -348,15 +380,23 @@ def ecran_question(l, h, ident: dict, q: dict, num: int, total: int, niveau: int
     pilule(d, m.question, BLANC, VIOLET, 9, rayon=60 if m.portrait else None)
     x0, y0, x1, y1 = m.question
     pad = 60
-    enonce = q["indice"] if q.get("type") == "mot_cache" else q["question"]
+    enonce = q["indice"] if q.get("type") in ("mot_cache", "rebus") else q["question"]
     if revele and q.get("explication"):
         coupe = y0 + (y1 - y0) * 0.55
         texte_centre(d, enonce, (x0 + pad, y0 + 15, x1 - pad, coupe), 60)
         texte_centre(d, q["explication"], (x0 + pad, coupe, x1 - pad, y1 - 20), 40, couleur=VERT_FONCE)
     else:
-        texte_centre(d, enonce, (x0 + pad, y0 + 20, x1 - pad, y1 - 20), 80 if q.get("type") == "mot_cache" else 70)
+        texte_centre(d, enonce, (x0 + pad, y0 + 20, x1 - pad, y1 - 20),
+                     80 if q.get("type") in ("mot_cache", "rebus") else 70)
 
-    if q.get("type") == "mot_cache":
+    if q.get("type") == "rebus":
+        elements_rebus(img, d, m.tuiles, q["elements"])
+        cx, cy, r = m.chrono_mot
+        if revele:
+            reponse_rebus(d, cx, cy, q["reponse_texte"], m.portrait)
+        else:
+            chrono(d, cx, cy, r, restant, duree, revele)
+    elif q.get("type") == "mot_cache":
         tuiles(d, m.tuiles, q["mot"], set(q["visibles"]), revele)
         cx, cy, r = m.chrono_mot
         if revele:
@@ -483,7 +523,17 @@ def miniature(ident: dict, accroche: list[str], q_vedette: dict, emojis: list[st
     d.text((x + d.textlength(blanc, font=f), 80), jaune, font=f, fill=(255, 235, 0), anchor="lm",
            stroke_width=ep, stroke_fill=(120, 10, 20))
     a_mascotte = mascotte(10) is not None
-    if q_vedette.get("type") == "mot_cache":
+    if q_vedette.get("type") == "rebus":
+        n = len(q_vedette["elements"])
+        t = 260
+        x = (l - (n * t + (n - 1) * 30)) / 2 - (80 if a_mascotte else 0)
+        for el in q_vedette["elements"]:
+            pilule(d, (x, 230, x + t, 230 + t), BLANC, VIOLET, 6, rayon=40)
+            elements_rebus(img, d, (x + 20, 250, x + t - 20, 230 + t - 20), [el])
+            x += t + 30
+        pilule(d, (l / 2 - 300, 560, l / 2 + 300, 660), (230, 30, 40), BLANC, 6)
+        d.text((l / 2, 610), "= ???", font=police(64), fill=BLANC, anchor="mm")
+    elif q_vedette.get("type") == "mot_cache":
         zone = (40, 215, l - 40, 435)
         tuiles(d, zone, q_vedette["mot"], set(q_vedette["visibles"]), False)
         cachees = [i for i in range(len(q_vedette["mot"])) if i not in q_vedette["visibles"]]
