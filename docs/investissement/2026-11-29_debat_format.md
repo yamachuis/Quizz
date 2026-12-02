@@ -217,3 +217,11 @@ recommande Creator. La voix n'est pas encore branchée dans le moteur de rendu :
   18 ans et plus). Point d'information à préparer quand l'investisseur le demandera.
 - Quiz personnalisés : cibles à privilégier : anniversaires d'ados, soirées entre amis, EVJF/EVG, soirées
   étudiantes, classes de collège et lycée, associations.
+
+## Décision du 02/12/2026 : voix off
+- Voix retenue : **Hugo – Punchy French Creator** (ElevenLabs), après comparaison avec Léo, Anatole, Noé, Jeunot et
+  Corentin (Corentin coûte 2,4 fois plus cher ; les autres coûtent le même prix qu'Hugo).
+- Coût mesuré : ≈ 1,3 crédit par caractère avec le modèle eleven_flash_v2_5, une seule version par génération.
+- Estimation si Hugo lit tout (intro, questions, réponses, fin) : ≈ 3 000 crédits par vidéo longue de 30 questions,
+  ≈ 600 par short, soit ≈ 45 000 crédits par mois → forfait ElevenLabs **Creator** (≈ 22 $ par mois), dans le budget.
+- Règle : aucune génération de voix sans l'accord de l'investisseur sur le coût, lot par lot.
