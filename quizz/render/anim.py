@@ -242,8 +242,22 @@ def sous_titre(img: Image.Image, texte: str, progres: float = 1.0) -> None:
     coller_centre(img, calque, l / 2, h * 0.88, 0.85 + 0.15 * doux(progres))
 
 
+@lru_cache(maxsize=32)
+def tuile_emoji(car: str, taille: int) -> Image.Image:
+    im = Image.new("RGBA", (taille + 16, taille + 26), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    S.pilule(d, (8, 8, taille + 8, taille + 8), S.BLANC, S.VIOLET, max(4, taille // 30), rayon=taille * 0.2)
+    e = S.emoji(car, int(taille * 0.66))
+    im.paste(e, (int(8 + (taille - e.width) / 2), int(8 + (taille - e.height) / 2)), e)
+    return im
+
+
+POSITIONS_ILLUSTRATIONS = [(0.07, 0.15), (0.93, 0.15), (0.07, 0.84), (0.93, 0.84), (0.3, 0.11), (0.7, 0.11),
+                           (0.3, 0.88), (0.7, 0.88)]  # en haut et en bas : jamais sur le texte
+
+
 def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0, fps: int = 30,
-                 temps: tuple[float, float, float] | None = None):
+                 temps: tuple[float, float, float] | None = None, illustrations: list[str] | None = None):
     """Intro de 5 s : « Bienvenue sur Cool Quiz » / « N'oublie pas de t'abonner… » / accroche / « On y va ! ».
     Emblème : la couronne qui tourne entre COOL et QUIZ (sans mascotte). Sous-titres = texte de la voix off."""
     e = duree / 5.0
@@ -278,6 +292,11 @@ def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0,
                 angle = 1080 * doux(phase(t, 0.35 * e, 0.95 * e)) + 360 * doux(phase(t, 1.2 * e, 1.5 * e))
                 etincelles(d, cxc, cy, tc * 0.75, phase(t, 0.6 * e, 0.85 * e))
                 coller_centre(img, couronne_tournante(tc, angle), cxc, cy + math.sin(t * 6) * h * 0.008, pc)
+            for k, car in enumerate((illustrations or [])[:4]):  # aperçu du quiz dès le début
+                x, y = [(0.09, 0.15), (0.91, 0.15), (0.09, 0.78), (0.91, 0.78)][k]
+                p_i = rebond(phase(t, 0.5 * e + k * 0.08, 0.75 * e + k * 0.08), k=2.4)
+                coller_centre(img, tuile_emoji(car, int(h * 0.16)), x * l, y * h + math.sin(t * 4 + k) * 8,
+                              p_i, math.sin(t * 3 + k) * 8)
             sous_titre(img, f"Bienvenue sur {ident['nom']} !", phase(t, 0.2 * e, 0.4 * e))
         elif t < tC:  # B. N'oublie pas de t'abonner (bouton + flèche vers le bas)
             u = t - tB
@@ -294,6 +313,11 @@ def intro_courte(l: int, h: int, ident: dict, accroche: str, duree: float = 5.0,
             sous_titre(img, "N'oublie pas de t'abonner pour de nouveaux quiz fun !", phase(u, 0, 0.2 * e))
         else:  # C. Accroche du thème puis ON Y VA !
             u = t - tC
+            for k, car in enumerate((illustrations or [])[:len(POSITIONS_ILLUSTRATIONS)]):  # images du quiz
+                x, y = POSITIONS_ILLUSTRATIONS[k]
+                p_i = rebond(phase(u, k * 0.07, k * 0.07 + 0.25), k=2.4)
+                coller_centre(img, tuile_emoji(car, int(h * 0.18)), x * l, y * h + math.sin(t * 5 + k) * 10,
+                              p_i, math.sin(t * 4 + k * 1.7) * 10)
             if t < tGo:
                 coller_centre(img, acc1, l / 2, h * 0.36, 2.0 - 1.0 * rebond(phase(u, 0, 0.2 * e)))
                 if u >= 0.2 * e:

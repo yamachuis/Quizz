@@ -71,6 +71,18 @@ def identite(cfg: dict, categorie: str | None = None) -> dict:
             "transparent": bool(cfg["identite"].get("fond_anime", False))}
 
 
+def illustrations(script: dict, nb: int = 8) -> list[str]:
+    """Émojis qui illustrent l'épisode (montrés pendant l'intro), un par question, sans doublon."""
+    vus = []
+    for m in script.get("manches", []):
+        for q in m["questions"]:
+            car = q["elements"][0] if q.get("type") == "rebus" else q.get("emoji")
+            if car and car not in vus and not slides.est_texte(car):
+                vus.append(car)
+    # on alterne les niveaux pour donner un aperçu de tout le quiz
+    return vus[::max(1, len(vus) // nb)][:nb]
+
+
 def style_musique(cfg: dict, categorie: str | None, options: dict | None = None) -> str:
     """Musique de la vidéo : celle demandée (quiz personnalisé), sinon celle de la catégorie, sinon celle par défaut."""
     o = options or {}
@@ -82,13 +94,19 @@ def fond_de(ident: dict, l: int, h: int) -> Path | None:
     return boucle(l, h, ident["clair"], ident["fonce"], CACHE_FONDS) if ident.get("transparent") else None
 
 
-def _questions(mt: Montage, l, h, ident, questions, cfg_q, numero0, total, pied=None, voix=None):
-    """voix : liste facultative de (audio de la question, audio de la réponse), une paire par question."""
+def _questions(mt: Montage, l, h, ident, questions, cfg_q, numero0, total, pied=None, voix=None, annonce=None):
+    """voix : liste facultative de (audio de la question, audio de la réponse), une paire par question.
+    annonce : audio facultatif dit avant la première question (« On passe au niveau moyen ! »)."""
     duree = cfg_q["compte_a_rebours_s"]
     for k, q in enumerate(questions):
         num, niv = numero0 + k, q.get("niveau")
+        decalage = 0.15
+        if k == 0 and annonce is not None:
+            mt.sons.append((mt.t + 0.1, annonce))
+            mt.sons.append((mt.t + 0.05, "whoosh"))
+            decalage = 0.1 + len(annonce) / 44100 + 0.15
         if voix and k < len(voix) and voix[k][0] is not None:
-            mt.sons.append((mt.t + 0.15, voix[k][0]))
+            mt.sons.append((mt.t + decalage, voix[k][0]))
             mt.sons.append((mt.t + cfg_q["lecture_s"] + duree + 0.1, voix[k][1]))
         mt.plan(slides.ecran_question(l, h, ident, q, num, total, niv, None, duree, False, pied),
                 cfg_q["lecture_s"])
@@ -128,9 +146,11 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
             duree_intro = tC + len(c) / 44100 + 0.45
             for t_voix, morceau in ((0.05, a), (tB, b), (tC, c)):
                 mt.sons.append((mt.t + t_voix, morceau))
-            mt.sequence(*anim.intro_courte(l, h, ident, accroche, duree_intro, 30, (tB, tC, tGo)))
+            mt.sequence(*anim.intro_courte(l, h, ident, accroche, duree_intro, 30, (tB, tC, tGo),
+                                           illustrations(ep.script)))
         else:
-            mt.sequence(*anim.intro_courte(l, h, ident, accroche, v.get("intro_s", 5), 30))
+            mt.sequence(*anim.intro_courte(l, h, ident, accroche, v.get("intro_s", 5), 30,
+                                           illustrations=illustrations(ep.script)))
     musique_fichier = charger_musique(v.get("musique_intro", ""), mt.t - debut)
     volume_intro = 0.16 if (o.get("voix") or {}).get("intro") else 0.32  # musique plus douce sous la voix
     mt.sons.append((debut, musique_fichier if musique_fichier is not None
@@ -138,14 +158,17 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
     debut_questions = mt.t
     n = 1
     for manche in ep.script["manches"]:
-        if len(ep.script["manches"]) > 1:
+        if len(ep.script["manches"]) > 1 and v.get("pages_niveaux", True):
             mt.plan(slides.ecran_titre(l, h, ident, f"NIVEAU {manche['niveau']}",
                                        f"{manche['libelle']} — {len(manche['questions'])} questions",
                                        cote_mascotte="droite"),
                     v["transition_s"], son="intro")
         voix_q = (o.get("voix") or {}).get("questions")
+        annonces = (o.get("voix") or {}).get("niveaux") or []
+        k_manche = ep.script["manches"].index(manche)
         _questions(mt, l, h, ident, manche["questions"], v, n, total,
-                   voix=voix_q[n - 1:n - 1 + len(manche["questions"])] if voix_q else None)
+                   voix=voix_q[n - 1:n - 1 + len(manche["questions"])] if voix_q else None,
+                   annonce=annonces[k_manche] if k_manche < len(annonces) else None)
         n += len(manche["questions"])
     volume_q = v.get("volume_musique_questions", 0)
     if volume_q > 0 and mt.t > debut_questions:  # musique de fond légère sous les questions
