@@ -73,6 +73,7 @@ def fabriquer(chemin: Path, cfg: dict, sortie: Path) -> tuple[Path, list[str]]:
     contact = cfg["chaine"].get("contact", "")
     options = {
         "style": "perso",
+        "musique": cmd.get("musique", "pop"),  # festif par défaut ; au choix : pop, electro, trap, chiptune
         "sous_titre": cmd.get("sous_titre") or f"{len(ep.script['manches'][0]['questions'])} questions · Compte tes points !",
         "compte_a_rebours_s": cmd.get("compte_a_rebours_s", 10),
         "conclusion_titre": cmd.get("conclusion_titre", "Bravo à tous !"),

@@ -4,6 +4,7 @@
 titre: "Le grand quiz des 40 ans de Sophie"
 sous_titre: "Qui connaît le mieux Sophie ?"
 compte_a_rebours_s: 10        # secondes pour répondre
+musique: pop                  # pop, electro, trap ou chiptune
 # conclusion_titre: "Joyeux anniversaire Sophie !"
 # conclusion_texte: "Avec tout notre amour"
 questions:

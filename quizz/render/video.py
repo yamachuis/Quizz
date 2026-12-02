@@ -71,6 +71,13 @@ def identite(cfg: dict, categorie: str | None = None) -> dict:
             "transparent": bool(cfg["identite"].get("fond_anime", False))}
 
 
+def style_musique(cfg: dict, categorie: str | None, options: dict | None = None) -> str:
+    """Musique de la vidéo : celle demandée (quiz personnalisé), sinon celle de la catégorie, sinon celle par défaut."""
+    o = options or {}
+    return (o.get("musique") or cfg["categories"].get(categorie or "", {}).get("musique")
+            or cfg["video"].get("style_musique", "electro"))
+
+
 def fond_de(ident: dict, l: int, h: int) -> Path | None:
     return boucle(l, h, ident["clair"], ident["fonce"], CACHE_FONDS) if ident.get("transparent") else None
 
@@ -111,7 +118,7 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
         mt.sequence(*anim.intro_courte(l, h, ident, accroche, v.get("intro_s", 5), 30))
     musique_fichier = charger_musique(v.get("musique_intro", ""), mt.t - debut)
     mt.sons.append((debut, musique_fichier if musique_fichier is not None
-                    else musique(v.get("style_musique", "pop"), mt.t - debut)))
+                    else musique(style_musique(cfg, ep.categorie, o), mt.t - debut)))
     n = 1
     for manche in ep.script["manches"]:
         if len(ep.script["manches"]) > 1:
@@ -144,7 +151,7 @@ def rendre_short(ep: Episode, cfg: dict, dossier: Path, k: int = 0) -> Path:
     mt.plan(slides.ecran_titre_vertical(l, h, ident, "Ton prochain défi t'attend sur la chaîne !",
                                         f"Abonne-toi à {ident['nom']} !"),
             s["fin_s"], son="gong")
-    mt.sons.append((0.0, musique(cfg["video"].get("style_musique", "pop"), mt.t, s.get("volume_musique", 0.16))))
+    mt.sons.append((0.0, musique(style_musique(cfg, ep.categorie), mt.t, s.get("volume_musique", 0.16))))
     sortie = mt.exporter(dossier / f"short_{k + 1}.mp4", fond_de(ident, l, h))
     shutil.rmtree(mt.dossier)
     return sortie

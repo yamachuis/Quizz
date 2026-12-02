@@ -65,7 +65,11 @@ mascotte sur le côté. Mode d'emploi YouTube (écran de fin cliquable et filigr
 Échantillons : [mini-vidéo](apercu/echantillon_video.mp4) · [short « Devine le mot »](apercu/echantillon_short.mp4)
 
 ## Musique (30/11/2026)
-4 musiques synthétisées par le programme (libres de droits), au choix dans `config/chaine.yaml` (`style_musique`) :
+Choix de l'investisseur (02/12/2026) : **électro (2) et 8-bit (4) la plupart du temps**, pop (1) et trap (3) quand le
+thème s'y prête. Réglage par catégorie : culture générale, films, continents → électro ; énigmes, intrus / émojis →
+8-bit ; musique → trap ; grand quiz familial et quiz personnalisés → pop.
+
+4 musiques synthétisées par le programme (libres de droits), réglables dans `config/chaine.yaml` (`musique` par catégorie) :
 pop énergique, électro / house, trap / hip-hop, jeu vidéo 8-bit. Démonstration : [musiques_au_choix.mp4](apercu/musiques_au_choix.mp4).
 La musique joue pendant tout le short (volume réglable) et pendant l'intro des vidéos longues.
 Pour une qualité « studio », une vraie musique libre de droits peut être utilisée (`musique_intro`).
