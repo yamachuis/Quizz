@@ -225,3 +225,11 @@ recommande Creator. La voix n'est pas encore branchée dans le moteur de rendu :
 - Estimation si Hugo lit tout (intro, questions, réponses, fin) : ≈ 3 000 crédits par vidéo longue de 30 questions,
   ≈ 600 par short, soit ≈ 45 000 crédits par mois → forfait ElevenLabs **Creator** (≈ 22 $ par mois), dans le budget.
 - Règle : aucune génération de voix sans l'accord de l'investisseur sur le coût, lot par lot.
+
+## Suivi des crédits ElevenLabs
+| Date | Usage | Crédits |
+|---|---|---|
+| 02/12/2026 | Échantillon (intro, 3 questions, fin) | 498 |
+| 02/12/2026 | Vidéo complète de 12 min : 36 questions et réponses | 3 276 |
+| | **Total** | **3 774** |
+Mesure réelle : une vidéo de 36 questions avec la voix complète ≈ 3 800 crédits (intro et fin comprises).

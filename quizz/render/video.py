@@ -135,6 +135,7 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
     volume_intro = 0.16 if (o.get("voix") or {}).get("intro") else 0.32  # musique plus douce sous la voix
     mt.sons.append((debut, musique_fichier if musique_fichier is not None
                     else musique(style_musique(cfg, ep.categorie, o), mt.t - debut, volume_intro)))
+    debut_questions = mt.t
     n = 1
     for manche in ep.script["manches"]:
         if len(ep.script["manches"]) > 1:
@@ -146,6 +147,9 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
         _questions(mt, l, h, ident, manche["questions"], v, n, total,
                    voix=voix_q[n - 1:n - 1 + len(manche["questions"])] if voix_q else None)
         n += len(manche["questions"])
+    volume_q = v.get("volume_musique_questions", 0)
+    if volume_q > 0 and mt.t > debut_questions:  # musique de fond légère sous les questions
+        mt.sons.append((debut_questions, musique(style_musique(cfg, ep.categorie, o), mt.t - debut_questions, volume_q)))
     if o.get("style") != "perso":  # chaîne : écran de fin YouTube (2 carrés pour les prochaines vidéos)
         if (o.get("voix") or {}).get("fin") is not None:
             mt.sons.append((mt.t + 0.4, o["voix"]["fin"]))
