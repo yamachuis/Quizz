@@ -17,7 +17,10 @@ def pour_la_voix(texte: str) -> str:
     """Transforme les symboles en mots prononçables par la voix off."""
     for symbole, mots in A_DIRE:
         texte = texte.replace(symbole, mots)
-    return " ".join(texte.split())
+    texte = " ".join(texte.split())
+    while "! !" in texte or "? !" in texte:
+        texte = texte.replace("! !", "!").replace("? !", "?")
+    return texte
 
 
 def voix_question(q: dict) -> tuple[str, str]:
@@ -30,7 +33,7 @@ def voix_question(q: dict) -> tuple[str, str]:
             pour_la_voix(f"Réponse {LETTRES[q['reponse']]} : {q['choix'][q['reponse']]} !"))
 
 
-def script_markdown(titre: str, categorie: str, manches: list[dict], cfg: dict, duree_intro: float = 6.6) -> str:
+def script_markdown(titre: str, categorie: str, manches: list[dict], cfg: dict, duree_intro: float = 7.8) -> str:
     v = cfg["video"]
     cat = cfg["categories"].get(categorie, {})
     par_q = v["lecture_s"] + v["compte_a_rebours_s"] + v["revelation_s"]

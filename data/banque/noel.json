@@ -1,0 +1,619 @@
+{
+ "categorie": "noel",
+ "version": 1,
+ "note": "Spécial Noël (décembre 2026). Réponses vérifiées ; à relire par l'investisseur.",
+ "questions": [
+  {
+   "id": "no-0001",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "De quelle couleur est le costume du Père Noël ?",
+   "choix": [
+    "Vert",
+    "Rouge",
+    "Bleu",
+    "Violet"
+   ],
+   "reponse": 1,
+   "explication": "Rouge et blanc, avec une grande barbe blanche.",
+   "emoji": "❄️",
+   "verifie": true
+  },
+  {
+   "id": "no-0002",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Que tire le Père Noël dans le ciel la nuit de Noël ?",
+   "choix": [
+    "Un carrosse",
+    "Un traîneau",
+    "Une montgolfière",
+    "Un bateau"
+   ],
+   "reponse": 1,
+   "explication": "Un traîneau tiré par ses rennes.",
+   "emoji": "🌙",
+   "verifie": true
+  },
+  {
+   "id": "no-0003",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Comment s'appelle le célèbre renne au nez rouge ?",
+   "choix": [
+    "Comète",
+    "Rudolph",
+    "Éclair",
+    "Tonnerre"
+   ],
+   "reponse": 1,
+   "explication": "Rudolph, dont le nez rouge éclaire la route.",
+   "emoji": "🦌",
+   "verifie": true
+  },
+  {
+   "id": "no-0004",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Quel jour fête-t-on Noël ?",
+   "choix": [
+    "Le 24 décembre",
+    "Le 25 décembre",
+    "Le 26 décembre",
+    "Le 31 décembre"
+   ],
+   "reponse": 1,
+   "explication": "Le 25 décembre ; le réveillon a lieu le 24 au soir.",
+   "emoji": "📅",
+   "verifie": true
+  },
+  {
+   "id": "no-0005",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Que place-t-on souvent tout en haut du sapin ?",
+   "choix": [
+    "Une étoile",
+    "Une chaussette",
+    "Une bougie",
+    "Un ruban"
+   ],
+   "reponse": 0,
+   "explication": "Une étoile (ou parfois un ange).",
+   "emoji": "🎁",
+   "verifie": true
+  },
+  {
+   "id": "no-0006",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Comment s'appelle le gâteau roulé de Noël ?",
+   "choix": [
+    "La galette",
+    "La bûche",
+    "Le kouglof",
+    "Le fraisier"
+   ],
+   "reponse": 1,
+   "explication": "La bûche de Noël.",
+   "emoji": "🍽️",
+   "verifie": true
+  },
+  {
+   "id": "no-0007",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Quel personnage vert déteste Noël dans un célèbre conte ?",
+   "choix": [
+    "Le Grinch",
+    "Shrek",
+    "Yoda",
+    "Hulk"
+   ],
+   "reponse": 0,
+   "explication": "Le Grinch, du Dr Seuss.",
+   "emoji": "📖",
+   "verifie": true
+  },
+  {
+   "id": "no-0008",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Combien de cases compte un calendrier de l'Avent classique ?",
+   "choix": [
+    "12",
+    "24",
+    "25",
+    "31"
+   ],
+   "reponse": 1,
+   "explication": "24 cases, du 1er au 24 décembre.",
+   "emoji": "🗓️",
+   "verifie": true
+  },
+  {
+   "id": "no-0009",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Que laisse-t-on au Père Noël dans les pays anglo-saxons ?",
+   "choix": [
+    "Du lait et des biscuits",
+    "Une pizza",
+    "Des pâtes",
+    "Du fromage"
+   ],
+   "reponse": 0,
+   "explication": "Du lait et des biscuits (et une carotte pour les rennes).",
+   "emoji": "🌟",
+   "verifie": true
+  },
+  {
+   "id": "no-0010",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Par où le Père Noël entre-t-il dans les maisons selon la légende ?",
+   "choix": [
+    "La fenêtre",
+    "La cheminée",
+    "La cave",
+    "Le garage"
+   ],
+   "reponse": 1,
+   "explication": "Il descend par la cheminée.",
+   "emoji": "🏠",
+   "verifie": true
+  },
+  {
+   "id": "no-0011",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "Que dépose-t-on au pied du sapin en France le soir du réveillon ?",
+   "choix": [
+    "Ses chaussures",
+    "Un parapluie",
+    "Une lampe",
+    "Une valise"
+   ],
+   "reponse": 0,
+   "explication": "Ses souliers, pour que le Père Noël y laisse les cadeaux.",
+   "emoji": "🎄",
+   "verifie": true
+  },
+  {
+   "id": "no-0012",
+   "categorie": "noel",
+   "niveau": 1,
+   "type": "qcm",
+   "question": "En quelle saison tombe Noël en France ?",
+   "choix": [
+    "Le printemps",
+    "L'été",
+    "L'automne",
+    "L'hiver"
+   ],
+   "reponse": 3,
+   "explication": "L'hiver commence vers le 21 décembre.",
+   "emoji": "🌍",
+   "verifie": true
+  },
+  {
+   "id": "no-0013",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quel pays offre chaque année le grand sapin de Trafalgar Square, à Londres ?",
+   "choix": [
+    "La Norvège",
+    "Le Canada",
+    "L'Allemagne",
+    "La Suède"
+   ],
+   "reponse": 0,
+   "explication": "Oslo l'offre depuis 1947 pour remercier le Royaume-Uni.",
+   "emoji": "🌲",
+   "verifie": true
+  },
+  {
+   "id": "no-0014",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Dans quel pays est-il de tradition de manger du poulet frit KFC à Noël ?",
+   "choix": [
+    "Le Japon",
+    "Le Brésil",
+    "L'Australie",
+    "Le Mexique"
+   ],
+   "reponse": 0,
+   "explication": "Une tradition née d'une publicité en 1974.",
+   "emoji": "🍗",
+   "verifie": true
+  },
+  {
+   "id": "no-0015",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Comment appelle-t-on le Père Noël en Italie ?",
+   "choix": [
+    "Babbo Natale",
+    "Papá Noel",
+    "Santa Claus",
+    "Julenisse"
+   ],
+   "reponse": 0,
+   "explication": "Babbo Natale veut dire « papa Noël ».",
+   "emoji": "🎅",
+   "verifie": true
+  },
+  {
+   "id": "no-0016",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Combien de rennes tirent le traîneau, sans compter Rudolph ?",
+   "choix": [
+    "6",
+    "8",
+    "10",
+    "12"
+   ],
+   "reponse": 1,
+   "explication": "Huit rennes, comme dans le poème de 1823.",
+   "emoji": "🛷",
+   "verifie": true
+  },
+  {
+   "id": "no-0017",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quel saint est à l'origine du personnage du Père Noël ?",
+   "choix": [
+    "Saint Pierre",
+    "Saint Nicolas",
+    "Saint Martin",
+    "Saint Jean"
+   ],
+   "reponse": 1,
+   "explication": "Saint Nicolas, évêque de Myre, connu pour ses dons.",
+   "emoji": "⛪",
+   "verifie": true
+  },
+  {
+   "id": "no-0018",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Dans quelle ville se trouve le « village du Père Noël » en Laponie finlandaise ?",
+   "choix": [
+    "Rovaniemi",
+    "Oslo",
+    "Stockholm",
+    "Helsinki"
+   ],
+   "reponse": 0,
+   "explication": "Rovaniemi, sur le cercle polaire arctique.",
+   "emoji": "🏘️",
+   "verifie": true
+  },
+  {
+   "id": "no-0019",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Combien de desserts compte la tradition provençale de Noël ?",
+   "choix": [
+    "7",
+    "10",
+    "13",
+    "15"
+   ],
+   "reponse": 2,
+   "explication": "Les treize desserts de Provence.",
+   "emoji": "🍮",
+   "verifie": true
+  },
+  {
+   "id": "no-0020",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quel gâteau épicé, souvent en forme de bonhomme, est typique de Noël ?",
+   "choix": [
+    "Le pain d'épices",
+    "Le macaron",
+    "La madeleine",
+    "La crêpe"
+   ],
+   "reponse": 0,
+   "explication": "Le pain d'épices, au miel et aux épices.",
+   "emoji": "✨",
+   "verifie": true
+  },
+  {
+   "id": "no-0021",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quelle ville française a l'un des plus anciens marchés de Noël d'Europe ?",
+   "choix": [
+    "Lyon",
+    "Strasbourg",
+    "Marseille",
+    "Bordeaux"
+   ],
+   "reponse": 1,
+   "explication": "Le Christkindelsmärik de Strasbourg existe depuis 1570.",
+   "emoji": "🏰",
+   "verifie": true
+  },
+  {
+   "id": "no-0022",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Quel film de 1990 raconte l'histoire d'un enfant oublié seul chez lui à Noël ?",
+   "choix": [
+    "Maman, j'ai raté l'avion !",
+    "Le Grinch",
+    "Elfe",
+    "Le Pôle Express"
+   ],
+   "reponse": 0,
+   "explication": "Avec Macaulay Culkin dans le rôle de Kevin.",
+   "emoji": "🎬",
+   "verifie": true
+  },
+  {
+   "id": "no-0023",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Comment dit-on « Joyeux Noël » en espagnol ?",
+   "choix": [
+    "Buon Natale",
+    "Feliz Navidad",
+    "Frohe Weihnachten",
+    "Merry Christmas"
+   ],
+   "reponse": 1,
+   "explication": "Feliz Navidad !",
+   "emoji": "💬",
+   "verifie": true
+  },
+  {
+   "id": "no-0024",
+   "categorie": "noel",
+   "niveau": 2,
+   "type": "qcm",
+   "question": "Que fête-t-on le 6 janvier en mangeant une galette ?",
+   "choix": [
+    "La Chandeleur",
+    "L'Épiphanie",
+    "Mardi gras",
+    "Le Nouvel An"
+   ],
+   "reponse": 1,
+   "explication": "L'Épiphanie, avec la fève et la couronne.",
+   "emoji": "👑",
+   "verifie": true
+  },
+  {
+   "id": "no-0025",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "En quelle année le chant « Douce nuit » a-t-il été chanté pour la première fois ?",
+   "choix": [
+    "1718",
+    "1818",
+    "1918",
+    "1968"
+   ],
+   "reponse": 1,
+   "explication": "Le 24 décembre 1818, à Oberndorf.",
+   "emoji": "🎵",
+   "verifie": true
+  },
+  {
+   "id": "no-0026",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Dans quel pays est né le chant « Douce nuit » ?",
+   "choix": [
+    "L'Allemagne",
+    "L'Autriche",
+    "La Suisse",
+    "La Pologne"
+   ],
+   "reponse": 1,
+   "explication": "En Autriche, près de Salzbourg.",
+   "emoji": "🎶",
+   "verifie": true
+  },
+  {
+   "id": "no-0027",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel pays fête Noël le 7 janvier, selon le calendrier julien ?",
+   "choix": [
+    "La Russie",
+    "La Suède",
+    "Le Portugal",
+    "L'Irlande"
+   ],
+   "reponse": 0,
+   "explication": "L'Église orthodoxe russe suit le calendrier julien.",
+   "emoji": "📆",
+   "verifie": true
+  },
+  {
+   "id": "no-0028",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Comment s'appelle la gentille sorcière qui apporte des cadeaux en Italie le 6 janvier ?",
+   "choix": [
+    "La Befana",
+    "Baba Yaga",
+    "Morgane",
+    "Circé"
+   ],
+   "reponse": 0,
+   "explication": "La Befana passe la nuit du 5 au 6 janvier.",
+   "emoji": "🧹",
+   "verifie": true
+  },
+  {
+   "id": "no-0029",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel pays fête la Sainte-Lucie le 13 décembre avec une couronne de bougies ?",
+   "choix": [
+    "La Suède",
+    "L'Espagne",
+    "La Grèce",
+    "Le Canada"
+   ],
+   "reponse": 0,
+   "explication": "Une jeune fille porte une couronne de bougies.",
+   "emoji": "🕯️",
+   "verifie": true
+  },
+  {
+   "id": "no-0030",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "En quelle année trouve-t-on la plus ancienne mention d'un sapin de Noël, à Sélestat ?",
+   "choix": [
+    "1321",
+    "1521",
+    "1721",
+    "1921"
+   ],
+   "reponse": 1,
+   "explication": "Un registre de 1521 en Alsace en parle.",
+   "emoji": "📜",
+   "verifie": true
+  },
+  {
+   "id": "no-0031",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Combien de cadeaux reçoit-on en tout dans la chanson « Les douze jours de Noël » ?",
+   "choix": [
+    "78",
+    "144",
+    "300",
+    "364"
+   ],
+   "reponse": 3,
+   "explication": "1 + 3 + 6 + … : 364 cadeaux au total !",
+   "emoji": "🎁",
+   "verifie": true
+  },
+  {
+   "id": "no-0032",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Dans quel pays est née la tradition du calendrier de l'Avent ?",
+   "choix": [
+    "L'Allemagne",
+    "La France",
+    "L'Italie",
+    "L'Angleterre"
+   ],
+   "reponse": 0,
+   "explication": "En Allemagne, au XIXe siècle.",
+   "emoji": "🚪",
+   "verifie": true
+  },
+  {
+   "id": "no-0033",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel est le sapin de Noël le plus vendu en France ?",
+   "choix": [
+    "Le Nordmann",
+    "L'épicéa",
+    "Le pin sylvestre",
+    "Le Douglas"
+   ],
+   "reponse": 0,
+   "explication": "Le Nordmann, qui perd peu ses aiguilles.",
+   "emoji": "🌲",
+   "verifie": true
+  },
+  {
+   "id": "no-0034",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel compositeur a écrit le ballet « Casse-Noisette » ?",
+   "choix": [
+    "Mozart",
+    "Tchaïkovski",
+    "Chopin",
+    "Vivaldi"
+   ],
+   "reponse": 1,
+   "explication": "Tchaïkovski, en 1892.",
+   "emoji": "🩰",
+   "verifie": true
+  },
+  {
+   "id": "no-0035",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quelle ancienne tradition la bûche de Noël rappelle-t-elle ?",
+   "choix": [
+    "Brûler une grosse bûche",
+    "Planter un arbre",
+    "Couper du bois",
+    "Décorer la porte"
+   ],
+   "reponse": 0,
+   "explication": "Autrefois, on brûlait une grosse bûche dans la cheminée pendant les fêtes.",
+   "emoji": "🏡",
+   "verifie": true
+  },
+  {
+   "id": "no-0036",
+   "categorie": "noel",
+   "niveau": 3,
+   "type": "qcm",
+   "question": "Quel pays a inventé les cartes de vœux de Noël, en 1843 ?",
+   "choix": [
+    "Les États-Unis",
+    "Le Royaume-Uni",
+    "La France",
+    "L'Allemagne"
+   ],
+   "reponse": 1,
+   "explication": "L'Anglais Henry Cole a fait imprimer les premières en 1843.",
+   "emoji": "💌",
+   "verifie": true
+  }
+ ]
+}

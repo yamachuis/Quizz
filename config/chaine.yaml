@@ -76,8 +76,15 @@ short:
 # Vidéos longues : 2 par semaine, les catégories tournent d'une vidéo à l'autre.
 # Shorts : 1 par jour, tirés de la dernière vidéo longue.
 calendrier:
-  jours_video: [mercredi, dimanche]
-  reference: "2026-11-30"   # point de départ de la rotation
+  jours_video: [mercredi, vendredi, dimanche]   # 3 vidéos longues par semaine (sprint décidé le 02/12/2026)
+  # Épisodes spéciaux (remplacent la rotation ce jour-là, sans la décaler)
+  speciaux:
+    "2026-12-04": noel
+    "2026-12-11": noel
+    "2026-12-18": noel
+    "2026-12-23": noel
+    "2026-12-30": nouvel_an
+  reference: "2026-12-06"   # point de départ de la rotation (lancement de la chaîne : semaine du 2 décembre)
   # Rotation proposée par Scout et validée le 02/12/2026 (sujets de quiz les plus vus sur YouTube)
   rotation: [rebus_emojis, culture_generale, continents, animaux_express, films_dessins_animes,
              football, vrai_ou_faux]
@@ -94,4 +101,6 @@ categories:
   animaux_express:      {libelle: "Animaux express", musique: electro, fond: ["#F7B733", "#B45309"], accroche: "Connais-tu bien les animaux ?", badge: "#D97706", miniature: ["ANIMAUX", "EXPRESS"]}
   football:             {libelle: "Football", musique: electro, fond: ["#34D058", "#14532D"], accroche: "Es-tu un vrai fan de foot ?", badge: "#16A34A", miniature: ["QUIZ", "FOOTBALL"]}
   vrai_ou_faux:         {libelle: "Vrai ou faux", musique: pop, fond: ["#A78BFA", "#5B21B6"], accroche: "Vrai ou faux ? À toi de jouer !", badge: "#7C3AED", miniature: ["VRAI", "OU FAUX ?"]}
+  noel:                 {libelle: "Spécial Noël", musique: pop, fond: ["#F2464F", "#8E0C1C"], accroche: "Es-tu un vrai expert de Noël ?", badge: "#16A34A", miniature: ["QUIZ DE", "NOËL"]}
+  nouvel_an:            {libelle: "Spécial Nouvel An", musique: electro, fond: ["#C084FC", "#4C1D95"], accroche: "Prêt pour le quiz du Nouvel An ?", badge: "#F59E0B", miniature: ["QUIZ DU", "NOUVEL AN"]}
   familial_mixte:       {libelle: "Grand quiz familial", musique: pop, fond: ["#FFB02E", "#F25C05"], accroche: "Qui sera le champion de la famille ?",            badge: "#9333EA", miniature: ["QUIZ", "FAMILLE"], mixte: true}

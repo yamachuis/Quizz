@@ -24,9 +24,11 @@ def store(tmp_path):
 def test_calendrier(store):
     from quizz.calendrier import dates_shorts
     assert categorie_du_jour(store.config, date(2026, 11, 30)) is None                 # lundi : pas de vidéo longue
-    assert categorie_du_jour(store.config, date(2026, 12, 2)) == "rebus_emojis"        # mercredi
-    assert categorie_du_jour(store.config, date(2026, 12, 6)) == "culture_generale"    # dimanche
-    assert len(dates_shorts(store.config, date(2026, 12, 2))) == 4                     # mer -> sam
+    assert categorie_du_jour(store.config, date(2026, 12, 4)) == "noel"                # vendredi : spécial Noël
+    assert categorie_du_jour(store.config, date(2026, 12, 6)) == "rebus_emojis"        # dimanche : départ rotation
+    assert categorie_du_jour(store.config, date(2026, 12, 9)) == "culture_generale"    # mercredi
+    assert categorie_du_jour(store.config, date(2026, 12, 13)) == "continents"         # le spécial ne décale pas
+    assert len(dates_shorts(store.config, date(2026, 12, 4))) == 2                     # ven -> sam
     assert len(dates_shorts(store.config, date(2026, 12, 6))) == 3                     # dim -> mar
 
 
@@ -67,14 +69,16 @@ def test_controles_qualite_detectent_les_erreurs(store):
 def test_orchestrateur_planifie_et_bloque_proprement(store):
     orch = Orchestrateur(store)
     eps = orch.planifier(date(2026, 11, 30), 14)
-    assert [e.id for e in eps] == ["2026-12-02-rebus_emojis", "2026-12-06-culture_generale",
-                                   "2026-12-09-continents", "2026-12-13-animaux_express"]
+    assert [e.id for e in eps] == ["2026-12-02-vrai_ou_faux", "2026-12-04-noel", "2026-12-06-rebus_emojis",
+                                   "2026-12-09-culture_generale", "2026-12-11-noel", "2026-12-13-continents"]
     assert orch.planifier(date(2026, 11, 30), 14) == []  # idempotent
     rapport = orch.executer(jusqu_a="script_valide")
     ok = [l for l in rapport if l.startswith("OK")]
-    assert ok == ["OK      2026-12-02-rebus_emojis -> script_valide",
-                  "OK      2026-12-06-culture_generale -> script_valide"]
-    assert any("2026-12-09-continents" in l and "aucune question" in l for l in rapport)
+    assert ok == ["OK      2026-12-04-noel -> script_valide",
+                  "OK      2026-12-06-rebus_emojis -> script_valide",
+                  "OK      2026-12-09-culture_generale -> script_valide"]
+    assert any("2026-12-11-noel" in l and "banque insuffisante" in l for l in rapport)
+    assert any("2026-12-13-continents" in l and "aucune question" in l for l in rapport)
     etat = orch.etat(date(2026, 11, 30))
     assert "ALERTE" in etat
 

@@ -6,18 +6,26 @@ from datetime import date, timedelta
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
 
+def special(config: dict, jour: date) -> str | None:
+    return (config["calendrier"].get("speciaux") or {}).get(jour.isoformat())
+
+
 def est_jour_video(config: dict, jour: date) -> bool:
-    return JOURS[jour.weekday()] in config["calendrier"]["jours_video"]
+    return JOURS[jour.weekday()] in config["calendrier"]["jours_video"] or special(config, jour) is not None
 
 
 def categorie_du_jour(config: dict, jour: date) -> str | None:
-    """Catégorie de la vidéo longue de ce jour, ou None si ce n'est pas un jour de vidéo longue."""
+    """Catégorie de la vidéo longue de ce jour, ou None si ce n'est pas un jour de vidéo longue.
+    Un épisode spécial (Noël…) remplace la rotation ce jour-là sans la décaler."""
+    if special(config, jour):
+        return special(config, jour)
     if not est_jour_video(config, jour):
         return None
     cal = config["calendrier"]
     ref = date.fromisoformat(cal["reference"])
     debut, fin = sorted((ref, jour))
-    n = sum(1 for i in range((fin - debut).days) if est_jour_video(config, debut + timedelta(days=i)))
+    n = sum(1 for i in range((fin - debut).days)
+            if est_jour_video(config, debut + timedelta(days=i)) and not special(config, debut + timedelta(days=i)))
     rang = n if jour >= ref else -n
     return cal["rotation"][rang % len(cal["rotation"])]
 

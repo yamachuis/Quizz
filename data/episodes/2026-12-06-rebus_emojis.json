@@ -1,0 +1,771 @@
+{
+ "id": "2026-12-06-rebus_emojis",
+ "date": "2026-12-06",
+ "categorie": "rebus_emojis",
+ "statut": "script_valide",
+ "titre": "Devine le mot en émojis : seuls les génies trouvent tout",
+ "script": {
+  "manches": [
+   {
+    "niveau": 1,
+    "libelle": "Facile",
+    "questions": [
+     {
+      "id": "re-0007",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "⭐",
+       "🐟"
+      ],
+      "reponse_texte": "Étoile de mer",
+      "explication": "Une étoile… qui vit dans la mer.",
+      "verifie": true
+     },
+     {
+      "id": "re-0004",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🔥",
+       "🐶"
+      ],
+      "reponse_texte": "Hot-dog",
+      "explication": "Hot (chaud) + dog (chien) !",
+      "verifie": true
+     },
+     {
+      "id": "re-0001",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🎅",
+       "🎄"
+      ],
+      "reponse_texte": "Noël",
+      "explication": "Le père Noël et le sapin.",
+      "verifie": true
+     },
+     {
+      "id": "re-0002",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🥚",
+       "🐰"
+      ],
+      "reponse_texte": "Pâques",
+      "explication": "Les œufs et le lapin de Pâques.",
+      "verifie": true
+     },
+     {
+      "id": "re-0010",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "✈️",
+       "🧳"
+      ],
+      "reponse_texte": "Voyage",
+      "explication": "L'avion et la valise.",
+      "verifie": true
+     },
+     {
+      "id": "re-0008",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🐝",
+       "🏠"
+      ],
+      "reponse_texte": "Ruche",
+      "explication": "La maison des abeilles.",
+      "verifie": true
+     },
+     {
+      "id": "re-0003",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🍿",
+       "🎬"
+      ],
+      "reponse_texte": "Cinéma",
+      "explication": "Pop-corn et clap de tournage.",
+      "verifie": true
+     },
+     {
+      "id": "re-0005",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🦶",
+       "⚽"
+      ],
+      "reponse_texte": "Football",
+      "explication": "Le pied et le ballon.",
+      "verifie": true
+     },
+     {
+      "id": "re-0006",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🎂",
+       "🎉"
+      ],
+      "reponse_texte": "Anniversaire",
+      "explication": "Gâteau et fête.",
+      "verifie": true
+     },
+     {
+      "id": "re-0009",
+      "categorie": "rebus_emojis",
+      "niveau": 1,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "💍",
+       "👰"
+      ],
+      "reponse_texte": "Mariage",
+      "explication": "La bague et la mariée.",
+      "verifie": true
+     }
+    ]
+   },
+   {
+    "niveau": 2,
+    "libelle": "Moyen",
+    "questions": [
+     {
+      "id": "re-0014",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🔥",
+       "🚒"
+      ],
+      "reponse_texte": "Pompier",
+      "explication": "Le feu et le camion de pompiers.",
+      "verifie": true
+     },
+     {
+      "id": "re-0019",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🎻",
+       "🎺",
+       "🥁"
+      ],
+      "reponse_texte": "Orchestre",
+      "explication": "Plein d'instruments ensemble.",
+      "verifie": true
+     },
+     {
+      "id": "re-0012",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🐉",
+       "🍎"
+      ],
+      "reponse_texte": "Fruit du dragon",
+      "explication": "Dragon + fruit.",
+      "verifie": true
+     },
+     {
+      "id": "re-0011",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🌙",
+       "🍯"
+      ],
+      "reponse_texte": "Lune de miel",
+      "explication": "Lune + miel.",
+      "verifie": true
+     },
+     {
+      "id": "re-0018",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🌋",
+       "🔥"
+      ],
+      "reponse_texte": "Éruption",
+      "explication": "Le volcan crache du feu.",
+      "verifie": true
+     },
+     {
+      "id": "re-0017",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🐠",
+       "🏠"
+      ],
+      "reponse_texte": "Aquarium",
+      "explication": "La maison des poissons.",
+      "verifie": true
+     },
+     {
+      "id": "re-0016",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🍫",
+       "🥚"
+      ],
+      "reponse_texte": "Œuf en chocolat",
+      "explication": "Chocolat + œuf.",
+      "verifie": true
+     },
+     {
+      "id": "re-0020",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🌧️",
+       "☀️"
+      ],
+      "reponse_texte": "Arc-en-ciel",
+      "explication": "Pluie + soleil.",
+      "verifie": true
+     },
+     {
+      "id": "re-0015",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🧊",
+       "🏔️"
+      ],
+      "reponse_texte": "Glacier",
+      "explication": "Glace + montagne.",
+      "verifie": true
+     },
+     {
+      "id": "re-0013",
+      "categorie": "rebus_emojis",
+      "niveau": 2,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🌍",
+       "🔄"
+      ],
+      "reponse_texte": "Tour du monde",
+      "explication": "Faire le tour de la Terre.",
+      "verifie": true
+     }
+    ]
+   },
+   {
+    "niveau": 3,
+    "libelle": "Difficile",
+    "questions": [
+     {
+      "id": "re-0024",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🪱",
+       "🧄"
+      ],
+      "reponse_texte": "Versailles",
+      "explication": "Ver + ail = Versailles !",
+      "verifie": true
+     },
+     {
+      "id": "re-0030",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🧦",
+       "⏰"
+      ],
+      "reponse_texte": "Bateau",
+      "explication": "Bas + tôt = bateau !",
+      "verifie": true
+     },
+     {
+      "id": "re-0021",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🍎",
+       "2",
+       "🥖"
+      ],
+      "reponse_texte": "Pomme de pin",
+      "explication": "Pomme + de (2) + pain = pomme de pin !",
+      "verifie": true
+     },
+     {
+      "id": "re-0028",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🪙",
+       "🍚"
+      ],
+      "reponse_texte": "Souris",
+      "explication": "Sou + riz = souris !",
+      "verifie": true
+     },
+     {
+      "id": "re-0025",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🛏️",
+       "ON"
+      ],
+      "reponse_texte": "Lyon",
+      "explication": "Lit + on = Lyon !",
+      "verifie": true
+     },
+     {
+      "id": "re-0027",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "👣",
+       "🍚"
+      ],
+      "reponse_texte": "Paris",
+      "explication": "Pas + riz = Paris !",
+      "verifie": true
+     },
+     {
+      "id": "re-0029",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🐱",
+       "🪴"
+      ],
+      "reponse_texte": "Chapeau",
+      "explication": "Chat + pot = chapeau !",
+      "verifie": true
+     },
+     {
+      "id": "re-0023",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🐱",
+       "💧"
+      ],
+      "reponse_texte": "Château",
+      "explication": "Chat + eau = château !",
+      "verifie": true
+     },
+     {
+      "id": "re-0026",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🍚",
+       "DO"
+      ],
+      "reponse_texte": "Rideau",
+      "explication": "Riz + do = rideau !",
+      "verifie": true
+     },
+     {
+      "id": "re-0022",
+      "categorie": "rebus_emojis",
+      "niveau": 3,
+      "type": "rebus",
+      "indice": "Devine le mot !",
+      "elements": [
+       "🌊",
+       "6"
+      ],
+      "reponse_texte": "Merci",
+      "explication": "Mer + six = merci !",
+      "verifie": true
+     }
+    ]
+   }
+  ],
+  "shorts": [
+   [
+    {
+     "id": "re-0007",
+     "categorie": "rebus_emojis",
+     "niveau": 1,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "⭐",
+      "🐟"
+     ],
+     "reponse_texte": "Étoile de mer",
+     "explication": "Une étoile… qui vit dans la mer.",
+     "verifie": true
+    },
+    {
+     "id": "re-0004",
+     "categorie": "rebus_emojis",
+     "niveau": 1,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🔥",
+      "🐶"
+     ],
+     "reponse_texte": "Hot-dog",
+     "explication": "Hot (chaud) + dog (chien) !",
+     "verifie": true
+    },
+    {
+     "id": "re-0014",
+     "categorie": "rebus_emojis",
+     "niveau": 2,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🔥",
+      "🚒"
+     ],
+     "reponse_texte": "Pompier",
+     "explication": "Le feu et le camion de pompiers.",
+     "verifie": true
+    },
+    {
+     "id": "re-0019",
+     "categorie": "rebus_emojis",
+     "niveau": 2,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🎻",
+      "🎺",
+      "🥁"
+     ],
+     "reponse_texte": "Orchestre",
+     "explication": "Plein d'instruments ensemble.",
+     "verifie": true
+    },
+    {
+     "id": "re-0024",
+     "categorie": "rebus_emojis",
+     "niveau": 3,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🪱",
+      "🧄"
+     ],
+     "reponse_texte": "Versailles",
+     "explication": "Ver + ail = Versailles !",
+     "verifie": true
+    }
+   ],
+   [
+    {
+     "id": "re-0001",
+     "categorie": "rebus_emojis",
+     "niveau": 1,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🎅",
+      "🎄"
+     ],
+     "reponse_texte": "Noël",
+     "explication": "Le père Noël et le sapin.",
+     "verifie": true
+    },
+    {
+     "id": "re-0002",
+     "categorie": "rebus_emojis",
+     "niveau": 1,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🥚",
+      "🐰"
+     ],
+     "reponse_texte": "Pâques",
+     "explication": "Les œufs et le lapin de Pâques.",
+     "verifie": true
+    },
+    {
+     "id": "re-0012",
+     "categorie": "rebus_emojis",
+     "niveau": 2,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🐉",
+      "🍎"
+     ],
+     "reponse_texte": "Fruit du dragon",
+     "explication": "Dragon + fruit.",
+     "verifie": true
+    },
+    {
+     "id": "re-0011",
+     "categorie": "rebus_emojis",
+     "niveau": 2,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🌙",
+      "🍯"
+     ],
+     "reponse_texte": "Lune de miel",
+     "explication": "Lune + miel.",
+     "verifie": true
+    },
+    {
+     "id": "re-0030",
+     "categorie": "rebus_emojis",
+     "niveau": 3,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🧦",
+      "⏰"
+     ],
+     "reponse_texte": "Bateau",
+     "explication": "Bas + tôt = bateau !",
+     "verifie": true
+    }
+   ],
+   [
+    {
+     "id": "re-0010",
+     "categorie": "rebus_emojis",
+     "niveau": 1,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "✈️",
+      "🧳"
+     ],
+     "reponse_texte": "Voyage",
+     "explication": "L'avion et la valise.",
+     "verifie": true
+    },
+    {
+     "id": "re-0008",
+     "categorie": "rebus_emojis",
+     "niveau": 1,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🐝",
+      "🏠"
+     ],
+     "reponse_texte": "Ruche",
+     "explication": "La maison des abeilles.",
+     "verifie": true
+    },
+    {
+     "id": "re-0018",
+     "categorie": "rebus_emojis",
+     "niveau": 2,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🌋",
+      "🔥"
+     ],
+     "reponse_texte": "Éruption",
+     "explication": "Le volcan crache du feu.",
+     "verifie": true
+    },
+    {
+     "id": "re-0017",
+     "categorie": "rebus_emojis",
+     "niveau": 2,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🐠",
+      "🏠"
+     ],
+     "reponse_texte": "Aquarium",
+     "explication": "La maison des poissons.",
+     "verifie": true
+    },
+    {
+     "id": "re-0021",
+     "categorie": "rebus_emojis",
+     "niveau": 3,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🍎",
+      "2",
+      "🥖"
+     ],
+     "reponse_texte": "Pomme de pin",
+     "explication": "Pomme + de (2) + pain = pomme de pin !",
+     "verifie": true
+    }
+   ],
+   [
+    {
+     "id": "re-0003",
+     "categorie": "rebus_emojis",
+     "niveau": 1,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🍿",
+      "🎬"
+     ],
+     "reponse_texte": "Cinéma",
+     "explication": "Pop-corn et clap de tournage.",
+     "verifie": true
+    },
+    {
+     "id": "re-0005",
+     "categorie": "rebus_emojis",
+     "niveau": 1,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🦶",
+      "⚽"
+     ],
+     "reponse_texte": "Football",
+     "explication": "Le pied et le ballon.",
+     "verifie": true
+    },
+    {
+     "id": "re-0016",
+     "categorie": "rebus_emojis",
+     "niveau": 2,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🍫",
+      "🥚"
+     ],
+     "reponse_texte": "Œuf en chocolat",
+     "explication": "Chocolat + œuf.",
+     "verifie": true
+    },
+    {
+     "id": "re-0020",
+     "categorie": "rebus_emojis",
+     "niveau": 2,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🌧️",
+      "☀️"
+     ],
+     "reponse_texte": "Arc-en-ciel",
+     "explication": "Pluie + soleil.",
+     "verifie": true
+    },
+    {
+     "id": "re-0028",
+     "categorie": "rebus_emojis",
+     "niveau": 3,
+     "type": "rebus",
+     "indice": "Devine le mot !",
+     "elements": [
+      "🪙",
+      "🍚"
+     ],
+     "reponse_texte": "Souris",
+     "explication": "Sou + riz = souris !",
+     "verifie": true
+    }
+   ]
+  ]
+ },
+ "fichiers": {},
+ "publication": null,
+ "journal": [
+  {
+   "quand": "2026-12-02T11:28:08+00:00",
+   "agent": "orchestrateur",
+   "niveau": "info",
+   "message": "épisode planifié"
+  },
+  {
+   "quand": "2026-12-02T11:28:09+00:00",
+   "agent": "agent1_recherche",
+   "niveau": "info",
+   "message": "titre choisi : Devine le mot en émojis : seuls les génies trouvent tout"
+  },
+  {
+   "quand": "2026-12-02T11:28:09+00:00",
+   "agent": "agent2_scripts",
+   "niveau": "info",
+   "message": "30 questions assemblées"
+  },
+  {
+   "quand": "2026-12-02T11:28:09+00:00",
+   "agent": "controle_qualite",
+   "niveau": "info",
+   "message": "conforme -> script_valide"
+  }
+ ]
+}

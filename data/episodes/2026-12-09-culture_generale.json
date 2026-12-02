@@ -1,0 +1,30 @@
+{
+ "id": "2026-12-09-culture_generale",
+ "date": "2026-12-09",
+ "categorie": "culture_generale",
+ "statut": "sujet",
+ "titre": "Culture générale : feras-tu un sans-faute ?",
+ "script": null,
+ "fichiers": {},
+ "publication": null,
+ "journal": [
+  {
+   "quand": "2026-12-02T11:28:08+00:00",
+   "agent": "orchestrateur",
+   "niveau": "info",
+   "message": "épisode planifié"
+  },
+  {
+   "quand": "2026-12-02T11:28:09+00:00",
+   "agent": "agent1_recherche",
+   "niveau": "info",
+   "message": "titre choisi : Culture générale : feras-tu un sans-faute ?"
+  },
+  {
+   "quand": "2026-12-02T11:28:09+00:00",
+   "agent": "orchestrateur",
+   "niveau": "erreur",
+   "message": "banque insuffisante niveau 1 : 0/10 questions neuves"
+  }
+ ]
+}

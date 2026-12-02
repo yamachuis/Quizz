@@ -1,0 +1,30 @@
+{
+ "id": "2026-12-13-continents",
+ "date": "2026-12-13",
+ "categorie": "continents",
+ "statut": "sujet",
+ "titre": "Quiz Afrique : 30 questions sur le continent",
+ "script": null,
+ "fichiers": {},
+ "publication": null,
+ "journal": [
+  {
+   "quand": "2026-12-02T11:28:08+00:00",
+   "agent": "orchestrateur",
+   "niveau": "info",
+   "message": "épisode planifié"
+  },
+  {
+   "quand": "2026-12-02T11:28:09+00:00",
+   "agent": "agent1_recherche",
+   "niveau": "info",
+   "message": "titre choisi : Quiz Afrique : 30 questions sur le continent"
+  },
+  {
+   "quand": "2026-12-02T11:28:09+00:00",
+   "agent": "orchestrateur",
+   "niveau": "erreur",
+   "message": "aucune question en banque pour continents"
+  }
+ ]
+}

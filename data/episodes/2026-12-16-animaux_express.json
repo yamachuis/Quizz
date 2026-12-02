@@ -1,0 +1,30 @@
+{
+ "id": "2026-12-16-animaux_express",
+ "date": "2026-12-16",
+ "categorie": "animaux_express",
+ "statut": "sujet",
+ "titre": "Quiz animaux express : 30 questions",
+ "script": null,
+ "fichiers": {},
+ "publication": null,
+ "journal": [
+  {
+   "quand": "2026-12-02T11:28:08+00:00",
+   "agent": "orchestrateur",
+   "niveau": "info",
+   "message": "épisode planifié"
+  },
+  {
+   "quand": "2026-12-02T11:28:09+00:00",
+   "agent": "agent1_recherche",
+   "niveau": "info",
+   "message": "titre choisi : Quiz animaux express : 30 questions"
+  },
+  {
+   "quand": "2026-12-02T11:28:09+00:00",
+   "agent": "orchestrateur",
+   "niveau": "erreur",
+   "message": "aucune question en banque pour animaux_express"
+  }
+ ]
+}

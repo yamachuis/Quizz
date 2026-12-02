@@ -1,0 +1,656 @@
+{
+ "id": "2026-12-03-culture_generale",
+ "date": "2026-12-03",
+ "categorie": "culture_generale",
+ "statut": "pret",
+ "titre": "Quiz de culture générale : 36 questions pour tester ton niveau",
+ "script": {
+  "manches": [
+   {
+    "niveau": 1,
+    "libelle": "Facile",
+    "questions": [
+     {
+      "id": "cg-0001",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Quelle est la capitale de l'Australie ?",
+      "choix": [
+       "Sydney",
+       "Canberra",
+       "Perth",
+       "Melbourne"
+      ],
+      "reponse": 1,
+      "explication": "Canberra a été choisie comme compromis entre Sydney et Melbourne.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🦘"
+     },
+     {
+      "id": "cg-0002",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Combien de pattes a une araignée ?",
+      "choix": [
+       "10",
+       "12",
+       "6",
+       "8"
+      ],
+      "reponse": 3,
+      "explication": "Les araignées sont des arachnides : elles ont 8 pattes.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🕷"
+     },
+     {
+      "id": "cg-0003",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Quelle planète est surnommée la planète rouge ?",
+      "choix": [
+       "Mars",
+       "Jupiter",
+       "Vénus",
+       "Saturne"
+      ],
+      "reponse": 0,
+      "explication": "L'oxyde de fer de son sol donne à Mars sa couleur rouge.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🔴"
+     },
+     {
+      "id": "cg-0004",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Quel est le plus grand océan du monde ?",
+      "choix": [
+       "Indien",
+       "Atlantique",
+       "Pacifique",
+       "Arctique"
+      ],
+      "reponse": 2,
+      "explication": "Le Pacifique couvre environ un tiers de la surface de la Terre.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🌊"
+     },
+     {
+      "id": "cg-0005",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Combien de côtés a un hexagone ?",
+      "choix": [
+       "5",
+       "7",
+       "6",
+       "8"
+      ],
+      "reponse": 2,
+      "explication": "Hexa vient du grec et signifie six.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🐝"
+     },
+     {
+      "id": "cg-0006",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Quelle couleur obtient-on en mélangeant de la peinture bleue et jaune ?",
+      "choix": [
+       "Vert",
+       "Orange",
+       "Marron",
+       "Violet"
+      ],
+      "reponse": 0,
+      "explication": "Bleu + jaune = vert.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🎨"
+     },
+     {
+      "id": "cg-0007",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Quel est l'animal terrestre le plus lourd ?",
+      "choix": [
+       "Rhinocéros",
+       "Éléphant d'Afrique",
+       "Hippopotame",
+       "Girafe"
+      ],
+      "reponse": 1,
+      "explication": "Un éléphant d'Afrique mâle peut dépasser 6 tonnes.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "⚖"
+     },
+     {
+      "id": "cg-0008",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?",
+      "choix": [
+       "1965",
+       "1969",
+       "1972",
+       "1975"
+      ],
+      "reponse": 1,
+      "explication": "Neil Armstrong a posé le pied sur la Lune le 21 juillet 1969 (heure de Paris).",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🌕"
+     },
+     {
+      "id": "cg-0009",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Combien de jours compte une année bissextile ?",
+      "choix": [
+       "364",
+       "365",
+       "367",
+       "366"
+      ],
+      "reponse": 3,
+      "explication": "Le 29 février ajoute un jour tous les quatre ans environ.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "📅"
+     },
+     {
+      "id": "cg-0011",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Quelle langue parle-t-on principalement au Brésil ?",
+      "choix": [
+       "Portugais",
+       "Espagnol",
+       "Français",
+       "Anglais"
+      ],
+      "reponse": 0,
+      "explication": "Le Brésil est une ancienne colonie portugaise.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "💬"
+     },
+     {
+      "id": "cg-0012",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Quel pays a la forme d'une botte ?",
+      "choix": [
+       "Italie",
+       "Grèce",
+       "Espagne",
+       "Portugal"
+      ],
+      "reponse": 0,
+      "explication": "La péninsule italienne ressemble à une botte.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "👢"
+     },
+     {
+      "id": "cg-0013",
+      "categorie": "culture_generale",
+      "niveau": 1,
+      "question": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?",
+      "choix": [
+       "11",
+       "10",
+       "12",
+       "9"
+      ],
+      "reponse": 0,
+      "explication": "Dix joueurs de champ et un gardien.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "⚽"
+     }
+    ]
+   },
+   {
+    "niveau": 2,
+    "libelle": "Moyen",
+    "questions": [
+     {
+      "id": "cg-0010",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Quelle est la formule chimique de l'eau ?",
+      "choix": [
+       "CO2",
+       "NaCl",
+       "H2O",
+       "O2"
+      ],
+      "reponse": 2,
+      "explication": "Deux atomes d'hydrogène et un atome d'oxygène.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "💧"
+     },
+     {
+      "id": "cg-0014",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Qui a peint La Joconde ?",
+      "choix": [
+       "Raphaël",
+       "Léonard de Vinci",
+       "Botticelli",
+       "Michel-Ange"
+      ],
+      "reponse": 1,
+      "explication": "Léonard de Vinci l'a peinte au début du XVIe siècle.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🖼"
+     },
+     {
+      "id": "cg-0015",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Quel est le plus long fleuve de France ?",
+      "choix": [
+       "La Seine",
+       "La Garonne",
+       "La Loire",
+       "Le Rhône"
+      ],
+      "reponse": 2,
+      "explication": "La Loire mesure environ 1 000 km.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🏞"
+     },
+     {
+      "id": "cg-0016",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Combien d'os compte le squelette d'un adulte ?",
+      "choix": [
+       "206",
+       "246",
+       "226",
+       "186"
+      ],
+      "reponse": 0,
+      "explication": "Un bébé en a davantage : certains os se soudent en grandissant.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🦴"
+     },
+     {
+      "id": "cg-0017",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Quel métal est liquide à température ambiante ?",
+      "choix": [
+       "Étain",
+       "Plomb",
+       "Zinc",
+       "Mercure"
+      ],
+      "reponse": 3,
+      "explication": "Le mercure fond à environ −39 °C.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "⚗"
+     },
+     {
+      "id": "cg-0018",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve la statue du Christ Rédempteur ?",
+      "choix": [
+       "Salvador",
+       "São Paulo",
+       "Brasília",
+       "Rio de Janeiro"
+      ],
+      "reponse": 3,
+      "explication": "Elle domine Rio depuis le mont Corcovado.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "⛰"
+     },
+     {
+      "id": "cg-0019",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Quel est le plus petit pays du monde ?",
+      "choix": [
+       "Saint-Marin",
+       "Monaco",
+       "Le Vatican",
+       "Liechtenstein"
+      ],
+      "reponse": 2,
+      "explication": "Le Vatican fait moins d'un demi-kilomètre carré.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "⛪"
+     },
+     {
+      "id": "cg-0020",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+      "choix": [
+       "Dioxyde de carbone",
+       "Oxygène",
+       "Hélium",
+       "Azote"
+      ],
+      "reponse": 0,
+      "explication": "Elles absorbent du CO2 et rejettent de l'oxygène.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🌱"
+     },
+     {
+      "id": "cg-0021",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Quelle est la monnaie du Japon ?",
+      "choix": [
+       "La roupie",
+       "Le yen",
+       "Le won",
+       "Le yuan"
+      ],
+      "reponse": 1,
+      "explication": "Le yuan est chinois, le won coréen.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🗾"
+     },
+     {
+      "id": "cg-0022",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Qui a écrit « Les Misérables » ?",
+      "choix": [
+       "Victor Hugo",
+       "Alexandre Dumas",
+       "Honoré de Balzac",
+       "Émile Zola"
+      ],
+      "reponse": 0,
+      "explication": "Victor Hugo l'a publié en 1862.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "📖"
+     },
+     {
+      "id": "cg-0023",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Quel est le plus grand organe du corps humain ?",
+      "choix": [
+       "Le foie",
+       "Le cerveau",
+       "La peau",
+       "Les poumons"
+      ],
+      "reponse": 2,
+      "explication": "La peau couvre environ 2 m² chez un adulte.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🧍"
+     },
+     {
+      "id": "cg-0024",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Combien de temps met la lumière du Soleil pour atteindre la Terre ?",
+      "choix": [
+       "8 heures",
+       "8 minutes",
+       "8 jours",
+       "8 secondes"
+      ],
+      "reponse": 1,
+      "explication": "Environ 8 minutes et 20 secondes.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "☀"
+     },
+     {
+      "id": "cg-0025",
+      "categorie": "culture_generale",
+      "niveau": 2,
+      "question": "Quelle est la capitale du Canada ?",
+      "choix": [
+       "Montréal",
+       "Toronto",
+       "Ottawa",
+       "Vancouver"
+      ],
+      "reponse": 2,
+      "explication": "Ottawa est la capitale, Toronto la plus grande ville.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🍁"
+     }
+    ]
+   },
+   {
+    "niveau": 3,
+    "libelle": "Difficile",
+    "questions": [
+     {
+      "id": "cg-0026",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Quel pays est le plus peuplé du monde depuis 2023 ?",
+      "choix": [
+       "Inde",
+       "Chine",
+       "États-Unis",
+       "Indonésie"
+      ],
+      "reponse": 0,
+      "explication": "Selon l'ONU, l'Inde a dépassé la Chine en 2023.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "👥"
+     },
+     {
+      "id": "cg-0027",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Combien de cœurs a une pieuvre ?",
+      "choix": [
+       "4",
+       "2",
+       "3",
+       "1"
+      ],
+      "reponse": 2,
+      "explication": "Deux cœurs pour les branchies, un pour le reste du corps.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🐙"
+     },
+     {
+      "id": "cg-0028",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Quel est le point culminant de l'Afrique ?",
+      "choix": [
+       "Mont Kenya",
+       "Kilimandjaro",
+       "Mont Stanley",
+       "Ras Dashen"
+      ],
+      "reponse": 1,
+      "explication": "Le Kilimandjaro, en Tanzanie, culmine à 5 895 m.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🏔"
+     },
+     {
+      "id": "cg-0029",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "En quelle année est tombé le mur de Berlin ?",
+      "choix": [
+       "1991",
+       "1993",
+       "1989",
+       "1987"
+      ],
+      "reponse": 2,
+      "explication": "Le 9 novembre 1989.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🧱"
+     },
+     {
+      "id": "cg-0030",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Quel élément chimique a pour symbole « Fe » ?",
+      "choix": [
+       "Le francium",
+       "Le fermium",
+       "Le fer",
+       "Le fluor"
+      ],
+      "reponse": 2,
+      "explication": "Fe vient du latin ferrum.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🧪"
+     },
+     {
+      "id": "cg-0031",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Quel est l'animal national de l'Écosse ?",
+      "choix": [
+       "La licorne",
+       "L'aigle",
+       "Le lion",
+       "Le cerf"
+      ],
+      "reponse": 0,
+      "explication": "La licorne figure sur les armoiries écossaises.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🏰"
+     },
+     {
+      "id": "cg-0032",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Combien de touches compte un piano standard ?",
+      "choix": [
+       "82",
+       "96",
+       "76",
+       "88"
+      ],
+      "reponse": 3,
+      "explication": "52 touches blanches et 36 noires.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🎹"
+     },
+     {
+      "id": "cg-0033",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Quelle planète met le plus de temps à tourner sur elle-même ?",
+      "choix": [
+       "Mars",
+       "Neptune",
+       "Vénus",
+       "Mercure"
+      ],
+      "reponse": 2,
+      "explication": "Vénus met environ 243 jours terrestres à faire un tour.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🪐"
+     },
+     {
+      "id": "cg-0034",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Quel est le plus grand désert chaud du monde ?",
+      "choix": [
+       "Désert d'Arabie",
+       "Kalahari",
+       "Sahara",
+       "Gobi"
+      ],
+      "reponse": 2,
+      "explication": "Le Sahara couvre environ 9 millions de km².",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🐪"
+     },
+     {
+      "id": "cg-0035",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Qui a composé « Les Quatre Saisons » ?",
+      "choix": [
+       "Vivaldi",
+       "Mozart",
+       "Beethoven",
+       "Bach"
+      ],
+      "reponse": 0,
+      "explication": "Antonio Vivaldi, vers 1720.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🎻"
+     },
+     {
+      "id": "cg-0036",
+      "categorie": "culture_generale",
+      "niveau": 3,
+      "question": "Quelle est la vitesse approximative du son dans l'air ?",
+      "choix": [
+       "34 000 m/s",
+       "3 400 m/s",
+       "340 m/s",
+       "34 m/s"
+      ],
+      "reponse": 2,
+      "explication": "Environ 340 m/s à 15 °C.",
+      "verifie": true,
+      "type": "qcm",
+      "emoji": "🔊"
+     }
+    ]
+   }
+  ],
+  "shorts": []
+ },
+ "fichiers": {
+  "video": "out/culture_12min/video.mp4",
+  "miniature": "out/culture_12min/miniature.png",
+  "shorts": []
+ },
+ "publication": null,
+ "journal": [
+  {
+   "quand": "2026-12-02T11:28:07+00:00",
+   "agent": "orchestrateur",
+   "niveau": "info",
+   "message": "vidéo de lancement fabriquée à la main (36 questions, voix Hugo) ; à publier par l'investisseur"
+  }
+ ]
+}
