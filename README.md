@@ -11,6 +11,7 @@ Orchestrateur et circuit de production automatisé : **2 vidéos de quiz de 10 m
 - [Offre « quiz vidéo personnalisé »](docs/offre_quiz_personnalise.md)
 - [Écran de fin et filigrane YouTube](docs/youtube_ecran_de_fin.md)
 - [Débat co-investisseur × Scout (rentabilité)](docs/investissement/2026-11-29_debat_format.md)
+- [Scout : sujets de quiz les plus vus](docs/investissement/2026-12-02_scout_sujets.md)
 - Rôles des agents : [co-investisseur](agents/co_investisseur.md), [Scout](agents/scout.md)
 
 ## Démarrage
