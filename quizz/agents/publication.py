@@ -24,9 +24,12 @@ class AgentPublication(Agent):
         cfg = store.config
         cat = cfg["categories"][ep.categorie]["libelle"]
         fuseau = cfg["chaine"]["fuseau"]
+        enfants = bool(cfg["categories"].get(ep.categorie, {}).get("public_enfants", False))
+        # vidéo « conçue pour les enfants » : commentaires désactivés par YouTube → autre appel à l'action
+        appel = "Note ton score et défie ta famille !" if enfants else "Note ton score et écris-le en commentaire !"
         description = (
             f"{ep.titre}\n\n30 questions en 3 niveaux : Facile, Moyen, Difficile.\n"
-            "Note ton score et écris-le en commentaire !\n\n"
+            f"{appel}\n\n"
             "00:00 Introduction\n" + self._chapitres(ep, cfg)
             + (f"\n\n🎉 Un quiz personnalisé pour ton anniversaire ou ta soirée ? Écris-nous : {cfg['chaine']['contact']}"
                if cfg["chaine"].get("contact") else "")
@@ -38,7 +41,7 @@ class AgentPublication(Agent):
                 "tags": list(dict.fromkeys(["quiz", cat.lower(), "culture générale", "jeu", "famille"])),
                 "publication": f"{ep.date}T{cfg['publication']['heure_video']}", "fuseau": fuseau,
                 # « conçu pour les enfants » : obligatoire si la vidéo vise d'abord les moins de 13 ans (ex. Noël 5-9 ans)
-                "public_enfants": bool(cfg["categories"].get(ep.categorie, {}).get("public_enfants", False)),
+                "public_enfants": enfants,
             },
             "shorts": self._shorts(ep, cfg, fuseau),
         }
