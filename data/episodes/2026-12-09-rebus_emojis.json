@@ -1,6 +1,6 @@
 {
- "id": "2026-12-06-rebus_emojis",
- "date": "2026-12-06",
+ "id": "2026-12-09-rebus_emojis",
+ "date": "2026-12-09",
  "categorie": "rebus_emojis",
  "statut": "script_valide",
  "titre": "Devine le mot en émojis : seuls les génies trouvent tout",
@@ -833,6 +833,12 @@
    "agent": "controle_qualite",
    "niveau": "info",
    "message": "conforme -> script_valide"
+  },
+  {
+   "quand": "2026-12-02T23:48:19+00:00",
+   "agent": "orchestrateur",
+   "niveau": "info",
+   "message": "déplacé au 2026-12-09 (décision de l'investisseur)"
   }
  ]
 }

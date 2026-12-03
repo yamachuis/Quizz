@@ -9,25 +9,19 @@
  "publication": null,
  "journal": [
   {
-   "quand": "2026-12-02T11:28:08+00:00",
+   "quand": "2026-12-02T23:49:39+00:00",
    "agent": "orchestrateur",
    "niveau": "info",
    "message": "épisode planifié"
   },
   {
-   "quand": "2026-12-02T11:28:09+00:00",
+   "quand": "2026-12-02T23:49:40+00:00",
    "agent": "agent1_recherche",
    "niveau": "info",
    "message": "titre choisi : Quiz de Noël : seuls les experts font 30/30"
   },
   {
-   "quand": "2026-12-02T11:28:09+00:00",
-   "agent": "orchestrateur",
-   "niveau": "erreur",
-   "message": "banque insuffisante niveau 1 : 2/10 questions neuves"
-  },
-  {
-   "quand": "2026-12-02T23:33:42+00:00",
+   "quand": "2026-12-02T23:49:40+00:00",
    "agent": "orchestrateur",
    "niveau": "erreur",
    "message": "banque insuffisante niveau 1 : 0/10 questions neuves"

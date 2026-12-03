@@ -1,0 +1,30 @@
+{
+ "id": "2026-12-13-culture_generale",
+ "date": "2026-12-13",
+ "categorie": "culture_generale",
+ "statut": "sujet",
+ "titre": "Quiz de culture générale : 30 questions pour tester ton niveau",
+ "script": null,
+ "fichiers": {},
+ "publication": null,
+ "journal": [
+  {
+   "quand": "2026-12-02T23:49:39+00:00",
+   "agent": "orchestrateur",
+   "niveau": "info",
+   "message": "épisode planifié"
+  },
+  {
+   "quand": "2026-12-02T23:49:40+00:00",
+   "agent": "agent1_recherche",
+   "niveau": "info",
+   "message": "titre choisi : Quiz de culture générale : 30 questions pour tester ton niveau"
+  },
+  {
+   "quand": "2026-12-02T23:49:40+00:00",
+   "agent": "orchestrateur",
+   "niveau": "erreur",
+   "message": "banque insuffisante niveau 1 : 0/10 questions neuves"
+  }
+ ]
+}

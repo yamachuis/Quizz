@@ -235,3 +235,12 @@ recommande Creator. La voix n'est pas encore branchée dans le moteur de rendu :
 Mesure réelle : une vidéo de 36 questions avec la voix complète ≈ 3 800 crédits (intro et fin comprises).
 | 02/12/2026 | Annonces orales des niveaux (3 phrases réutilisables) | 101 |
 | | **Nouveau total** | **3 875** |
+| 02/12/2026 | Culture générale « rare » du vendredi 4 décembre (30 questions) | 2 961 |
+| | **Nouveau total** | **6 836** |
+
+## Décision du 02/12/2026 (soir) : calendrier de lancement
+- Jeudi 3 : publication de la vidéo de lancement actuelle, **décision de l'investisseur malgré l'avis de Grow**
+  (83 % de questions classiques).
+- Vendredi 4 : culture générale « rare » (0 question classique), avec la voix d'Hugo.
+- Dimanche 6 : spécial Noël (le week-end, les jeunes ont le temps de jouer en famille).
+- Mercredi 9 : rébus émojis.

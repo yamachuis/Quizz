@@ -2,7 +2,7 @@
  "id": "2026-12-03-culture_generale",
  "date": "2026-12-03",
  "categorie": "culture_generale",
- "statut": "pret",
+ "statut": "programme",
  "titre": "Quiz de culture générale : 36 questions pour tester ton niveau",
  "script": {
   "manches": [
@@ -644,13 +644,28 @@
   "miniature": "out/culture_12min/miniature.png",
   "shorts": []
  },
- "publication": null,
+ "publication": {
+  "manifeste": "/home/user/Quizz/out/2026-12-03-culture_generale/publication.json",
+  "envoye": false
+ },
  "journal": [
   {
    "quand": "2026-12-02T11:28:07+00:00",
    "agent": "orchestrateur",
    "niveau": "info",
    "message": "vidéo de lancement fabriquée à la main (36 questions, voix Hugo) ; à publier par l'investisseur"
+  },
+  {
+   "quand": "2026-12-02T23:48:19+00:00",
+   "agent": "investisseur",
+   "niveau": "info",
+   "message": "publication maintenue jeudi malgré l'avis de Grow (83 % de classiques)"
+  },
+  {
+   "quand": "2026-12-02T23:58:44+00:00",
+   "agent": "agent4_publication",
+   "niveau": "info",
+   "message": "manifeste de publication prêt (envoi API non branché)"
   }
  ]
 }

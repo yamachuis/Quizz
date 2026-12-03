@@ -79,7 +79,8 @@ calendrier:
   jours_video: [mercredi, vendredi, dimanche]   # 3 vidéos longues par semaine (sprint décidé le 02/12/2026)
   # Épisodes spéciaux (remplacent la rotation ce jour-là, sans la décaler)
   speciaux:
-    "2026-12-04": noel
+    "2026-12-04": culture_generale   # vidéo « rare », décision de l'investisseur (02/12/2026)
+    "2026-12-06": noel               # le week-end, les jeunes ont le temps de jouer en famille
     "2026-12-11": noel
     "2026-12-18": noel
     "2026-12-23": noel

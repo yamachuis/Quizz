@@ -1,9 +1,9 @@
 {
- "id": "2026-12-09-culture_generale",
- "date": "2026-12-09",
+ "id": "2026-12-04-culture_generale",
+ "date": "2026-12-04",
  "categorie": "culture_generale",
- "statut": "script_valide",
- "titre": "Culture générale : feras-tu un sans-faute ?",
+ "statut": "programme",
+ "titre": "QUIZ CULTURE GÉNÉRALE 🧠 30 questions que presque personne ne connaît !",
  "script": {
   "manches": [
    {
@@ -936,8 +936,20 @@
    ]
   ]
  },
- "fichiers": {},
- "publication": null,
+ "fichiers": {
+  "video": "/home/user/Quizz/out/2026-12-04-culture_generale/video.mp4",
+  "miniature": "/home/user/Quizz/out/2026-12-04-culture_generale/miniature.jpg",
+  "shorts": [
+   "/home/user/Quizz/out/2026-12-04-culture_generale/short_1.mp4",
+   "/home/user/Quizz/out/2026-12-04-culture_generale/short_2.mp4",
+   "/home/user/Quizz/out/2026-12-04-culture_generale/short_3.mp4",
+   "/home/user/Quizz/out/2026-12-04-culture_generale/short_4.mp4"
+  ]
+ },
+ "publication": {
+  "manifeste": "/home/user/Quizz/out/2026-12-04-culture_generale/publication.json",
+  "envoye": false
+ },
  "journal": [
   {
    "quand": "2026-12-02T11:28:08+00:00",
@@ -968,6 +980,31 @@
    "agent": "controle_qualite",
    "niveau": "info",
    "message": "conforme -> script_valide"
+  },
+  {
+   "quand": "2026-12-02T23:48:19+00:00",
+   "agent": "orchestrateur",
+   "niveau": "info",
+   "message": "déplacé au 2026-12-04 (décision de l'investisseur)"
+  },
+  {
+   "quand": "2026-12-02T23:58:14+00:00",
+   "agent": "agent3_production",
+   "niveau": "info",
+   "message": "vidéo avec voix Hugo (2 961 crédits), 4 shorts et miniature",
+   "duree_rendu_s": 430
+  },
+  {
+   "quand": "2026-12-02T23:58:44+00:00",
+   "agent": "controle_qualite",
+   "niveau": "info",
+   "message": "conforme -> pret"
+  },
+  {
+   "quand": "2026-12-02T23:58:44+00:00",
+   "agent": "agent4_publication",
+   "niveau": "info",
+   "message": "manifeste de publication prêt (envoi API non branché)"
   }
  ]
 }

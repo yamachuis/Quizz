@@ -60,8 +60,9 @@ Tout est prêt de notre côté ; ces étapes se font **avec ton compte Google** 
 ## 5. La suite de la semaine
 | Jour | Vidéo | État |
 |---|---|---|
-| Jeudi 3 décembre | Culture générale (36 questions) | prête |
-| Vendredi 4 décembre | **Spécial Noël** (30 questions) | script prêt, voix à générer (≈ 3 311 crédits) |
-| Dimanche 6 décembre | Rébus en émojis (30 rébus) | script prêt |
+| Jeudi 3 décembre, 17 h | Culture générale (36 questions) — vidéo de lancement | prête |
+| Vendredi 4 décembre, 17 h | **Culture générale « rare »** (30 questions que presque personne ne connaît) | en fabrication |
+| Dimanche 6 décembre | **Spécial Noël** (30 questions rares) | script validé par Grow, voix à générer |
+| Mercredi 9 décembre | Rébus en émojis (30 rébus) | script validé par Grow |
 
 Shorts : 1 par jour à partir du vendredi (fabriqués avec chaque vidéo longue).
