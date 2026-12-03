@@ -35,9 +35,17 @@ def assembler(ep_id: str, banque: list[dict], interdites: set[str], cfg: dict) -
         dispo = [q for q in banque if q["niveau"] == niveau and q["id"] not in interdites]
         if len(dispo) < nb:
             raise EchecEtape(f"banque insuffisante niveau {niveau} : {len(dispo)}/{nb} questions neuves")
-        # les questions les plus rares d'abord (règle de Grow), au hasard entre questions de même rareté
-        dispo.sort(key=lambda q: (-q.get("rarete", 2), rng.random()))
-        choisies = [melanger_choix(q, rng) for q in dispo[:nb]]
+        # équilibre voulu par l'investisseur : environ moitié questions courantes, moitié moins courantes
+        courantes = [q for q in dispo if q.get("rarete", 2) <= 1]
+        autres = [q for q in dispo if q.get("rarete", 2) >= 2]
+        rng.shuffle(courantes)
+        rng.shuffle(autres)
+        k = min(len(courantes), nb // 2)
+        selection = courantes[:k] + autres[:nb - k]
+        if len(selection) < nb:  # pas assez de questions moins courantes : on complète
+            selection += courantes[k:k + nb - len(selection)]
+        rng.shuffle(selection)
+        choisies = [melanger_choix(q, rng) for q in selection]
         manches.append({"niveau": niveau, "libelle": libelle, "questions": choisies})
     return {"manches": manches, "shorts": decouper_shorts(manches, cfg["short"])}
 

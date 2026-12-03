@@ -476,6 +476,18 @@ def ecran_fin(l, h, ident: dict) -> Image.Image:
     return img
 
 
+def ecran_fin_enfants(l, h, ident: dict) -> Image.Image:
+    """Fin des vidéos « conçues pour les enfants » : YouTube y désactive les écrans de fin cliquables,
+    donc pas de carrés vides — juste le badge et un au revoir."""
+    img = toile(l, h, ident)
+    d = ImageDraw.Draw(img)
+    b = filigrane(int(h * 0.42))
+    img.alpha_composite(b, (int(l / 2 - b.width / 2), int(h * 0.12)))
+    texte_centre(d, "À bientôt pour un nouveau quiz !", (l * 0.1, h * 0.62, l * 0.9, h * 0.8), int(h * 0.09),
+                 couleur=BLANC, contour=VIOLET)
+    return img
+
+
 def filigrane(taille: int = 300, avec_couronne: bool = True) -> Image.Image:
     """Badge rond de la marque (filigrane YouTube et logo de l'intro) : pastille orange, COOL / QUIZ, couronne."""
     im = Image.new("RGBA", (taille, taille), (0, 0, 0, 0))

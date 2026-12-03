@@ -75,11 +75,11 @@ def controler_rebus(q: dict) -> list[str]:
     return pb
 
 
-PART_MAX_CLASSIQUES = 0.20  # règle de Grow : au plus 20 % de questions « classiques » (vues partout) par épisode
+PART_MAX_CLASSIQUES = 0.60  # règle de Grow (révisée le 03/12/2026) : un équilibre courantes / rares, au plus 60 % de classiques
 
 
 def controler_rarete(script: dict, notes_banque: dict | None = None) -> list[str]:
-    """Règle de Grow (02/12/2026) : pas de quiz rempli de questions que tous les concurrents posent déjà.
+    """Règle de Grow : un équilibre entre questions courantes et rares (rare ne veut pas dire difficile).
     Note de rareté : 1 = classique, 2 = connue, 3 = rare (2 par défaut si la question n'est pas notée)."""
     notes_banque = notes_banque or {}
     notes = [notes_banque.get(q.get("id"), q.get("rarete", 2)) for m in script["manches"] for q in m["questions"]]
@@ -87,7 +87,7 @@ def controler_rarete(script: dict, notes_banque: dict | None = None) -> list[str
         return []
     part = sum(1 for n in notes if n <= 1) / len(notes)
     if part > PART_MAX_CLASSIQUES:
-        return [f"trop de questions classiques ({part:.0%}, maximum {PART_MAX_CLASSIQUES:.0%}) : à remplacer par des questions rares"]
+        return [f"trop de questions classiques ({part:.0%}, maximum {PART_MAX_CLASSIQUES:.0%}) : équilibrer avec des questions moins courantes"]
     return []
 
 

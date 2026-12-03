@@ -37,7 +37,8 @@ class AgentPublication(Agent):
                 "titre": ep.titre[:100], "description": description,
                 "tags": list(dict.fromkeys(["quiz", cat.lower(), "culture générale", "jeu", "famille"])),
                 "publication": f"{ep.date}T{cfg['publication']['heure_video']}", "fuseau": fuseau,
-                "public_enfants": False,  # à décider : voir docs (COPPA / "conçu pour les enfants")
+                # « conçu pour les enfants » : obligatoire si la vidéo vise d'abord les moins de 13 ans (ex. Noël 5-9 ans)
+                "public_enfants": bool(cfg["categories"].get(ep.categorie, {}).get("public_enfants", False)),
             },
             "shorts": self._shorts(ep, cfg, fuseau),
         }
@@ -69,11 +70,12 @@ class AgentPublication(Agent):
     def _chapitres(ep: Episode, cfg: dict) -> str:
         v = cfg["video"]
         from ..qualite import duree_ouverture
-        t = duree_ouverture(v)
+        t = float(ep.fichiers.get("duree_intro", duree_ouverture(v)))  # durée réelle de l'intro (voix off comprise)
+        pages = v.get("pages_niveaux", True)
         lignes = []
         par_q = v["lecture_s"] + v["compte_a_rebours_s"] + v["revelation_s"]
         for m in ep.script["manches"]:
             lignes.append(f"{int(t // 60):02d}:{int(t % 60):02d} Niveau {m['niveau']} — {m['libelle']}")
-            t += v["transition_s"] + par_q * len(m["questions"])
+            t += (v["transition_s"] if pages else 0) + par_q * len(m["questions"])
         lignes.append(f"{int(t // 60):02d}:{int(t % 60):02d} Résultats")
         return "\n".join(lignes)

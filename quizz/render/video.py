@@ -173,7 +173,12 @@ def rendre_video(ep: Episode, cfg: dict, dossier: Path, options: dict | None = N
     volume_q = v.get("volume_musique_questions", 0)
     if volume_q > 0 and mt.t > debut_questions:  # musique de fond légère sous les questions
         mt.sons.append((debut_questions, musique(style_musique(cfg, ep.categorie, o), mt.t - debut_questions, volume_q)))
-    if o.get("style") != "perso":  # chaîne : écran de fin YouTube (2 carrés pour les prochaines vidéos)
+    pour_enfants = bool(cat.get("public_enfants"))
+    if o.get("style") != "perso" and pour_enfants:  # « conçu pour les enfants » : pas d'écran de fin cliquable
+        if (o.get("voix") or {}).get("fin_enfants") is not None:
+            mt.sons.append((mt.t + 0.4, o["voix"]["fin_enfants"]))
+        mt.plan(slides.ecran_fin_enfants(l, h, ident), 6, son="gong")
+    elif o.get("style") != "perso":  # chaîne : écran de fin YouTube (2 carrés pour les prochaines vidéos)
         if (o.get("voix") or {}).get("fin") is not None:
             mt.sons.append((mt.t + 0.4, o["voix"]["fin"]))
         mt.plan(slides.ecran_fin(l, h, ident), v["outro_s"], son="gong")

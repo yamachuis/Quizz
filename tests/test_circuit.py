@@ -81,12 +81,12 @@ def test_orchestrateur_planifie_et_bloque_proprement(store):
     assert orch.planifier(date(2026, 11, 30), 14) == []  # idempotent
     rapport = orch.executer(jusqu_a="script_valide")
     ok = [l for l in rapport if l.startswith("OK")]
+    # équilibre courantes / moins courantes : la banque de culture suffit pour 2 épisodes
     assert ok == ["OK      2026-12-04-culture_generale -> script_valide",
                   "OK      2026-12-06-noel -> script_valide",
-                  "OK      2026-12-09-rebus_emojis -> script_valide"]
+                  "OK      2026-12-09-rebus_emojis -> script_valide",
+                  "OK      2026-12-13-culture_generale -> script_valide"]
     assert any("2026-12-11-noel" in l and "banque insuffisante" in l for l in rapport)
-    # règle de Grow : le 2e épisode de culture n'a plus que des classiques -> bloqué
-    assert any("2026-12-13-culture_generale" in l and "classiques" in l for l in rapport)
     etat = orch.etat(date(2026, 11, 30))
     assert "ALERTE" in etat
 

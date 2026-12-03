@@ -944,7 +944,8 @@
    "/home/user/Quizz/out/2026-12-04-culture_generale/short_2.mp4",
    "/home/user/Quizz/out/2026-12-04-culture_generale/short_3.mp4",
    "/home/user/Quizz/out/2026-12-04-culture_generale/short_4.mp4"
-  ]
+  ],
+  "duree_intro": 7.83
  },
  "publication": {
   "manifeste": "/home/user/Quizz/out/2026-12-04-culture_generale/publication.json",
@@ -1002,6 +1003,12 @@
   },
   {
    "quand": "2026-12-02T23:58:44+00:00",
+   "agent": "agent4_publication",
+   "niveau": "info",
+   "message": "manifeste de publication prêt (envoi API non branché)"
+  },
+  {
+   "quand": "2026-12-03T00:05:22+00:00",
    "agent": "agent4_publication",
    "niveau": "info",
    "message": "manifeste de publication prêt (envoi API non branché)"

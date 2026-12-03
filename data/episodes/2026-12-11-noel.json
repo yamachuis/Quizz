@@ -25,6 +25,12 @@
    "agent": "orchestrateur",
    "niveau": "erreur",
    "message": "banque insuffisante niveau 1 : 0/10 questions neuves"
+  },
+  {
+   "quand": "2026-12-03T00:05:21+00:00",
+   "agent": "orchestrateur",
+   "niveau": "erreur",
+   "message": "banque insuffisante niveau 1 : 2/10 questions neuves"
   }
  ]
 }

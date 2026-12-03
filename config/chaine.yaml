@@ -4,7 +4,7 @@ chaine:
   slogan: "Le quiz pour toute la famille !"
   contact: "coolquiz@gmail.com"   # commandes de quiz personnalisés (fin des quiz perso, descriptions YouTube)
   langue: fr
-  public: "12-25 ans"     # décidé le 30/11/2026 : pas « conçu pour les enfants » (commentaires et cloche actifs)
+  public: "5-10 ans et 11-16 ans"   # précisé le 03/12/2026 (les parents jouent aussi, mais ce n'est pas la cible)
   fuseau: Europe/Paris
 
 # Identité visuelle : orange clair au centre -> orange foncé sur les bords (référence : image 5)
@@ -102,6 +102,6 @@ categories:
   animaux_express:      {libelle: "Animaux express", musique: electro, fond: ["#F7B733", "#B45309"], accroche: "Connais-tu bien les animaux ?", badge: "#D97706", miniature: ["ANIMAUX", "EXPRESS"]}
   football:             {libelle: "Football", musique: electro, fond: ["#34D058", "#14532D"], accroche: "Es-tu un vrai fan de foot ?", badge: "#16A34A", miniature: ["QUIZ", "FOOTBALL"]}
   vrai_ou_faux:         {libelle: "Vrai ou faux", musique: pop, fond: ["#A78BFA", "#5B21B6"], accroche: "Vrai ou faux ? À toi de jouer !", badge: "#7C3AED", miniature: ["VRAI", "OU FAUX ?"]}
-  noel:                 {libelle: "Spécial Noël", musique: pop, fond: ["#F2464F", "#8E0C1C"], accroche: "Es-tu un vrai expert de Noël ?", badge: "#16A34A", miniature: ["QUIZ DE", "NOËL"]}
+  noel:                 {libelle: "Spécial Noël", public_enfants: true, musique: pop, fond: ["#F2464F", "#8E0C1C"], accroche: "Connais-tu bien Noël ?", badge: "#16A34A", miniature: ["QUIZ DE", "NOËL"]}
   nouvel_an:            {libelle: "Spécial Nouvel An", musique: electro, fond: ["#C084FC", "#4C1D95"], accroche: "Prêt pour le quiz du Nouvel An ?", badge: "#F59E0B", miniature: ["QUIZ DU", "NOUVEL AN"]}
   familial_mixte:       {libelle: "Grand quiz familial", musique: pop, fond: ["#FFB02E", "#F25C05"], accroche: "Qui sera le champion de la famille ?",            badge: "#9333EA", miniature: ["QUIZ", "FAMILLE"], mixte: true}
