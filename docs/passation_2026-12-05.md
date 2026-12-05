@@ -44,3 +44,4 @@ Résumé pour reprendre le travail dans une nouvelle conversation.
 - **Crédits ElevenLabs :** il en reste environ 114 000. Règle : toujours demander l'accord avant d'en utiliser,
   en donnant le coût estimé.
 - **Branche Git :** `claude/sharp-brahmagupta-zwuzxf`. Les vidéos (`out/`) ne sont pas dans Git.
+- **Sauvegardes dans Git :** voix Hugo + bornes dans `assets/voix/` (à recopier dans `out/voix/`), miniatures dans `assets/miniatures/`, scripts de rendu dans `scripts/`. Les vidéos se re-fabriquent sans nouveaux crédits (environ 7 min chacune).

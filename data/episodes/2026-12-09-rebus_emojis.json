@@ -2,8 +2,8 @@
  "id": "2026-12-09-rebus_emojis",
  "date": "2026-12-09",
  "categorie": "rebus_emojis",
- "statut": "script_valide",
- "titre": "Devine le mot en émojis : seuls les génies trouvent tout",
+ "statut": "produit",
+ "titre": "QUIZ RÉBUS 🧠 Tu trouves combien de mots sur 30 ?",
  "script": {
   "manches": [
    {
@@ -789,7 +789,16 @@
    ]
   ]
  },
- "fichiers": {},
+ "fichiers": {
+  "video": "/home/user/Quizz/out/2026-12-09-rebus_emojis/video.mp4",
+  "miniature": "/home/user/Quizz/out/2026-12-09-rebus_emojis/miniature.jpg",
+  "shorts": [
+   "/home/user/Quizz/out/2026-12-09-rebus_emojis/short_1.mp4",
+   "/home/user/Quizz/out/2026-12-09-rebus_emojis/short_2.mp4",
+   "/home/user/Quizz/out/2026-12-09-rebus_emojis/short_3.mp4",
+   "/home/user/Quizz/out/2026-12-09-rebus_emojis/short_4.mp4"
+  ]
+ },
  "publication": null,
  "journal": [
   {
@@ -839,6 +848,13 @@
    "agent": "orchestrateur",
    "niveau": "info",
    "message": "déplacé au 2026-12-09 (décision de l'investisseur)"
+  },
+  {
+   "quand": "2026-12-05T20:51:18+00:00",
+   "agent": "agent3_production",
+   "niveau": "info",
+   "message": "vidéo rébus avec voix Hugo (1 102 crédits), 4 shorts et miniature",
+   "duree_rendu_s": 489
   }
  ]
 }
