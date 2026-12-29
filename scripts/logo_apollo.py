@@ -51,7 +51,7 @@ def texte(d, txt, y, col, bord, tmax, larg):
     while d.textlength(txt, font=police(t)) > larg: t -= 4
     d.text((c, y), txt, font=police(t), fill=col, stroke_width=max(7, t//9), stroke_fill=bord, anchor="mm")
 
-def logo(fond1, fond2, encre):
+def logo(fond1, fond2, encre, avec_laurier=False, r_soleil=92):
     im = Image.new("RGB", (S, S), fond1); d = ImageDraw.Draw(im)
     for r in range(S//2, 0, -4):
         k = r/(S/2); d.ellipse((c-r, c-r, c+r, c+r), fill=tuple(int(fond2[i]*(1-k) + fond1[i]*k) for i in range(3)))
@@ -59,13 +59,15 @@ def logo(fond1, fond2, encre):
     for k in range(28):  # petites perles dorées
         a = 2*math.pi*k/28; x, y = c + 345*math.cos(a), c + 345*math.sin(a)
         d.ellipse((x-7, y-7, x+7, y+7), fill=BLANC)
-    for (x, y, r, col) in ((170, 200, 30, BLANC), (640, 190, 36, OR), (130, 400, 18, OR), (675, 410, 20, BLANC),
+    for (x, y, r, col) in ((170, 200, 30, BLANC), (640, 190, 36, OR), (125, 560, 20, OR), (680, 570, 22, BLANC),
                            (215, 120, 14, OR), (590, 110, 14, BLANC)):
         etoile(d, x, y, r, col, encre)
-    soleil(d, c, 205, 58, OR, OR_F)
-    laurier(d, c, c + 10, 262, OR, OR_F)
-    texte(d, "APOLLO", c + 25, OR, encre, 170, 450)
-    texte(d, "QUIZ", c + 150, BLANC, encre, 120, 290)
+    y_sol = 230 if not avec_laurier else 205
+    soleil(d, c, y_sol, r_soleil, OR, OR_F)
+    if avec_laurier:
+        laurier(d, c, c + 10, 262, OR, OR_F)
+    texte(d, "APOLLO", c + 85, OR, encre, 170, 470)
+    texte(d, "QUIZ", c + 215, BLANC, encre, 125, 300)
     return im
 
 if __name__ == "__main__":
